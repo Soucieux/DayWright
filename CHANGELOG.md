@@ -2,6 +2,105 @@
 
 Every change to DayWright, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v7-7-build-77"></a>
+
+## v7.7 / build 77 — 2026-10-30
+
+- **Interface build:** the interface is built with Vite 6.4.5, which fixes a flaw in Vite's development server; the Mac app holds no Vite, and DayWright's development server listens only on this Mac, so nothing DayWright does changes.
+
+### Changed
+
+- **What was reported:** one medium advisory (GHSA-8g5g-mxqh-grgj) against Vite 6.4.4, in the
+  interface's lock file.
+  - Vite's development server returned a file its `server.fs.deny` list blocks, such as `.env`,
+    when the request added a query such as `?raw`. 6.4.4 had taken one part of an earlier fix
+    without the other part it needs.
+- **Exposure:** none. The advisory needs a development server exposed to the network;
+  `vite.config.mjs` keeps DayWright's on `127.0.0.1`, and the Mac app holds the built interface,
+  not Vite.
+- **Fix:** `package.json` pins `vite` 6.4.5 in the manifest's exact-pin style; in the lock file,
+  only Vite moves.
+- **Release:** the Mac app will report Version 7.7.0 (77), and the service 7.7.0; the badge and
+  Current release read v7.7.
+
+### Checked
+
+- **Evidence:**
+  - GitHub reported the advisory against the lock file's Vite 6.4.4; after the change, `npm audit`
+    reports no vulnerabilities.
+  - The interface builds 215 modules on Vite 6.4.5, and the site checks (5), the interface tests
+    (459) and the service tests (1,249) pass.
+  - The Mac shell's lock file matches its manifest at 7.7.0. The README, history and link checks
+    pass.
+- **Mac app:**
+  - `npm run desktop` built 7.7.0 (77) with the same bundle identifier and macOS 15 minimum; its
+    signature verifies, and it holds no model or database.
+  - Its interface was built on Vite 6.4.5, and its frozen service, version 7.7.0, from the same
+    environment as 7.6.0's: langgraph 1.2.14, FastAPI 0.162.0 and pypdf 6.21.2.
+  - Started alone on a throwaway database, the service refused a request without the window's
+    cookie and a wrong launch secret, opened a session from the launch secret, served its
+    interface and routes, and exited when its input closed.
+  - These 18 checks pass on the build and again once installed. The app was not opened.
+
+### Delivered
+
+- **Status:** committed on 2026-10-30 as `f57d56d9`, with the numbering and then this record in
+  the commits after them; built and installed in place of 7.6.0, which went to the Trash, and not
+  yet opened.
+
+<a id="v7-6-build-76"></a>
+
+## v7.6 / build 76 — 2026-10-30
+
+- **Saved planning steps:** the service runs on langgraph 1.2.14, which requires the fixed LangGraph SDK; DayWright never uses the SDK's remote graphs, so nothing it does changes.
+
+### Changed
+
+- **What was reported:** one medium advisory (GHSA-3fx2-cqw9-xr3c) against langgraph 1.2.3 to
+  1.2.13, counted against both requirement files.
+  - The LangGraph SDK's v3 streaming client, 0.4.0 to 0.4.5, put a thread or assistant identifier
+    into a request path unencoded, so a crafted identifier could send an authenticated GET request
+    to another path on the same server; `RemoteGraph` hands it a thread identifier.
+- **Exposure:** none. `backend/app/state_graph.py` builds the planning graph with `StateGraph` and
+  keeps its state with `SqliteSaver`; nothing imports `RemoteGraph` or `langgraph_sdk`, and the
+  service talks to no LangGraph server.
+- **Fix:** `backend/requirements.txt` pins `langgraph==1.2.14`, the first release that requires
+  langgraph-sdk 0.4.6 or newer, and the desktop build's requirements include that file.
+  - langgraph 1.2.11 accepted any SDK from 0.4.2, so an environment that already held an affected
+    SDK kept it; a fresh install chose a fixed one. With this pin, every install moves off it.
+- **Release:** the Mac app will report Version 7.6.0 (76), and the service 7.6.0; the badge and
+  Current release read v7.6.
+
+### Checked
+
+- **Evidence:**
+  - Before the change, `pip-audit` reported the advisory against the langgraph-sdk 0.4.4 that a
+    development environment at the previous pins still held.
+  - On a fresh environment from the new pins (langgraph 1.2.14, langgraph-sdk 0.4.10,
+    langgraph-checkpoint 4.3.1, langgraph-prebuilt 1.1.1 and langgraph-checkpoint-sqlite 3.1.2),
+    the interface build succeeds and the site checks (5), the interface tests (459) and the service
+    tests (1,249) pass.
+  - `pip-audit` reports no advisory in the service's packages; its one finding is the pip 25.0.1
+    that every new Python 3.12.12 environment carries, which DayWright doesn't pin.
+  - The Mac shell's lock file matches its manifest at 7.6.0. The README, history and link checks
+    pass.
+- **Mac app:**
+  - `npm run desktop` built 7.6.0 (76) with the same bundle identifier and macOS 15 minimum; its
+    signature verifies, and it holds no model or database.
+  - Its frozen service, version 7.6.0, was built from an environment holding langgraph 1.2.14 and
+    langgraph-sdk 0.4.10.
+  - Started alone on a throwaway database, the service refused a request without the window's
+    cookie and a wrong launch secret, opened a session from the launch secret, served its
+    interface and routes, and exited when its input closed.
+  - These 18 checks pass on the build and again once installed. The app was not opened.
+
+### Delivered
+
+- **Status:** committed on 2026-10-30 as `bf6c753c`, with the numbering and then this record in
+  the commits after them; built and installed in place of 7.5.0, which went to the Trash, and not
+  yet opened.
+  - Replaced on 2026-10-30 by 7.7.0, which moved it to the Trash.
+
 <a id="v7-5-build-75"></a>
 
 ## v7.5 / build 75 — 2026-10-29
@@ -84,14 +183,15 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Its frozen service, started alone on a throwaway database, refused a request without the
     window's cookie and a wrong launch secret, opened a session from the launch secret, served its
     interface and routes, reported 7.5.0, and exited when its input closed.
-  - These 18 checks pass on the build and again once installed. The app was not opened, so the
-    start screen's log line is first seen when it is.
+  - These 18 checks pass on the build and again once installed. The start screen names the log
+    only when the service fails to start, which no check made it do.
 
 ### Delivered
 
 - **Status:** committed on 2026-10-29 as `0dd35cb9` and `1f1eb537`, with the numbering and then
   this record in the commits after them; not yet built or installed when this was written.
-  - Built and installed on 2026-10-29 in place of 7.4.0, which went to the Trash; not yet opened.
+  - Built and installed on 2026-10-29 in place of 7.4.0, which went to the Trash; opened without
+    issue on 2026-10-30.
 
 <a id="v7-4-build-74"></a>
 
