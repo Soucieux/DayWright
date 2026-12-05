@@ -629,7 +629,7 @@ For source changes, follow the [DayWright contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## Change history
 
-![Changelog history, Sep – Nov 2026: 100 entries; busiest October 2026 (83); v1.0 → v7.9 over 70 releases.](CHANGELOG.svg)
+![Changelog history, Sep – Nov 2026: 70 releases, v1.0 → v7.9; 100 entries; busiest October 2026 (83).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers, from
 v1.0 build 10; earlier records are dated. Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
