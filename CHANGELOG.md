@@ -192,8 +192,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-30 as `4fbc92c0`, with the numbering
-  and this record in a later commit; built and installed in place of 7.5.0, which went to the Trash, and not
+- **Status:** committed on 2026-10-30 as `4fbc92c0`, which holds the numbering,
+  with this record in a later commit; built and installed in place of 7.5.0, which went to the Trash, and not
   yet opened.
   - Replaced on 2026-10-30 by 7.7.0, which moved it to the Trash.
 
