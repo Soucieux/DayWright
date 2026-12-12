@@ -54,8 +54,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-11-12 as `ec6878ed`, with the numbering and then this record in
-  the commits after them; built and installed in place of 7.8.0, which waits beside it until its
+- **Status:** committed on 2026-11-12 as `37c77612`, with the numbering and
+  this record; built and installed in place of 7.8.0, which waits beside it until its
   removal, and not yet opened.
 
 <a id="v7-8-build-78"></a>
@@ -93,8 +93,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-31 as `f2c00f61`, with the numbering and then this record in
-  the commits after them; built and installed in place of 7.7.0, which went to the Trash, and not
+- **Status:** committed on 2026-10-31 as `59a79bf2`, with the numbering and
+  this record; built and installed in place of 7.7.0, which went to the Trash, and not
   yet opened.
 
 <a id="v7-7-build-77"></a>
@@ -139,8 +139,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-30 as `f57d56d9`, with the numbering and then this record in
-  the commits after them; built and installed in place of 7.6.0, which went to the Trash, and not
+- **Status:** committed on 2026-10-30 as `055202e6`, with the numbering and
+  this record; built and installed in place of 7.6.0, which went to the Trash, and not
   yet opened.
   - Opened on 2026-10-30; replaced on 2026-10-31 by 7.8.0, which moved it to the Trash.
 
@@ -192,8 +192,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-30 as `bf6c753c`, with the numbering and then this record in
-  the commits after them; built and installed in place of 7.5.0, which went to the Trash, and not
+- **Status:** committed on 2026-10-30 as `f76bedb4`, with the numbering
+  and this record in a later commit; built and installed in place of 7.5.0, which went to the Trash, and not
   yet opened.
   - Replaced on 2026-10-30 by 7.7.0, which moved it to the Trash.
 
@@ -284,8 +284,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-29 as `0dd35cb9` and `1f1eb537`, with the numbering and then
-  this record in the commits after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-29 as `8bb7c53e` and `4bb01f1d`, with the numbering and
+  this record in the first commit; not yet built or installed when this was written.
   - Built and installed on 2026-10-29 in place of 7.4.0, which went to the Trash; opened without
     issue on 2026-10-30.
 
@@ -346,8 +346,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-26 as `46968f8f` and `2a7f3957`, with the numbering and then this
-  record in the commits after them; built and installed in place of 7.3.0, which went to the Trash,
+- **Status:** committed on 2026-10-26 as `50a76271` and `635b10cb`, with the numbering and this
+  record in the first commit; built and installed in place of 7.3.0, which went to the Trash,
   and not yet opened.
 
 <a id="v7-3-build-73"></a>
@@ -390,8 +390,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-25 as `eda7e6ff`, with the numbering and then this record in
-  the commits after them. Built in the session's worktree, not yet installed.
+- **Status:** committed on 2026-10-25 as `9f9ada45`, with the numbering and
+  this record. Built in the session's worktree, not yet installed.
 
 <a id="v7-2-build-72"></a>
 
@@ -462,8 +462,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-25 as `4f98c346`, with the numbering and then this record in
-  the commits after them. Built in the session's worktree, not yet installed.
+- **Status:** committed on 2026-10-25 as `32fdaa2c`, with the numbering and
+  this record. Built in the session's worktree, not yet installed.
 
 <a id="v7-1-build-71"></a>
 
@@ -490,7 +490,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-23 as `d04fab55` and `1edb06cd`, with the numbering and then this record in the commits after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-23 as `aa0e837c` and `183083be`, with the numbering and this record in the first commit; not yet built or installed when this was written.
 
 <a id="v7-0-build-70"></a>
 
@@ -524,7 +524,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-20 as `08fdf577`, `0457e708`, `6a4193ac` and `e3c433d9`, with the numbering and then this record in the commits after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-20 as `3a3ad093`, `c5a891d3`, `8f0b2243` and `60e1c28d`, with the numbering and this record in the last commit; not yet built or installed when this was written.
 
 <a id="v6-9-build-69"></a>
 
@@ -561,7 +561,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-19 as `763f51e4`, `07eae562`, `9f58b351` and `445c6266`, with the numbering and then this record in the commits after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-19 as `b86e9406`, `9721762a`, `3be95fd2` and `a247b6d1`, with the numbering and this record in the last commit; not yet built or installed when this was written.
 
 <a id="v6-8-build-68"></a>
 
@@ -585,7 +585,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-16 as `6930d78f` and `09ba5306`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-16 as `c41268d5`, with this record in the same commit; not yet built or installed when this was written.
 
 <a id="v6-7-build-67"></a>
 
@@ -621,7 +621,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-16 as `fa467aba`, `f0ed040e` and `43cbd7a4`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-16 as `97e9c278` and `82f2ca96`, with this record in the last commit; not yet built or installed when this was written.
 
 <a id="v6-6-build-66"></a>
 
@@ -645,7 +645,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-15 as `8deea35` and `524fbce`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-15 as `872090c`, with this record in the same commit; not yet built or installed when this was written.
 
 <a id="v6-5-build-65"></a>
 
@@ -668,7 +668,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-15 as `a2441a0` and `e6896fc`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-15 as `31c5816`, with this record in the same commit; not yet built or installed when this was written.
 
 <a id="v6-4-build-64"></a>
 
@@ -696,7 +696,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-15 as `69b34aa` and `c20c739`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-15 as `2348689`, with this record in the same commit; not yet built or installed when this was written.
 
 <a id="v6-3-build-63"></a>
 
@@ -730,7 +730,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-15 as `1cbe456`, `f2d7a4a`, `5af5a05` and `37f69ea`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-15 as `92e64da`, `a86ec21` and `f94da71`, with this record in the last commit; not yet built or installed when this was written.
 
 <a id="v6-2-build-62"></a>
 
@@ -766,7 +766,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-15 as `8fe4ef7`, `ace3dcc`, `5fbe2f4` and `2fd6339`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-15 as `c522b4b`, `1225656` and `d73acc7`, with this record in the first commit; not yet built or installed when this was written.
 
 <a id="v6-1-build-61"></a>
 
@@ -797,7 +797,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-14 as `16ebf3b`, `ac1c953` and `822533c`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-14 as `bae944d` and `ff67c8c`, with this record in the last commit; not yet built or installed when this was written.
 
 <a id="v6-0-build-60"></a>
 
@@ -838,7 +838,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-14 as `f509372`, `437005d`, `3eae6d2`, `4f21c5c`, `8d57f3f`, `46bbf04`, `824136d`, `235fb6d` and `82915c8`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-14 as `4a352b6`, `11ec56a`, `2c7a185`, `4ddc47a`, `a743b57`, `1116365`, `b361e5d` and `6d12689`, with this record in the first commit; not yet built or installed when this was written.
 
 <a id="v5-9-build-59"></a>
 
@@ -876,7 +876,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-14 as `ed315e3`, `257bbc5` and `0715409`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-14 as `c521d9b` and `37d44ab`, with this record in the first commit; not yet built or installed when this was written.
 
 <a id="v5-8-build-58"></a>
 
@@ -943,7 +943,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-14 as `86ccc1b`, `febd66b`, `6389a62`, `d962a4c`, `ff8abc6`, `4059283`, `31afb95`, `99c77a5` and `2f2dba1`, with this record in the commit after them; not yet built or installed when this was written.
+- **Status:** committed on 2026-10-14 as `1f47ccd`, `45d8608`, `bb8a54b`, `2d3c99b`, `4010b42`, `fb3e491`, `e434203` and `30007f0`, with this record in the last commit; not yet built or installed when this was written.
 
 <a id="v5-7-build-57"></a>
 
@@ -995,7 +995,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-14 as `fae8ad0`, `a66411b`, `ebc923b`, `44074f7`, `c1a6e73`, `16e4058`, `cf693c4`, `a0c383f`, `84a1e26`, `d154d97`, `63135e7`, `5a81d2e`, `dd148af` and `56f79dd`, with this record in the commit after them; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written.
+- **Status:** committed on 2026-10-14 as `0968b70`, `87b9fbc`, `e8273ca`, `f08d879`, `9bb2b0e`, `03a7fb1`, `f4d6e4b`, `e41b953`, `6f6b60f`, `e1e74a1`, `1354fc9` and `36312ac`, with this record in the first commit; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written.
 
 <a id="v5-6-build-56"></a>
 
@@ -1053,7 +1053,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-13 as `7116849`, `c9cae5b`, `ae580b9`, `527fc27`, `d01a9d5`, `1ffda25` and `6a5e45b`, with this record in the commit after them; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written.
+- **Status:** committed on 2026-10-13 as `d049cbf`, `a489f47`, `01904e3`, `b211251`, `aee3ddc` and `d468d87`, with this record in the first commit; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written.
   - Installed in place of 5.5 on 2026-10-13, and published to the public mirror (`1ef7be3`) the same day.
 
 <a id="v5-5-build-55"></a>
@@ -1084,7 +1084,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-11 as `ac3b828`, `ba00beb` and `a7d489c`, with this record in the commit after them; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written; installed in place of 5.4 on 2026-10-11, and published to the public mirror (`3f36192`) the same day.
+- **Status:** committed on 2026-10-11 as `7cbc93a` and `3ad36e4`, with this record in the first commit; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written; installed in place of 5.4 on 2026-10-11, and published to the public mirror (`3f36192`) the same day.
 
 <a id="v5-4-build-54"></a>
 
@@ -1124,7 +1124,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-11 as `8db5930`, `c3651e3`, `d2a0d60` and `5f3bac7`, with this record in the commit after them; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written; installed in place of 5.3 on 2026-10-11, and published to the public mirror the same day.
+- **Status:** committed on 2026-10-11 as `8b8faf9`, `37e3da9` and `6182abe`, with this record in the first commit; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written; installed in place of 5.3 on 2026-10-11, and published to the public mirror the same day.
 
 <a id="v5-3-build-53"></a>
 
@@ -1169,7 +1169,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Delivered
 
 - **After installing:** on the first launch, with the model, Ava condenses each past day in the background and offers the notes and rules she found on one card; no day's text is cleared before its summary exists.
-- **Status:** committed on 2026-10-10 as `a1d0dde`, `3574e17`, `8dbb96d`, `6ad6507` and `612a6a5`, with this record in the commit after them; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written; installed in place of 5.2 on 2026-10-10, and published to the public mirror the same day.
+- **Status:** committed on 2026-10-10 as `e1201cb`, `cb1511d`, `fccb375` and `f55d29a`, with this record in the first commit; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written; installed in place of 5.2 on 2026-10-10, and published to the public mirror the same day.
 
 <a id="v5-2-build-52"></a>
 
@@ -1212,7 +1212,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Delivered
 
 - **After installing:** choose the models folder once in Settings (⌘, or the gear); until then no model is read, and Ava says so.
-- **Status:** committed on 2026-10-08 as `c161ba8`, `933b929`, `13fa4a3`, `6b105de` and `2a90f55`, with this record in the commit after them; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written; installed in place of 5.1 on 2026-10-08, and published to the public mirror on 2026-10-09.
+- **Status:** committed on 2026-10-08 as `d6753f2`, `42d61fc`, `c7cc494` and `4d426eb`, with this record in the first commit; the Mac app built at `src-tauri/target/release/bundle/macos/DayWright.app`, not yet installed when this was written; installed in place of 5.1 on 2026-10-08, and published to the public mirror on 2026-10-09.
 
 <a id="v5-1-build-51"></a>
 
@@ -1257,7 +1257,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-08 as `3aa9917`, `7157e86`, `726044a`, `b64ac2b`, `94565a4`, `c1c7682` and `f9c9021`, with this record in the commit after them, and landed on main as `fb653cc`.
+- **Status:** committed on 2026-10-08 as `7c98f47`, `c7ca5ae`, `058039c`, `bdf205c`, `3370318` and `8d544e4`, with this record in the first commit, and landed on main.
   - The Mac app was installed the same day as Version 5.1.0 (51), unopened, and 5.0 moved to the Trash; the public mirror was published the same day, at `67ba8a9`.
 
 <a id="v5-0-build-50"></a>
@@ -1303,7 +1303,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-08 as `3c8756d`, `e4ba78b`, `d9d617d`, `e9b7c9f` and `87c0a4a`, with this record in the commit after them and main merged as `cd862d9`. The Mac app was installed the same day as Version 5.0.0 (50), unopened, and 4.9 moved to the Trash; not published.
+- **Status:** committed on 2026-10-08 as `a54e00d`, `ec4e788`, `38bb483` and `b9ec435`, with this record in the first commit and main merged as `6bacb2b`. The Mac app was installed the same day as Version 5.0.0 (50), unopened, and 4.9 moved to the Trash; not published.
 
 <a id="v4-9-build-49"></a>
 
@@ -1361,7 +1361,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-07 as `643f664`, `87c83b5` and `185c8df`, with this record in the commit after them. The Mac app was installed the same day as Version 4.9.0 (49), unopened, and 4.8 moved to the Trash; not published.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-07 as `dc04199` and `d6db3b2`, with this record in the first commit. The Mac app was installed the same day as Version 4.9.0 (49), unopened, and 4.8 moved to the Trash; not published.
 
 <a id="readme-and-guide-up-to-date"></a>
 
@@ -1509,7 +1509,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-07 as `e0c7e9e`, `4eccb55`, and `e779fd1`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-07 as `fae323d` and `894a512`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v4-7-build-47"></a>
 
@@ -1573,7 +1573,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-06 as `ab07cd4`, `b875514`, `fb7cd64`, and `33f382b`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-06 as `71ac6e6`, `0879ac7` and `2d3d5ba`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v4-6-build-46"></a>
 
@@ -1627,7 +1627,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-06 as `f73ec8d`, `69ca62a`, and `bd12305`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-06 as `b81b0f6` and `6318866`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v4-5-build-45"></a>
 
@@ -1684,7 +1684,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-06 as `b652217`, `21b9f3f`, and `b0618a6`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-06 as `22662f5` and `cac3ae4`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v4-4-build-44"></a>
 
@@ -1724,7 +1724,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `177baf2`, `da70099`, and `b0cc067`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `9f7eb25` and `08d4315`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v4-3-build-43"></a>
 
@@ -1775,7 +1775,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `cbd97d9`, `69e97fb`, and `bfae75e`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `0863020` and `e5a7c1f`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v4-2-build-42"></a>
 
@@ -1819,7 +1819,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `b7b8637`, `545c81d`, and `400e346`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `5f3dfa4` and `ce1e501`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v4-1-build-41"></a>
 
@@ -1848,7 +1848,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `eb04929` and `719b384`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `73c830e`, with this record in the same commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v4-0-build-40"></a>
 
@@ -1897,7 +1897,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `f0f96cf`, `6449fd7`, and `1bae452`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `b16952d` and `ed3b9df`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v3-9-build-39"></a>
 
@@ -1941,7 +1941,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `b638717`, `4dc1b09`, and `4891fb6`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `84ebeab` and `ca8a813`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v3-8-build-38"></a>
 
@@ -1987,7 +1987,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `caf284c`, `30a5456`, and `e691050`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `a102929` and `30cebc9`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v3-7-build-37"></a>
 
@@ -2026,7 +2026,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `caf284c`, `30a5456`, and `e691050`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-05 as `a102929` and `30cebc9`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v3-6-build-36"></a>
 
@@ -2056,7 +2056,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `76b563a`, `6370ce2`, and `8e38026`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `37674a5` and `abc83c9`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v3-5-build-35"></a>
 
@@ -2103,7 +2103,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `76b563a`, `6370ce2`, and `8e38026`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `37674a5` and `abc83c9`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v3-4-build-34"></a>
 
@@ -2146,7 +2146,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `76b563a`, `6370ce2`, and `8e38026`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `37674a5` and `abc83c9`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v3-3-build-33"></a>
 
@@ -2179,7 +2179,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `76b563a`, `6370ce2`, and `8e38026`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `37674a5` and `abc83c9`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v3-2-build-32"></a>
 
@@ -2208,7 +2208,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and committed on 2026-10-04 as `eee42dd`, `84e23b5`, and `e2d27a3`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and committed on 2026-10-04 as `19b5e18` and `6c92a98`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v3-1-build-31"></a>
 
@@ -2246,7 +2246,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `eee42dd`, `84e23b5`, and `e2d27a3`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `19b5e18` and `6c92a98`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v3-0-build-30"></a>
 
@@ -2280,7 +2280,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `eee42dd`, `84e23b5`, and `e2d27a3`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `19b5e18` and `6c92a98`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v2-9-build-29"></a>
 
@@ -2316,7 +2316,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `eee42dd`, `84e23b5`, and `e2d27a3`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `19b5e18` and `6c92a98`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v2-8-build-28"></a>
 
@@ -2362,7 +2362,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `eee42dd`, `84e23b5`, and `e2d27a3`, with this record in the commit after them, on the branch `worktree-daywright-tasks-areas`.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-04 as `19b5e18` and `6c92a98`, with this record in the first commit, on the branch `worktree-daywright-tasks-areas`.
 
 <a id="v2-7-build-27"></a>
 
@@ -2391,7 +2391,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v2-6-build-26"></a>
 
@@ -2422,7 +2422,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v2-5-build-25"></a>
 
@@ -2479,7 +2479,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v2-4-build-24"></a>
 
@@ -2504,7 +2504,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v2-3-build-23"></a>
 
@@ -2547,7 +2547,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v2-2-build-22"></a>
 
@@ -2592,7 +2592,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v2-1-build-21"></a>
 
@@ -2628,7 +2628,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v2-0-build-20"></a>
 
@@ -2669,7 +2669,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v1-9-build-19"></a>
 
@@ -2695,7 +2695,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v1-8-build-18"></a>
 
@@ -2718,7 +2718,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v1-7-build-17"></a>
 
@@ -2740,7 +2740,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v1-6-build-16"></a>
 
@@ -2773,7 +2773,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v1-5-build-15"></a>
 
@@ -2816,7 +2816,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v1-4-build-14"></a>
 
@@ -2837,7 +2837,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v1-3-build-13"></a>
 
@@ -2861,7 +2861,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v1-2-build-12"></a>
 
@@ -2882,7 +2882,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v1-1-build-11"></a>
 
@@ -2907,7 +2907,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="v1-0-build-10"></a>
 
@@ -2930,7 +2930,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="consistent-controls"></a>
 
@@ -2955,7 +2955,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="start-times-and-plan-glance"></a>
 
@@ -2995,7 +2995,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="agent-findings"></a>
 
@@ -3042,7 +3042,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="today-tabs-and-plan-tab"></a>
 
@@ -3080,7 +3080,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="fitted-screens"></a>
 
@@ -3114,7 +3114,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="areas-and-untimed-tasks"></a>
 
@@ -3150,7 +3150,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `69a86d1`, `7e01d42`, `48b1a4e`, and `89e2601`, with this record in the commit after them, and merged into `main` the same day.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-03 as `fa53207`, `1d2bb6b`, `3c40fda`, and `53e2d38`, with this record in the first commit, and merged into `main` the same day.
 
 <a id="desktop-app-pypdf-rebuild"></a>
 
@@ -3234,7 +3234,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** uncommitted at delivery; committed on 2026-09-26 as `22c2743` and merged into `main` on 2026-09-27. The previous app, and the build output this rebuild left, were moved to the Trash once the new app passed its checks.
+- **Status:** uncommitted at delivery; committed on 2026-09-26 as `83784e9` and merged into `main` on 2026-09-27. The previous app, and the build output this rebuild left, were moved to the Trash once the new app passed its checks.
 
 <a id="aligned-app-icon"></a>
 
@@ -3283,7 +3283,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built on the `daywright-desktop-app` branch and uncommitted at delivery; committed on 2026-09-23 as `c8969a1`, `231cb61`, `38c14fe`, `07d1c24`, and `af02389`, and merged into `main` on 2026-09-27. The checked app is at `DayWright.app` in the project folder.
+- **Status:** built on the `daywright-desktop-app` branch and uncommitted at delivery; committed on 2026-09-23 as `8ed35e2`, `622d09e`, `b34e4b5`, `f49b68c`, and `af64160`, and merged into `main` on 2026-09-27. The checked app is at `DayWright.app` in the project folder.
 
 <a id="open-bench-icons-tracked"></a>
 
@@ -3298,7 +3298,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** uncommitted at delivery; committed on 2026-09-23 as `cf98a10` and merged into `main` on 2026-09-27.
+- **Status:** uncommitted at delivery; committed on 2026-09-23 as `6541d0a` and merged into `main` on 2026-09-27.
 
 <a id="open-bench-interface"></a>
 
@@ -3510,7 +3510,7 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed canonically as `a3e1da0`, `2e097ba`, and `fd04233`; the filtered public mirror was published through `6fb66ba`. No hosted deployment is claimed.
+- **Status:** committed canonically as `65ae981`, `5a6121d`, and `bcdd422`; the filtered public mirror was published through `6fb66ba`. No hosted deployment is claimed.
 
 <a id="readme-alignment"></a>
 
