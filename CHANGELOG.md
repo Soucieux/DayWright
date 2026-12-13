@@ -36,8 +36,9 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
     one finding is the pip 25.0.1 that every new Python 3.12.12 environment carries, which DayWright
     doesn't pin.
   - On that environment the service tests (1,249) pass, those that read PDFs in folders, imports
-    and outlines included. The interface builds 215 modules on Vite 6.4.5, and the site checks (5)
-    and the interface tests (459) pass.
+    and outlines included.
+  - The interface builds 215 modules on Vite 6.4.5, and the site checks (5) and the interface
+    tests (459) pass.
   - The Mac shell's lock file matches its manifest at 7.9.0. The README, history and link checks
     pass.
 - **Mac app:**
@@ -68,16 +69,17 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 - **What changed:** `backend/app/conversation.py` imports `WEEKDAY_NAMES` before `WEEKDAYS` from
   `calendar_words`, the order every other import keeps: constants, then classes, then the rest,
-  compared without regard to case. The line came in with v7.5, when the weekday names were gathered
-  into `calendar_words`.
+  compared without regard to case.
+  - The line came in with v7.5, when the weekday names were gathered into `calendar_words`.
 - **Release:** the Mac app will report Version 7.8.0 (78), and the service 7.8.0; the badge and
   Current release read v7.8.
 
 ### Checked
 
 - **Evidence:**
-  - Python binds both names the same way in either order. The interface builds 215 modules on Vite
-    6.4.5, and the site checks (5), the interface tests (459) and the service tests (1,249) pass.
+  - Python binds both names the same way in either order.
+  - The interface builds 215 modules on Vite 6.4.5, and the site checks (5), the interface tests
+    (459) and the service tests (1,249) pass.
   - The Mac shell's lock file matches its manifest at 7.8.0. The README, history and link checks
     pass.
 - **Mac app:**
@@ -108,8 +110,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **What was reported:** one medium advisory (GHSA-8g5g-mxqh-grgj) against Vite 6.4.4, in the
   interface's lock file.
   - Vite's development server returned a file its `server.fs.deny` list blocks, such as `.env`,
-    when the request added a query such as `?raw`. 6.4.4 had taken one part of an earlier fix
-    without the other part it needs.
+    when the request added a query such as `?raw`.
+  - 6.4.4 had taken one part of an earlier fix without the other part it needs.
 - **Exposure:** none. The advisory needs a development server exposed to the network;
   `vite.config.mjs` keeps DayWright's on `127.0.0.1`, and the Mac app holds the built interface,
   not Vite.
@@ -163,7 +165,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Fix:** `backend/requirements.txt` pins `langgraph==1.2.14`, the first release that requires
   langgraph-sdk 0.4.6 or newer, and the desktop build's requirements include that file.
   - langgraph 1.2.11 accepted any SDK from 0.4.2, so an environment that already held an affected
-    SDK kept it; a fresh install chose a fixed one. With this pin, every install moves off it.
+    SDK kept it; a fresh install chose a fixed one.
+  - With this pin, every install moves off it.
 - **Release:** the Mac app will report Version 7.6.0 (76), and the service 7.6.0; the badge and
   Current release read v7.6.
 
@@ -253,8 +256,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Removed
 
-- **The prototype's sample day:** its plans, its walk suggestion and its Example plan banner. The
-  first start of v7.5 deletes such a day from an old database; no day of yours is touched.
+- **The prototype's sample day:** its plans, its walk suggestion and its Example plan banner.
+  - The first start of v7.5 deletes such a day from an old database; no day of yours is touched.
 - **What nothing used:** 42 interface messages, six style rules, a planner total only its test
   read, and a development-server host named for one Mac.
   - The service no longer sends a day's planner notes, which no screen showed, or takes the flag
@@ -304,14 +307,15 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Fixed
 
 - **A Sunday's Today:** made on a Sunday, the demo's day held three tasks, where its other days
-  hold five or more. It now also holds a Long walk, without a time, and Plan the week ahead at
-  19:30.
+  hold five or more.
+  - It now also holds a Long walk, without a time, and Plan the week ahead at 19:30.
 - **Work's meetings on a weekend:** made on a Saturday or Sunday, Work's meetings were empty: next
-  week's stand-ups are prepared only on Sunday evening. A Quarterly planning meeting at 10:30 is
-  now booked for the next weekday, whatever day the demo is made on.
-- **Project's next steps on a Saturday:** made on a Saturday, they emptied once the day's shed step
-  was reported, since the shed's next step is a week on. The roofing felt ordered the day before
-  is now collected two days after the demo's today.
+  week's stand-ups are prepared only on Sunday evening.
+  - A Quarterly planning meeting at 10:30 is now booked for the next weekday, whatever day the
+    demo is made on.
+- **Project's next steps on a Saturday:** made on a Saturday, they emptied once the day's shed
+  step was reported, since the shed's next step is a week on.
+  - The roofing felt ordered the day before is now collected two days after the demo's today.
 - **In turn, before the limit:** on a demo day without a set plan, each task without a time was
   reported at a time worked out from the lengths before it, though it is current as soon as the
   one before it has a status.
@@ -339,9 +343,10 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Mac app:**
   - `npm run desktop` built 7.4.0 (74) with the same bundle identifier and macOS 15 minimum, and
     its signature verifies.
-  - Its frozen service holds the demo's new tasks and reports 7.4.0. Started alone on a throwaway
-    database, it refused a request without the window's cookie and a wrong launch secret, opened a
-    session from the launch secret, served its interface and routes, and exited when its input closed.
+  - Its frozen service holds the demo's new tasks and reports 7.4.0.
+  - Started alone on a throwaway database, it refused a request without the window's cookie and a
+    wrong launch secret, opened a session from the launch secret, served its interface and routes,
+    and exited when its input closed.
   - These 14 checks pass on the build and again once installed. The app was not opened.
 
 ### Delivered
@@ -386,7 +391,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
     langgraph-checkpoint-sqlite 3.1.2, beside pypdf 6.21.2, FastAPI 0.162.0 and Starlette 1.10.0.
   - Started alone on a throwaway database, the service refused a request without the window's
     cookie, opened a session from the launch secret, served its interface and routes, read a PDF,
-    and exited when its input closed. The built app was not opened.
+    and exited when its input closed.
+  - The built app was not opened.
 
 ### Delivered
 
@@ -432,7 +438,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
     installed it records and sends nothing, so DayWright stays offline as before.
 - **Interface build:** `vite` 6.4.4, in the manifest's exact-pin style, fixes three findings in
   its editor launcher, one of them high, one in `server.fs.allow` and one in custom middleware;
-  source-map-js 1.2.2 fixes an event-loop denial of service. Two locked versions move.
+  source-map-js 1.2.2 fixes an event-loop denial of service.
+  - Two locked versions move.
 - **Not changed:** the glib advisory against `src-tauri/Cargo.lock` concerns GTK libraries only
   Linux builds use; the Mac app compiles none of them, and no Tauri release moves off them.
 - **Release:** the Mac app will report Version 7.2.0 (72), and the service 7.2.0; the badge and
@@ -501,14 +508,16 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Added
 
-- **Settings › Schedule:** Your day comes first, From and To, 09:00 and 22:00 until set, kept beside the work schedule for both workspaces. A day under 6 hours, or one ending before it starts, says so and keeps nothing.
+- **Settings › Schedule:** Your day comes first, From and To, 09:00 and 22:00 until set, kept beside the work schedule for both workspaces.
+  - A day under 6 hours, or one ending before it starts, says so and keeps nothing.
   - Working hours or focus time reaching beyond Your day say so under their fields; plans use only the part inside it.
 - **Ava:** "my day starts at 7" or "I finish my day at 21:00", in English or Chinese, brings one card, Set your day, with its hours and when the day will be over; a day under 6 hours is answered in words.
   - A bare hour for the end, as in "I end my day at 9", reads as the evening. Ava's context and her pause answer name Your day.
 
 ### Changed
 
-- **Plans:** tasks without a time go anywhere in Your day, before working hours too when it starts earlier; the time after its end is kept, so no plan runs past it, and a day that won't fit names its end. A fixed-time task can still be at any hour.
+- **Plans:** tasks without a time go anywhere in Your day, before working hours too when it starts earlier; the time after its end is kept, so no plan runs past it, and a day that won't fit names its end.
+  - A fixed-time task can still be at any hour.
 - **The day's end:** at Your day's end a task without a status reads Not done · no reply, or · paused; the 2× limit, a pause and the task under way stop there, and Catch up and the next day's tasks to fix follow it.
 - **Today:** the strip runs across Your day, marked at its start, every 3 hours from it and its end, and once it ends says "today's 07:00–22:00 is over" in its own hours; the menu bar's now and next follow it.
 - **Elsewhere:** Life's Today's shape and Energy steps, a day's energy report, a new task's first start, Patterns' Reporting habit and Ava's answers on how you work use Your day.
@@ -539,7 +548,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Beside it, statutory holidays, on or off, by country and region, with Import, when they were last imported, the list and Remove all; the list is kept in a file beside the settings.
 - **Plans:** working hours are kept free like a rule's time, a task fixed there staying where it is; focus time holds the day's Work tasks without a start time, and other areas may fill its gaps.
   - When the Work doesn't fit in focus time, the plans say so instead. Every plan names the schedule it keeps, or the day's holiday.
-- **Holidays:** Import fetches this year's and next year's public holidays for the country, national and regional, and the region picks among them with no other fetch. A failed or offline Import says so and changes nothing.
+- **Holidays:** Import fetches this year's and next year's public holidays for the country, national and regional, and the region picks among them with no other fetch.
+  - A failed or offline Import says so and changes nothing.
   - From 1 December, Today reminds you to import next year's holidays while they are missing.
 - **On a holiday:** the work schedule doesn't apply, Work repeats aren't carried onto it, Today's header reads "Thanksgiving · statutory holiday", and the Calendar marks the day in its cell, its legend and its panel.
 - **A task in working hours:** one you place there yourself still saves, and its sheet says it is inside your working hours.
@@ -556,7 +566,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Evidence:** the service tests (1,218), the interface helper tests (438), the site checks (5) and the shell's unit tests (10) pass, and the interface build succeeds.
   - Tested first: plans under working hours and focus time; ticked days, a holiday and the switch off; a task placed in working hours; holidays read, imported for two years, failing offline; the December reminder; Work repeats kept off a holiday; Ava's cards in English and Chinese.
   - Nothing goes online but Import or a confirmed holidays card; every other route, opened with the network standing in, never reached it.
-- **WebKit:** on a throwaway demo with holidays kept directly, Today, the Calendar and Settings › Schedule in English, Chinese and on a phone, then today's plans under working hours and under focus time; 41 checks pass, and the page reached no host but this Mac. Import was never clicked.
+- **WebKit:** on a throwaway demo with holidays kept directly, Today, the Calendar and Settings › Schedule in English, Chinese and on a phone, then today's plans under working hours and under focus time; 41 checks pass, and the page reached no host but this Mac.
+  - Import was never clicked.
   - Not launched, as the user decided.
 
 ### Delivered
@@ -572,7 +583,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Retry on Automatic:** choosing Automatic lets go of a fallback held this launch, for chat and for search, so each tries the graphics at its next use; graphics that still fail fall back again, with their reason. The device list is still the one read at launch.
+- **Retry on Automatic:** choosing Automatic lets go of a fallback held this launch, for chat and for search, so each tries the graphics at its next use; graphics that still fail fall back again, with their reason.
+  - The device list is still the one read at launch.
 - **Start wait:** a model starting on the graphics now gives up after 20 seconds, not 90, and starts on the processor; the processor's start limit and every request's stay as they were.
 - **Wording:** In detail (Settings) and Models say when a model tries the graphics again and the 20-second start.
 - **Release:** the Mac app will report Version 6.8.0 (68), and the service 6.8.0; the badge and Current release read v6.8.
@@ -596,7 +608,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Added
 
-- **Run models on:** in Settings › Models, under the folder: Automatic, the default, or Processor only, kept once for both workspaces. A new choice stops the models, so each starts on it at its next use.
+- **Run models on:** in Settings › Models, under the folder: Automatic, the default, or Processor only, kept once for both workspaces.
+  - A new choice stops the models, so each starts on it at its next use.
 - **Where each model runs:** under each ready model's file name: Graphics (Metal), Processor, Processor with why (no graphics device found, the graphics didn't start, the graphics stopped), or On standby before its first use; voice says Processor.
 
 ### Changed
@@ -631,9 +644,11 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **No repeated heading:** no tab's panel draws a heading or count of its own; the tab names and counts it, and names the panel for screen readers. Each list keeps its name for them too, and Newest first still shows.
+- **No repeated heading:** no tab's panel draws a heading or count of its own; the tab names and counts it, and names the panel for screen readers.
+  - Each list keeps its name for them too, and Newest first still shows.
 - **Kept:** a folder's own view, with its way back, its name and count, its place, Refresh and Change files…; each tab's empty state with its way to add; the rows.
-- **Headings in order:** with no heading above it in a tab, a removal's question is the panel's first heading; in a folder's view it stays one level under the folder's name. After a removal in a tab, focus goes to the tab, which counts one fewer.
+- **Headings in order:** with no heading above it in a tab, a removal's question is the panel's first heading; in a folder's view it stays one level under the folder's name.
+  - After a removal in a tab, focus goes to the tab, which counts one fewer.
 - **Release:** the Mac app will report Version 6.6.0 (66), and the service 6.6.0; the badge and Current release read v6.6.
 
 ### Checked
@@ -708,8 +723,10 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Added
 
 - **The ? popover:** a screen's ?, a learning task's and Ava's open their cards in a popover by the ?, 380 px wide, with the screen's name and ✕; the page isn't dimmed, and a task's panel stays open.
-  - It closes on Escape, ✕, the ? again or a click elsewhere; focus goes to its name on opening, and back to the ? after Escape, ✕ or the ?. A click in Ava's keeps her open, and Escape closes it before her.
-  - It ends with Open the full Guide, which opens the Guide at that screen's section, its heading focused; the Guide button does the same from a screen with a ?. See Guide links still open their card.
+  - It closes on Escape, ✕, the ? again or a click elsewhere; focus goes to its name on opening, and back to the ? after Escape, ✕ or the ?.
+  - A click in Ava's keeps her open, and Escape closes it before her.
+  - It ends with Open the full Guide, which opens the Guide at that screen's section, its heading focused; the Guide button does the same from a screen with a ?.
+  - See Guide links still open their card.
 
 ### Changed
 
@@ -780,7 +797,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Overview · Tasks:** under an area's name and purpose, two tabs that the arrow keys move along. Overview is the page of cards as it was.
   - Tasks is the Tasks screen's own list for that area: its note of the last 14 days and the next 60, its rows by date, then Past 14 days, with no area switch; a row opens its task.
   - Every See all on Overview's cards, as See all Work tasks, opens Tasks. The Tasks screen stays as it is, and a reminder's See tasks still opens it.
-  - Each area opens on the tab last chosen for it while the app runs, Overview at first. The banners and + Add show on both tabs, and on a wide window the heading and tabs stay while the cards or the list scroll.
+  - Each area opens on the tab last chosen for it while the app runs, Overview at first.
+  - The banners and + Add show on both tabs, and on a wide window the heading and tabs stay while the cards or the list scroll.
 
 ### Changed
 
@@ -809,14 +827,17 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Added
 
 - **Reminders on Today:** under yesterday's tasks to fix, past a thin divider, "Reminders · 4": each its area, its short form ("“Read” keeps slipping") and its age ("for 3 days").
-  - Each has one thing to do, Plan a session (with Ava), Add next step, See tasks, Compare plans or Change length, and Dismiss; low energy has Dismiss alone. Three show, and + 1 more opens the rest in place.
-  - The group's Dismiss takes its reminders and a line's its own; dismissed, a reminder stays away until its agent raises it with other figures. With one group there's no divider, and with neither no box.
+  - Each has one thing to do, Plan a session (with Ava), Add next step, See tasks, Compare plans or Change length, and Dismiss; low energy has Dismiss alone.
+  - Three show, and + 1 more opens the rest in place.
+  - The group's Dismiss takes its reminders and a line's its own; dismissed, a reminder stays away until its agent raises it with other figures.
+  - With one group there's no divider, and with neither no box.
 - **Offers in Ava:** the agents' offers that arrive together sit under one line, "From the agents · 2"; a card still undecided stays open, and one decided folds to its words and its outcome.
 
 ### Changed
 
 - **Ava's chat and dot:** the agents' reminders no longer reach her chat, those already there included, and her dot counts her messages and the agents' offers only.
-- **Rows centred:** on Today, a row's time and its words, one line or several taken as a whole, sit centred on its status control, as do catch-up's lines. Calendar, Tasks, the area cards, a goal's tasks, the Library and Settings were already centred.
+- **Rows centred:** on Today, a row's time and its words, one line or several taken as a whole, sit centred on its status control, as do catch-up's lines.
+  - Calendar, Tasks, the area cards, a goal's tasks, the Library and Settings were already centred.
 - **Paused:** Paused since stacks under the Reported chip, and Resume takes Pause's place in the same room, so the day strip keeps its width.
 - **Moving the window:** only a quick, still click outside Ava closes her, under 300 ms and 4 px; a hold, a drag, or a press on the top bar, as moving the window starts with, never does.
 - **A change's citations:** a change cites only the notes that name its task and the Library passages that task uses, or none.
@@ -832,7 +853,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 - **Evidence:** the service tests (1,123), the interface helper tests (383), the site checks (5) and the shell's unit tests (10) pass, and the interface build succeeds.
   - Tested first: each kind of notice as a reminder, an offer or a reply; Today's reminders, their age and their Dismiss; the unread dot; Ava's offer groups; the reminders' short forms and actions in both languages; centred rows; the paused header; a click outside Ava.
-  - Also tested first: a change's citations; the estimates line; the habit about tiredness. An energy reading from before any task was already in the energy look-up, and a test now keeps it there.
+  - Also tested first: a change's citations; the estimates line; the habit about tiredness.
+  - An energy reading from before any task was already in the energy look-up, and a test now keeps it there.
   - In WebKit, on a throwaway copy of the demo: 34 checks pass, wide and on a phone, in English and Chinese, with shots of Today's reminders, Ava's offers, Today paused, and Today, Calendar's day panel and the Learn page before and after.
   - Not launched, as the user decided.
 
@@ -854,8 +876,11 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Settings' header:** a toolbar on sunken ground: the name of the pane on show centred as the title, ✕ at the right, then Models (chip), Memory (brain) and Demo (laptop), each a 22 px icon over its 12 px name.
-  - The chosen pane is tinted, the others quiet, and none has a border, a shadow or a shared track. ←/→, Home and End move between them. On a phone Settings fills the screen and the panes share its width.
-- **Models:** "Models folder" with its path, a long one cut in the middle and whole while focused, then Change… and a ⋯ menu of Type a path… and Stop using this folder. With none, Choose folder…; with one gone, Can't be found.
+  - The chosen pane is tinted, the others quiet, and none has a border, a shadow or a shared track.
+  - ←/→, Home and End move between them.
+  - On a phone Settings fills the screen and the panes share its width.
+- **Models:** "Models folder" with its path, a long one cut in the middle and whole while focused, then Change… and a ⋯ menu of Type a path… and Stop using this folder.
+  - With none, Choose folder…; with one gone, Can't be found.
   - Then Chat · Ava and plans, Search · Library, Voice and Runner, each with where it looks and a pill: Ready, Checking…, Missing, Doesn't match, Found or Not found, under Check again.
 - **Memory:** rules and notes as rows tagged with their kind or area, each with Edit and Delete as icon buttons named for it; From your records as a list; Past folded under "Past · 1 ended".
 - **Demo:** one card, Demo workspace, with its state ("Not made yet", "Made 14 Oct · kept until you reset it" or "Open now"), Open the demo or Back to my data, and a quiet Reset the demo….
@@ -890,28 +915,33 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Answers from your records:** a question about what you did is looked up two ways at once.
   - Its words name the rows: days (yesterday, last week, in September, since Monday, the last 10 days, a date; 上周, 九月, 最近10天), a task, a goal or an area, in English or Chinese.
   - Failing those, the local model turns the question into a search, kept only when every part of it is in your records.
-  - The rows come with totals over every match: each status, the minutes counted, the first and last day. A question naming no task, goal or area gets the records nearest it by meaning too, on its days when it names them, a task among the rows never twice.
+  - The rows come with totals over every match: each status, the minutes counted, the first and last day.
+  - A question naming no task, goal or area gets the records nearest it by meaning too, on its days when it names them, a task among the rows never twice.
   - DayWright writes the whole answer, in your language: one sentence of totals, then each row cited, as "From your records: 3 Oct, Review, Done, 1 h 15 min", then the nearest records in the same form.
   - Past 20 rows it ends "And 12 more, from … to …: name a month, a task or an area to narrow it."
   - No model writes a word of it, so it comes at once, with the model off too. Any record the model cites in another answer is left out.
   - With nothing matching, it is "Nothing in your records matches that.". A time to check isn't counted until confirmed, a task from before times were kept says it has none, and a day left without a status or paused reads as Patterns reads it.
 - **Days of low or high energy:** "Which days was I tired last week?", "Was I full of energy in September?" or "上周我哪几天很累" lists the days whose average energy was 2 or below, or 4 or above, newest first, after their count.
-  - Each day shows its energy, its plan, its tasks by status and its pauses. Past 20 it ends "And 5 more days, from … to …: name a month or a week to narrow it."
+  - Each day shows its energy, its plan, its tasks by status and its pauses.
+  - Past 20 it ends "And 5 more days, from … to …: name a month or a week to narrow it."
 - **How you work:** Ava reads, with every answer, at most 16 lines worked out from your records, all time and the last 30 days, with no model.
-  - The lines cover how many tasks were recorded and their statuses, when tasks are most often finished, planned against actual, the estimates, energy, time by outcome and reporting habit. Each figure shows only once Patterns would draw it.
+  - The lines cover how many tasks were recorded and their statuses, when tasks are most often finished, planned against actual, the estimates, energy, time by outcome and reporting habit.
+  - Each figure shows only once Patterns would draw it.
   - Then tasks often skipped or left without a status, tasks that usually take other than planned, and each active goal's progress.
   - Settings › Memory shows them as From your records, in your language, with nothing to edit.
 - **One remark beside a change:** with a move, a length, a new task or a plan she proposes, Ava may add one line from your records, citing them.
   - It might be how long the task took its last times when the length asked differs, that it wasn't done most of its last times, or when it was last on your days.
   - Never more than one, never when its area agent raised a doubt, and never as a message of its own.
-- **The records' index:** a short document for each task and each day is embedded on this Mac, 32 at a time. All of them from the first start; then each round of Ava's only what changed.
+- **The records' index:** a short document for each task and each day is embedded on this Mac, 32 at a time.
+  - All of them from the first start; then each round of Ava's only what changed.
   - A question embeds 32 at most first, leaving the rest to her rounds, and never waits for an index under way; the exact rows don't need it.
 - **The last launch's log:** each launch keeps the launch before's log as `service.previous.log` beside `service.log`, in place of an older one, so a line survives one relaunch.
 
 ### Changed
 
 - **What Ava trusts:** her instructions put how you work after the day's records and before your rules, notes, the chat and day summaries.
-- **Within the model's room:** how you work counts within her memory's 600 words. Measured with Qwen3's own tokenizer on the demo, a prompt is at most 3,300 tokens, within the 4,096-token context.
+- **Within the model's room:** how you work counts within her memory's 600 words.
+  - Measured with Qwen3's own tokenizer on the demo, a prompt is at most 3,300 tokens, within the 4,096-token context.
 - **A question in Chinese:** 多少, 多久, 多长 and 几次 read as questions, and a question about what you did is never taken for a report, a change or something to remember, whatever its words.
 - **The demo:** its "How much did I get done today?" is answered from the records.
 - **The Guide:** the Memory card is now What Ava remembers: what you told Ava and how your records show you work, where to change it, and that answers cite records.
@@ -928,15 +958,18 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Removed
 
-- **The first design documents:** the original product design, its revised specification and the first visual reference under `docs/` no longer described the app. The README and the [Open Bench handoff](design/HANDOFF.md) describe it as built.
+- **The first design documents:** the original product design, its revised specification and the first visual reference under `docs/` no longer described the app.
+  - The README and the [Open Bench handoff](design/HANDOFF.md) describe it as built.
 
 ### Checked
 
 - **Evidence:** the service tests (1,111), the interface helper tests (364), the site checks (5) and the shell's unit tests (10) pass, and the interface build succeeds.
   - Tested first: the summary's figures and thresholds; the records' documents, index and look-up, days of energy among them; answers through `/api/chat`, which never ask Ava's model; the remarks; the demo's chat; the Guide card.
   - Also tested first: a stop cutting a folder's index and the records' index, each noted as left for the next start and carried on by the next start; the last launch's log; the menu bar's grace.
-  - On the demo, the real local model, Qwen3-4B, left to cite the records, cited rows from outside the week asked about and invented totals. A sentence of its own, kept because every figure in it was the records', still said "Morning run" was done 2 times; it was 11.
-  - So DayWright writes these answers itself. Asked the same six questions, "我上周花了多少时间学习？" among them, it answered each about the records in 2–5 s while its index was still filling, and in under a second once it was full.
+  - On the demo, the real local model, Qwen3-4B, left to cite the records, cited rows from outside the week asked about and invented totals.
+  - A sentence of its own, kept because every figure in it was the records', still said "Morning run" was done 2 times; it was 11.
+  - So DayWright writes these answers itself.
+  - Asked the same six questions, "我上周花了多少时间学习？" among them, it answered each about the records in 2–5 s while its index was still filling, and in under a second once it was full.
   - The change asked for, which still waits for the model on this Mac's CPU, took 80 s.
   - In WebKit, on a throwaway data folder with forty past days: 34 checks pass, wide and on a phone, in English and Chinese, for Settings › Memory's From your records and the Guide's What Ava remembers.
   - Not launched, as the user decided. At the first launch, look for: `service.previous.log` beside `service.log` after the second launch, and Settings › Memory's From your records.
@@ -954,16 +987,23 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Added
 
-- **Change files…:** in a folder's own view, its tree with the files in the Library ticked. On Save a file ticked joins the Library and one unticked leaves it; nothing in the folder changes. A file a task uses stays ticked, saying "Used by 2 tasks".
+- **Change files…:** in a folder's own view, its tree with the files in the Library ticked.
+  - On Save a file ticked joins the Library and one unticked leaves it; nothing in the folder changes.
+  - A file a task uses stays ticked, saying "Used by 2 tasks".
 - **The menu bar's menu:** a left click on the icon opens one native menu at once: Now, the task's full title, its time of its set time and Set status ▸ Done, Partly done or Skipped; Next, its start and length and its own Set status; Pause the day, or Resume.
-  - Then Open DayWright, Settings… and Quit DayWright. Until the service answers it says DayWright is starting. A status, a pause or a resume from it goes through the app's own routes, and the title and menu are renewed right after any change.
+  - Then Open DayWright, Settings… and Quit DayWright.
+  - Until the service answers it says DayWright is starting.
+  - A status, a pause or a resume from it goes through the app's own routes, and the title and menu are renewed right after any change.
 - **Settings › Memory:** on Ava's cards that change what she remembers, a link that opens Settings on its Memory tab.
 
 ### Changed
 
-- **Side and centred:** a task, a goal, a screen's Guide and a Library item's briefing open beside the page, which stays in reach. Settings, Open with, Catch up, From a source, adding to the Library and a folder's sheets open centred over the dimmed page, 560 or 720 px wide.
-  - A centred panel holds the focus and returns it to what opened it; Escape, ✕ or a click beside it closes it, but a click beside it doesn't while something in it is unsaved. On a phone each fills the screen.
-  - A centred panel may open over a side one, as From a source over the New task form, which waits beneath it. Leaving a centred panel for a briefing closes it first, asking "Leave without saving?" when something in it is unsaved.
+- **Side and centred:** a task, a goal, a screen's Guide and a Library item's briefing open beside the page, which stays in reach.
+  - Settings, Open with, Catch up, From a source, adding to the Library and a folder's sheets open centred over the dimmed page, 560 or 720 px wide.
+  - A centred panel holds the focus and returns it to what opened it; Escape, ✕ or a click beside it closes it, but a click beside it doesn't while something in it is unsaved.
+  - On a phone each fills the screen.
+  - A centred panel may open over a side one, as From a source over the New task form, which waits beneath it.
+  - Leaving a centred panel for a briefing closes it first, asking "Leave without saving?" when something in it is unsaved.
 - **Settings:** centred, 720 px and at most 85% of the window's height, with three tabs, Models, Memory and Demo, on Models unless something opens it for Memory.
 - **Library folders:** each connected folder is one row: its name, its place on this Mac, how many files it holds and how many tasks use them, and Found, or Can't be found with Update location.
   - The row opens the folder's own view, with Library / its name to go back: Refresh, Change files… and its files, each with its briefing, Open and Remove, the first 10 then Show all.
@@ -974,11 +1014,15 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Fixed
 
-- **A left click on the menu bar:** in 5.4–5.6 it opened only the Open and Quit menu, never the panel: that menu was attached to the icon, and macOS showed it for the click, which DayWright's own click handler didn't receive. The one menu is now the attached one.
-- **Time taken in a task's first minute:** the menu bar showed a task's set time as taken the minute it became current. It now counts only the minutes the task has been current; a set length is presumed only for a status on a task never seen current.
+- **A left click on the menu bar:** in 5.4–5.6 it opened only the Open and Quit menu, never the panel: that menu was attached to the icon, and macOS showed it for the click, which DayWright's own click handler didn't receive.
+  - The one menu is now the attached one.
+- **Time taken in a task's first minute:** the menu bar showed a task's set time as taken the minute it became current.
+  - It now counts only the minutes the task has been current; a set length is presumed only for a status on a task never seen current.
 - **A side panel's first focus:** it skips a disabled control and lands on the first usable one, as a centred panel's does, and so does the focus a closing panel hands back.
-- **The demo on any weekday:** made on some weekdays, its Work page had nothing carried over. The last weekday before the demo's today now leaves its email partly done, whatever day the demo is made on.
-- **Titles as they came:** titles and names no longer pass through the wording of the service's own sentences, which never changed them; plans' reasons and agents' summaries and advice still do. The interface text file carries no trailing spaces.
+- **The demo on any weekday:** made on some weekdays, its Work page had nothing carried over.
+  - The last weekday before the demo's today now leaves its email partly done, whatever day the demo is made on.
+- **Titles as they came:** titles and names no longer pass through the wording of the service's own sentences, which never changed them; plans' reasons and agents' summaries and advice still do.
+  - The interface text file carries no trailing spaces.
 
 ### Removed
 
@@ -991,7 +1035,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Also tested first: the time taken in a task's first minute, a side panel's first focus, titles shown as they came, and the demo's Work carry-over for every weekday and late in the evening.
   - In WebKit, on a throwaway data folder: 59 checks pass, wide and on a phone, in English and Chinese, with one connected folder, then three and a missing one.
   - The menu bar's title, requested as the shell requests it, answers correctly from the frozen service on a throwaway folder; the shell now writes its menu bar failures to the service's log.
-  - Not launched, as the user decided. At the first launch, look for: a left click on the icon opening the menu with Now and Next, any other click opening nothing, and the title beside the icon.
+  - Not launched, as the user decided.
+  - At the first launch, look for: a left click on the icon opening the menu with Now and Next, any other click opening nothing, and the title beside the icon.
 
 ### Delivered
 
@@ -1010,31 +1055,39 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Its own workspace:** the demo keeps its records, Library, search and its study folder, Study notes, in `Demo/` in DayWright's data folder, and never opens the user's own files.
   - The models folder and the interface language are the same in both; the menu bar's title starts Demo ·, and the status pill reads Demo.
   - Quitting while the demo is open opens the user's own data next time; nothing records the choice. `npm run api:demo` sets `DAYWRIGHT_DEMO=1`.
-- **The demo:** made the first time it opens, from a fixed seed, ending that day, and kept as the user leaves it; Reset deletes it and makes it anew. It is lived through DayWright's own service, day by day, so every screen shows its real states.
-  - Today as a person's: what ended before the demo is made is reported Done, at its own time; the task under way runs, and later ones wait. Yesterday leaves two tasks to catch up on.
-  - Most tasks get a prompt status. Each odd state appears a handful of times: about five times to check, a few without a reply, one day paused and resumed, one ended paused.
+- **The demo:** made the first time it opens, from a fixed seed, ending that day, and kept as the user leaves it; Reset deletes it and makes it anew.
+  - It is lived through DayWright's own service, day by day, so every screen shows its real states.
+  - Today as a person's: what ended before the demo is made is reported Done, at its own time; the task under way runs, and later ones wait.
+  - Yesterday leaves two tasks to catch up on.
+  - Most tasks get a prompt status.
+  - Each odd state appears a handful of times: about five times to check, a few without a reply, one day paused and resumed, one ended paused.
   - Plans set and not, energy, every status, times over and under, repeats and a stopped one.
   - Ava's cards confirmed and dismissed, rules of each kind, notes, a week of conversation and day summaries; reports over every period, with advice dismissed and raised again; every pattern.
   - A Library with a folder, notes, an import and a website on this Mac's own loopback address, so a look-up from the demo never goes beyond this Mac.
-- **Switching:** the service starts again in place, on the same port, in the workspace chosen. The whole window says what is happening: "Making the demo: two months of days…", "Opening the demo…" or "Going back to your data…", then "Starting…".
-  - The app behind is out of reach, Escape is held, and the controls that switch are off. A demo that can't be made leaves the user's own data open, and says so.
+- **Switching:** the service starts again in place, on the same port, in the workspace chosen.
+  - The whole window says what is happening: "Making the demo: two months of days…", "Opening the demo…" or "Going back to your data…", then "Starting…".
+  - The app behind is out of reach, Escape is held, and the controls that switch are off.
+  - A demo that can't be made leaves the user's own data open, and says so.
 - **Guide:** a Demo card, under Ava and the agents.
 
 ### Changed
 
-- **App-wide settings:** the models folder with each model's checksum, the interface language and Open with move from the database to `settings.json` in DayWright's data folder, so both workspaces share them. The first start copies them from the database, read only; from then on the file wins.
+- **App-wide settings:** the models folder with each model's checksum, the interface language and Open with move from the database to `settings.json` in DayWright's data folder, so both workspaces share them.
+  - The first start copies them from the database, read only; from then on the file wins.
 - **Clean stop:** quitting or switching lets Ava's round and the work under way finish first, up to 10 s, so nothing is left half written.
 - **Ava's conversation in the demo** reads as it does in the user's own workspace, no longer partly translated; the old demo's own translations are gone.
 - **Release:** the Mac app reports Version 5.6.0 (56), and the service 5.6.0; the badge and Current release read v5.6.
 
 ### Fixed
 
-- **A Learning goal's next task:** Subjects, a goal's This week and Ava named a repeat's missed day as next, for good, with a place as in a course. A repeat's next is now its next day, today or later, without a place.
+- **A Learning goal's next task:** Subjects, a goal's This week and Ava named a repeat's missed day as next, for good, with a place as in a course.
+  - A repeat's next is now its next day, today or later, without a place.
   - A task that doesn't repeat stays next until done, as a lesson missed is still to study, with its place among those tasks; with both, the earlier by day.
 - **Repeats carried onto a day** by its plan stayed apart from their series, so a later change to the repeat missed them; they now join it.
 - **A stopped or switched repeat** was copied back onto later days by their plans; it now holds from the day it changed.
 - **Ava's answer** failed on a day whose plan held a Learning agent finding, since v3.6; she now reads it.
-- **A repeat twice on one day:** an undecided date Summary prepared for a repeat stayed beside the plan's carried day; when the carried one came from a prepared date you accepted, proposing plans failed. The carried day now wins, and the prepared date is withdrawn.
+- **A repeat twice on one day:** an undecided date Summary prepared for a repeat stayed beside the plan's carried day; when the carried one came from a prepared date you accepted, proposing plans failed.
+  - The carried day now wins, and the prepared date is withdrawn.
 - **Copies made before:** at v5.6's first start in the user's own workspace, never in the demo, each copy matching exactly one repeat joins it, once, in one transaction: the same title, area and kind, inside its run, and a weekly one on its weekday.
   - First the database is backed up to `Backups/daywright-before-5.6-<date>.sqlite` in DayWright's data folder; without that backup nothing changes. An error rolls everything back, and a retry refreshes the same backup.
   - A copy that is ambiguous, or outside every run, stays a record of its own, never deleted; the service's log says how many were linked and left.
@@ -1046,7 +1099,9 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Tested first: the demo's span from 1 Mar, 31 Mar, 28 Oct and 31 Dec; its coverage; the same day making the same demo; what is done in it kept; and Reset.
   - Also: Ava's round on the user's own data once back; a clean stop of each kind; the settings file and its one-time copy.
   - Also tested first: the user's own files byte-identical and never opened while the demo is open; the repair's cases on fixtures, its one backup and its rollback; a repeat's next day; the window's switch phases and failures.
-  - In WebKit, on a throwaway data folder: 80 checks pass. The real switch opens the demo; every screen, wide and on a phone, in English and Chinese, shows its content and the banner. Reset and Back to my data follow, and the user's files stay byte-identical throughout.
+  - In WebKit, on a throwaway data folder: 80 checks pass.
+  - The real switch opens the demo; every screen, wide and on a phone, in English and Chinese, shows its content and the banner.
+  - Reset and Back to my data follow, and the user's files stay byte-identical throughout.
   - Timed on a throwaway folder: the first open and Reset take 30–40 s, nearly all of it making the demo; a reopen and Back to my data about 1 s. Leaving within seconds of a new demo takes 6 s, as its first search indexing finishes first.
   - The frozen service, run headless: the demo made in it in 30–41 s, and the same process answering again on the same port after each switch.
   - The demo made for eleven end dates, the brief's four and one of each weekday, each whole; the two that first failed are now in the tests.
@@ -1136,12 +1191,16 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Added
 
-- **Remember:** "Remember that…" ("记住…") brings a card naming Ava; she also offers one when she notices a lasting statement, at most one card a reply, and never offers a dismissed one again. Nothing is kept until you confirm.
-- **Rules:** keep a time free, keep an area or a task off, or finish by a time, each on certain days, from the day said until an optional end. Every plan obeys them and says so; a task you place against one saves, and its sheet names the rule.
+- **Remember:** "Remember that…" ("记住…") brings a card naming Ava; she also offers one when she notices a lasting statement, at most one card a reply, and never offers a dismissed one again.
+  - Nothing is kept until you confirm.
+- **Rules:** keep a time free, keep an area or a task off, or finish by a time, each on certain days, from the day said until an optional end.
+  - Every plan obeys them and says so; a task you place against one saves, and its sheet names the rule.
 - **Notes:** your own words, at most 40, tagged Learn, Life, Work, Project or General, with an optional end. Ava, the area agents and Summary weigh them; nothing enforces them.
-- **Settings › Memory:** below Models: rules as a table of kind, what, days, end and the day said; notes grouped by area; past entries, no longer read. Each can be edited, and deleted for good in two steps; none of it needs the model.
+- **Settings › Memory:** below Models: rules as a table of kind, what, days, end and the day said; notes grouped by area; past entries, no longer read.
+  - Each can be edited, and deleted for good in two steps; none of it needs the model.
 - **Changing by talking:** "drop the Friday rule", "my exam moved to January" or "forget what I said about Gym" brings one card listing each change, or exactly what goes; a delete is for good.
-- **Day summaries:** at the next pass after a day ends, the local model condenses what you asked, mentioned and left open; what was decided or changed comes from the cards you confirmed that day. The notes and rules found in it are offered on one card.
+- **Day summaries:** at the next pass after a day ends, the local model condenses what you asked, mentioned and left open; what was decided or changed comes from the cards you confirmed that day.
+  - The notes and rules found in it are offered on one card.
 - **Guide:** a Memory card, from Ava's ?: "say “Remember that…”; edit notes and rules in Settings › Memory; chat stays 7 days, then a day summary." and "rules bind plans, notes guide; nothing is kept until you confirm."
 
 ### Changed
@@ -1181,8 +1240,10 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Added
 
-- **Settings:** a sheet opened by Settings… (⌘,) in the Mac app's app menu, by ⌘, in a browser, by the gear beside the Guide in the top bar and the phone header, and by every Open Settings. Its first section is Models.
-- **Models folder:** choose it in the Mac's own window or type its path; Stop using this folder forgets the choice and leaves its files as they are. The choice is kept in DayWright's preferences.
+- **Settings:** a sheet opened by Settings… (⌘,) in the Mac app's app menu, by ⌘, in a browser, by the gear beside the Guide in the top bar and the phone header, and by every Open Settings.
+  - Its first section is Models.
+- **Models folder:** choose it in the Mac's own window or type its path; Stop using this folder forgets the choice and leaves its files as they are.
+  - The choice is kept in DayWright's preferences.
 - **States:** each model, Qwen3-4B for Ava and plans, Qwen3-Embedding-0.6B for Library search and suggestions and faster-whisper-small for voice, reads Ready, Checking…, Missing from the folder, Doesn't match, No models folder chosen or Folder not found, naming the place looked in.
   - The runner, `llama-server`, shows Found or Not found at the place DayWright looks; it isn't chosen, being a program rather than a model.
 - **Guide:** a Settings card, from Ava's ?: "open Settings with ⌘, or the gear; choose your models folder; each model says whether it's ready." and "nothing in the folder is changed; without its model, Ava is off and says so."
@@ -1224,15 +1285,21 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Added
 
-- **Patterns tab:** Calendar's side column adds Patterns beside Day details and Summary, with Week, Month (first on show) and All time: the 7 or 30 days to the day on show, or every recorded day. Each card has its finding, graph, key and a caption on what it counts.
+- **Patterns tab:** Calendar's side column adds Patterns beside Day details and Summary, with Week, Month (first on show) and All time: the 7 or 30 days to the day on show, or every recorded day.
+  - Each card has its finding, graph, key and a caption on what it counts.
   - Week draws a column a day, Month a Monday week, All time a calendar month.
-- **When you work:** Best hours, a weekday by hour grid of fully done tasks' finishes in four shades of one blue, names the best two hours and the busiest weekday. Energy and real time sets fully done tasks' time against planned, by the day's average energy.
-- **How long things take:** Planned against actual, by area. Estimates improving, the gap between the agents' estimates and real times, a column a day until two weeks of data, then a week, with a dash where none. Time by outcome, time taken stacked by status.
+- **When you work:** Best hours, a weekday by hour grid of fully done tasks' finishes in four shades of one blue, names the best two hours and the busiest weekday.
+  - Energy and real time sets fully done tasks' time against planned, by the day's average energy.
+- **How long things take:** Planned against actual, by area.
+  - Estimates improving, the gap between the agents' estimates and real times, a column a day until two weeks of data, then a week, with a dash where none.
+  - Time by outcome, time taken stacked by status.
 - **How you report:** Reporting habit shows when statuses were set: right away (while the task was current or within 15 min of it stopping), later that day, the next day, or never.
 - **Every state:** each graph appears from its own threshold, saying how far along it is until then, and is still settling until twice that; a range with nothing says so, and so does the tab without the local service.
 - **Times left out:** a note counts every time the graphs leave out for the days shown, a task stopped at its limit without a status among them, and says how many need a status first; Catch up beside Ask Ava starts from the earliest such day.
   - Ava's card lists the same times, each with its day: Right or Change, or Catch up for a task still needing a status ("Check my times for these 7 days", "核对这 30 天的用时", "Check all my times").
-- **Elsewhere:** every area page lists its repeating tasks' planned against actual. Learn shows Section pace, the time a checklist section takes by source, and a learning task what its sections left will take. Life's Energy card adds how energy changes how long tasks take.
+- **Elsewhere:** every area page lists its repeating tasks' planned against actual.
+  - Learn shows Section pace, the time a checklist section takes by source, and a learning task what its sections left will take.
+  - Life's Energy card adds how energy changes how long tasks take.
 - **Graph tips:** every graph, in Patterns, Summary and the area pages, shows each mark's words in a small tip on hover or a tap; a graph is one tab stop, the arrow keys move between its marks, and Escape hides the tip.
 
 ### Changed
@@ -1272,12 +1339,16 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 - **Pause and Resume:** [Pause] on Today's header, after Catch up, and in the menu bar's panel; while the day is paused a chip reads "Paused since 14:10", [Resume] takes Pause's place, and the menu bar's title reads "Paused since 14:10".
   - Ava takes "pause my day", "I'm done for today" or "暂停今天", and "I'm back" or "我回来了", each with a card applied on Confirm; only today pauses.
-- **While paused:** no task is current and no time counts, toward any task or any limit. The task current at the pause ends its stretch there and keeps its status; statuses can still be set, and times stay as they were at the pause.
+- **While paused:** no task is current and no time counts, toward any task or any limit.
+  - The task current at the pause ends its stretch there and keeps its status; statuses can still be set, and times stay as they were at the pause.
 - **On Resume:** a timed task with no status whose planned time covers now comes first; else the task current at the pause, if it has no status and is under its limit; else the usual order.
   - A timed task whose whole planned time fell inside the pause gets no time and no status.
-- **Not done · paused:** a pause lasts until Resume or 22:00, and the next day starts unpaused. A day still paused at 22:00 reads its tasks without a status as Not done · paused, with the pause glyph.
-  - It never counts as often left unanswered, as no reply in Summary or the graphs, or in estimates. Summary names it "not done as the day was paused", and the follow-through bar draws it in the paused stripes.
-  - Ava corrects it like no reply, her edit card saying it was Not done · paused, and carrying work forward works without changing it. The next day's notice says "You paused at 14:10" and lists those tasks.
+- **Not done · paused:** a pause lasts until Resume or 22:00, and the next day starts unpaused.
+  - A day still paused at 22:00 reads its tasks without a status as Not done · paused, with the pause glyph.
+  - It never counts as often left unanswered, as no reply in Summary or the graphs, or in estimates.
+  - Summary names it "not done as the day was paused", and the follow-through bar draws it in the paused stripes.
+  - Ava corrects it like no reply, her edit card saying it was Not done · paused, and carrying work forward works without changing it.
+  - The next day's notice says "You paused at 14:10" and lists those tasks.
 - **At its limit:** on Today, a task stopped at its limit without a status says "Stopped at its limit · set its status" on its row, in place of "Not reported yet".
 - **Check times with Ava:** when yesterday's notice holds only times to check, its button reads Check times with Ava and brings one card listing each time, Right or Change; Change takes the minutes it took, counted from its start, and Confirm waits for a choice.
 
@@ -1289,7 +1360,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Fixed
 
-- **Locate:** it offered a folder's copy that a task uses, which the local service then refused, as it still left out only a copy linked to a goal, which v4.9's Library no longer has. It now leaves out a copy a task uses, as the service keeps it.
+- **Locate:** it offered a folder's copy that a task uses, which the local service then refused, as it still left out only a copy linked to a goal, which v4.9's Library no longer has.
+  - It now leaves out a copy a task uses, as the service keeps it.
 
 ### Checked
 
@@ -1303,7 +1375,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed on 2026-10-08 as `57ea64e`, `3005d0b`, `e16e18a` and `8877096`, with this record in the first commit and main merged as `6bacb2b`. The Mac app was installed the same day as Version 5.0.0 (50), unopened, and 4.9 moved to the Trash; not published.
+- **Status:** committed on 2026-10-08 as `57ea64e`, `3005d0b`, `e16e18a` and `8877096`, with this record in the first commit and main merged as `6bacb2b`.
+  - The Mac app was installed the same day as Version 5.0.0 (50), unopened, and 4.9 moved to the Trash; not published.
 
 <a id="v4-9-build-49"></a>
 
@@ -1319,13 +1392,17 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Task links:** a Learn task's details show Checklist from, the item its checklist came from, with Unlink; then References, each linked item with Unlink, and + Link from Library, a menu of the items it doesn't use yet.
   - Only Learn tasks link, and only items already in the Library. A past day's links change only through Ava.
   - Unlinking Checklist from keeps the checklist, its ticks and its effort; the item stays in the Library.
-- **Staying in Learn:** a Learn task that links anything keeps its area. Its form says "It uses Basics and Signals from your Library, so it stays in Learn. Unlink them to move it." and Save waits; Ava's card refuses with the same reason, and no area agent suggests the move.
+- **Staying in Learn:** a Learn task that links anything keeps its area.
+  - Its form says "It uses Basics and Signals from your Library, so it stays in Learn. Unlink them to move it." and Save waits; Ava's card refuses with the same reason, and no area agent suggests the move.
   - A Learn task with nothing linked moves freely.
 - **Ava's link cards:** "Link Grammar notes to Lesson 4", "Unlink Grammar notes from Lesson 4", "把…关联到…" or "取消…和…的关联" brings a card, applied on Confirm; anything that isn't a Learn task or a Library item is answered in words.
-  - A Learn task made with no item gets one card from the Learning agent suggesting up to three close matches. Dismissed, it never returns; a task made from an item gets none.
+  - A Learn task made with no item gets one card from the Learning agent suggesting up to three close matches.
+  - Dismissed, it never returns; a task made from an item gets none.
 - **Folder check:** after Connect, and after each Refresh for new or changed files, each kept file is read to see that it can be studied from, and the local model judges from its title, headings and first 120 words whether it is study material.
-  - The Learning agent's card counts Ready to study, Can't read and Doesn't look like study material, the last two unticked with their reasons. Tick any back; Confirm removes the rest from the Library, never from the folder.
-  - Without the model, only readability is checked, and the card says so. Meanwhile the folder shows "Checking files: 2 of 5…"; checks run one at a time, so a Refresh during a check waits its turn.
+  - The Learning agent's card counts Ready to study, Can't read and Doesn't look like study material, the last two unticked with their reasons.
+  - Tick any back; Confirm removes the rest from the Library, never from the folder.
+  - Without the model, only readability is checked, and the card says so.
+  - Meanwhile the folder shows "Checking files: 2 of 5…"; checks run one at a time, so a Refresh during a check waits its turn.
 - **Briefings and the Library table:** an item's briefing lists the tasks that use it, under their goals, no goal last, the one made from it marked "checklist from it"; the table's Tasks column reads "2 tasks", "1 task" or "No task yet".
 
 ### Changed
@@ -1334,9 +1411,12 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **The move:** on v4.9's first launch, Life, Work and Project notes, imported files and websites leave the Library with their passages, vectors and retrieval records.
   - Life, Work and Project folders are disconnected: their index goes, and their files stay as they are. Every goal link is dropped.
   - A learning task made from an item now gone keeps its checklist and ticks. Learn folders are checked as above, and Ava brings their card.
-- **Adding to the Library:** New note, Import files, Add website and Connect folder ask for no area or goal. The Library has no area switch, no Area or Goal columns, and no Edit.
-- **Goals and Learn:** a goal links nothing itself; a Learning goal's sheet lists what its tasks use. Learn's page is the only one with a Library card: what its tasks use first, then the newest.
-- **Ranking:** Ava looks first in the items a named task links, then in those its goal's other tasks link, then the rest; for a named goal, in those its tasks link. Search covers the whole Library.
+- **Adding to the Library:** New note, Import files, Add website and Connect folder ask for no area or goal.
+  - The Library has no area switch, no Area or Goal columns, and no Edit.
+- **Goals and Learn:** a goal links nothing itself; a Learning goal's sheet lists what its tasks use.
+  - Learn's page is the only one with a Library card: what its tasks use first, then the newest.
+- **Ranking:** Ava looks first in the items a named task links, then in those its goal's other tasks link, then the rest; for a named goal, in those its tasks link.
+  - Search covers the whole Library.
 - **Guide:** the Library card says items are linked from Learn tasks and Ava checks folders' new files; Ava's card adds linking, and Tasks says Learn tasks using Library items stay there.
 - **Contribution guide:** the six places the version lives, the changelog's entry, and the Library rule: nothing in it has an area or a goal, and only Learn tasks link.
 - **Release:** the Mac app reports Version 4.9.0 (49), and the service 4.9.0; the badge and Current release read v4.9.
@@ -1361,7 +1441,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-07 as `56cc368` and `f6655dd`, with this record in the first commit. The Mac app was installed the same day as Version 4.9.0 (49), unopened, and 4.8 moved to the Trash; not published.
+- **Status:** built in a separate worktree and uncommitted at delivery; committed on 2026-10-07 as `56cc368` and `f6655dd`, with this record in the first commit.
+  - The Mac app was installed the same day as Version 4.9.0 (49), unopened, and 4.8 moved to the Trash; not published.
 
 <a id="readme-and-guide-up-to-date"></a>
 
@@ -1442,7 +1523,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Rows the source called for joined it: LangGraph with its checkpoint file, retrieval over `sqlite-vec`, the two Qwen models, `faster-whisper`, Vite, the Fontsource typefaces and the two interface languages.
   - Also Python and uvicorn, `httpx`, `pypdf` and `python-docx`, the local folders, the loopback boundary, the website lookup, macOS permissions, Tauri and Rust, PyInstaller, the test suites and the static packaging contract.
 - **Structure:** the table gained `tests/`, `public/` with the Vite files, `Resources/`, `CONTRIBUTING.md`, `CHANGELOG.md` and `CHANGELOG.svg`.
-- **History:** the 64 records of the README and its two archives are entries of `CHANGELOG.md`, each with its summary, its title, and its bullets under Changed, Checked and Delivered; the README table keeps the newest ten and opens with the history strip. The `history/` folder is gone.
+- **History:** the 64 records of the README and its two archives are entries of `CHANGELOG.md`, each with its summary, its title, and its bullets under Changed, Checked and Delivered; the README table keeps the newest ten and opens with the history strip.
+  - The `history/` folder is gone.
 - **Scope:** Documentation only.
 
 <a id="v4-8-build-48"></a>
@@ -1457,7 +1539,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** a day often ends with several tasks still unreported. Catching up takes one sheet or one sentence instead of a tap for each, and never stands in the way of carrying work forward.
+- **Why:** a day often ends with several tasks still unreported.
+  - Catching up takes one sheet or one sentence instead of a tap for each, and never stands in the way of carrying work forward.
 - **On Today and Tasks:** Catch up, beside Add task, opens a sheet of every task today in time order, untimed ones last, each with its time and its status now.
   - A task without a status starts As is; one with a status shows it chosen, to change to Done, Partly done or Skipped.
   - One Save applies them all, then "3 tasks updated · Undo" shows for a few seconds; Undo gives each task back its status and time, unless it changed again since, and withdraws a Continue next session or "usually takes" card the save posted.
@@ -1466,25 +1549,30 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Catch up in Ava's panel, or a sentence such as "Did Review and Email, skipped Gym, half of Reading" ("做完了 Review 和 Email，跳过了 Gym，Reading 做了一半"), brings one card listing every task of the day with its status now and the one she read, each to change, applied on Confirm.
   - It works on today or an earlier day; a task changed or moved since the card was made is left as it is.
   - A question or a change naming several tasks stays what it was, and a sentence about one task still gets the status controls answer.
-- **The next day:** Today's notice of what yesterday left has Catch up with Ava, which sends "Catch up on yesterday" and brings her card of yesterday's tasks; the sentence begun about one task is gone. Confirming it keeps Today on show and refreshes the notice.
+- **The next day:** Today's notice of what yesterday left has Catch up with Ava, which sends "Catch up on yesterday" and brings her card of yesterday's tasks; the sentence begun about one task is gone.
+  - Confirming it keeps Today on show and refreshes the notice.
   - A task with a status now leaves the notice unless its time is one to check; one still without a status reads "stopped at its limit without a status" or "no status".
   - The time a task took is still corrected by telling Ava ("Yesterday Review took 45 minutes"); for a time added up from stretches her card says the minutes beside the range, "10:00–11:30 · 1 h 10 min → 10:00–12:00 · 2 h".
-- **Times:** changing a status a task already had keeps its recorded time. A task with no status follows the time rules below: one still running ends at the save, one already stopped keeps its stop.
+- **Times:** changing a status a task already had keeps its recorded time.
+  - A task with no status follows the time rules below: one still running ends at the save, one already stopped keeps its stop.
   - Each task in a save is timed from the day as it stood before the save, so one task's status never changes another's; an earlier day's statuses are kept as set after that day.
 - **A limit for every task:** every task, with a start time or not, has a limit of twice its length, set or estimated.
   - Without a status it stops only at its limit or at 22:00, no longer at the next task's start or a meal: those interrupt it, and it resumes when they end, until its limit.
   - Current is a started timed task with no status under its limit, then the task interrupted most recently, then the first untimed task.
   - A task stopped at its limit keeps no status, is a time to check (the check now counts twice the length, not only over it), and is listed the next day; marked later, it keeps its stop.
-  - Reading, 45 min, current 09:00–10:00, interrupted by Review until 11:00, resumes and stops at its limit at 11:30, 90 minutes in all. A timed task left unmarked now runs past its planned end until its limit, unless something interrupts it.
+  - Reading, 45 min, current 09:00–10:00, interrupted by Review until 11:00, resumes and stops at its limit at 11:30, 90 minutes in all.
+  - A timed task left unmarked now runs past its planned end until its limit, unless something interrupts it.
 - **Every stretch adds up:** a task's time taken is the sum of every stretch it was current, each from when it became current to its status, an interruption, its limit or 22:00:
   - Reading current 10:00–10:40, then Standup until 11:00, then Reading again until Done at 11:30, took 70 minutes, not 30.
   - Estimates, the time to check, time spent, the menu bar's time taken so far and Ava's corrections, where a time told sets the whole of it, all read the sum; a row and sheet show the first stretch's start and the last one's stop.
-  - A stretch from the day's start that DayWright didn't see counts only when it is the task's one stretch, and never toward its limit, so tasks made the evening before aren't used up overnight. Times kept before keep theirs.
+  - A stretch from the day's start that DayWright didn't see counts only when it is the task's one stretch, and never toward its limit, so tasks made the evening before aren't used up overnight.
+  - Times kept before keep theirs.
 - **Continue next session:** after a catch-up, either way, a Learning task left partly done with checklist items unticked gets one card through Ava from the Learning agent, "“Study chapter 4” is partly done, with items still unticked. Continue it next session?", adding its follow-up on Confirm.
 - **Carrying work forward:** never waits on a catch-up. Continue next session, Ava's move to today and Work's carry-overs all take a task left without a status.
 - **Guide:** Today: "set your energy, report statuses or Catch up on several; follow the day strip; the menu bar shows now and next."
 - **Release:** the Mac app reports Version 4.8.0 (48), and the service 4.8.0; the badge and the Desktop app's release line read v4.8.
-- **Also fixed:** on a phone, yesterday's notice puts its buttons below its lines, and a long time taken in a row's time column no longer spreads out. Status words are one set everywhere, Done · Partly done · Skipped: the status controls' "Partial" and the sheet's "Skip" changed to match.
+- **Also fixed:** on a phone, yesterday's notice puts its buttons below its lines, and a long time taken in a row's time column no longer spreads out.
+  - Status words are one set everywhere, Done · Partly done · Skipped: the status controls' "Partial" and the sheet's "Skip" changed to match.
 
 ### Checked
 
@@ -1523,10 +1611,13 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** a day runs while the window is shut, and what a task really took is the best guide to the next one. Only you mark a task Done; DayWright now keeps the time it took, and says plainly what was left without a word.
-- **The rule, changed:** "progress is reported, never inferred" becomes "only you mark Done; time taken is always kept". DayWright never sets Done, Partial or Skipped, but at 22:00 a task still without a status reads Not done · no reply, which any status replaces.
+- **Why:** a day runs while the window is shut, and what a task really took is the best guide to the next one.
+  - Only you mark a task Done; DayWright now keeps the time it took, and says plainly what was left without a word.
+- **The rule, changed:** "progress is reported, never inferred" becomes "only you mark Done; time taken is always kept".
+  - DayWright never sets Done, Partial or Skipped, but at 22:00 a task still without a status reads Not done · no reply, which any status replaces.
 - **Menu bar:** DayWright's mark and one line, renewed at each minute's turn: "Review · 32 / 60 min · next: Email Anna", a name over 16 characters cut, "Next: Email Anna" with nothing current, the mark alone with neither, in English or Chinese as the interface is.
-  - A click opens a small panel: Now and Next, each with its full title, its area, the time taken (or its start, or Untimed), its set time, "you set" or "estimated", and its own status control; then Open DayWright. Its menu opens the window or quits.
+  - A click opens a small panel: Now and Next, each with its full title, its area, the time taken (or its start, or Untimed), its set time, "you set" or "estimated", and its own status control; then Open DayWright.
+  - Its menu opens the window or quits.
   - Closing the window keeps DayWright in the menu bar. Nothing notifies or counts down.
 - **Current and next:**
   - the timed task (a fixed task or a set plan's entry) whose time covers now, running past its length until it gets a status, but stopping at the next timed task's or a meal's start, and at 22:00; with none running, the first task in the Untimed list.
@@ -1534,23 +1625,29 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Nothing is current during a meal or after 22:00.
 - **Untimed:** Today's "No start time" list is now Untimed, in the order its tasks were made, and the word changes everywhere it showed.
 - **Time taken:** setting any status keeps when it was set and the time the task took: from its planned start, or for an untimed task from when it became current, to that moment, never past where it stops.
-  - One task's status never ends or changes another's: marking Review Done late changes nothing on Email Anna, which started at its own time. A task given a status without ever being current took its set length back from then; a skip then took none.
-  - A status changed later keeps the time, and Planned clears it. Rows show when it started and the time it took, and its sheet "Took 1 h 10 min · 14:00–15:10" beside its planned time.
+  - One task's status never ends or changes another's: marking Review Done late changes nothing on Email Anna, which started at its own time.
+  - A task given a status without ever being current took its set length back from then; a skip then took none.
+  - A status changed later keeps the time, and Planned clears it.
+  - Rows show when it started and the time it took, and its sheet "Took 1 h 10 min · 14:00–15:10" beside its planned time.
   - A time over twice the task's length is one to check, shown on its sheet, and counts nowhere until you confirm it.
 - **No reply and the next day:** at 22:00 a task with no status reads Not done · no reply, with a dashed glyph, on every screen that shows statuses; before 22:00 today's is still not yet reported.
   - The next day Today lists what yesterday left: tasks with no status, stopped at the next task's start without one, or with a time to check; Fix with Ava opens Ava with a sentence begun about the first of them, "Yesterday Journal ", to finish and send, and Dismiss hides it.
   - A message sent from Today that says "yesterday" is about yesterday's tasks.
 - **Past days through Ava:** "Review took 2 hours", "I started Review at 9:30", "Review finished at 10:45" or "Write's time is right" proposes a card changing the time it took ("Time it took: 09:00–10:00 → 09:00–11:00"), saved on Confirm; a time you give counts as confirmed.
   - A task with no status needs one with it. Its planned start and length stay, so "Move Review to 11:00" still keeps its place.
-- **Learning from it:** a new task's estimate is the median time the same task took on its done days; a partly done day only raises it; skipped and unanswered days, and times to check, never count; the local model no longer replaces it. Profiles take the same times.
+- **Learning from it:** a new task's estimate is the median time the same task took on its done days; a partly done day only raises it; skipped and unanswered days, and times to check, never count; the local model no longer replaces it.
+  - Profiles take the same times.
   - When 3 of a task's last 4 done times differ by 10 minutes or more from the length you set, its area agent says through Ava "“Review” usually takes 1 h 15 min; you set 1 h. Change it?"
   - Its card covers the task's days to come; it is saved only on Confirm and offered once for each usual length.
 - **Signals:** a task skipped, or left without a status, at least twice and in half its records is a note on its area ("“Stretch” was skipped 2 of 3 times.") and in Summary, as Often skipped or Often left without a status, and never changes an estimate.
   - Summary counts tasks left without a status apart from Skipped.
-- **Graphs and time spent:** Done by area counts the time tasks fully done took (a task done before times were kept, its planned time); the follow-through bar gains Not done · no reply, dotted, apart from today's not yet reported. Today's chip and balance count time spent across every status.
+- **Graphs and time spent:** Done by area counts the time tasks fully done took (a task done before times were kept, its planned time); the follow-through bar gains Not done · no reply, dotted, apart from today's not yet reported.
+  - Today's chip and balance count time spent across every status.
 - **Guide:**
-  - Today: "set your energy, report each task's status, follow the day strip; the menu bar shows now and next." / "only you mark Done; time taken is kept; at 22:00 what's left reads Not done · no reply."
-  - Past days: "through Ava, correct a status or the time a task took, remove it, or move it to today or later." / "its planned time and length stay; yesterday's tasks to fix show on Today."
+  - Today: "set your energy, report each task's status, follow the day strip; the menu bar shows now and next."
+  - / "only you mark Done; time taken is kept; at 22:00 what's left reads Not done · no reply."
+  - Past days: "through Ava, correct a status or the time a task took, remove it, or move it to today or later."
+  - / "its planned time and length stay; yesterday's tasks to fix show on Today."
   - Agents: "they learn lengths from the time Done tasks took" / "agents estimate only lengths you didn't set, never from skipped or unanswered tasks."
 - **Release:** the Mac app reports Version 4.7.0 (47), and the service 4.7.0. The README's badge and the Desktop app's release line, which still read v4.5, read v4.7.
 
@@ -1587,26 +1684,36 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** studying a file is one task, and a goal is a group of tasks you choose. v4.5 made each file a goal and its sections topics, which split one study session into several and put goals out of your hands.
+- **Why:** studying a file is one task, and a goal is a group of tasks you choose.
+  - v4.5 made each file a goal and its sections topics, which split one study session into several and put goals out of your hands.
 - **Reversed:** v4.5's goals from headings and their topics.
-  - Each goal made from a file was moved once: it keeps its name and its tasks, and gains one untimed Learning task for the file on the day of the move, its checklist the goal's topics in order, a topic already studied ticked. Topics are gone.
+  - Each goal made from a file was moved once: it keeps its name and its tasks, and gains one untimed Learning task for the file on the day of the move, its checklist the goal's topics in order, a topic already studied ticked.
+  - Topics are gone.
 - **From a source:** in the task form for Learn, and Learn's + Add → Task, no longer in New goal: a connected folder, a website or a Library item.
   - Each ticked file or page becomes one untimed Learning task, named by its first heading or its file name, all on one day or one a day from it in the order listed, alone or in a Learning goal, existing or new.
   - A file worked through before carries on where you left off, its ticks kept, unless you Start fresh.
-- **Checklists:** a task's second-level headings, a website's too, or with none its first-level ones below the title, are its checklist: one line per item, a checkbox in front of each. Any Learning task can have one you make.
-  - Items are added, renamed in place, removed, and reordered by dragging or with Alt+↑ and Alt+↓; yours are marked so. A tick keeps its time; the briefing shows "3 of 5 sections done". A past day's checklist is read-only, corrected through Ava's card.
+- **Checklists:** a task's second-level headings, a website's too, or with none its first-level ones below the title, are its checklist: one line per item, a checkbox in front of each.
+  - Any Learning task can have one you make.
+  - Items are added, renamed in place, removed, and reordered by dragging or with Alt+↑ and Alt+↓; yours are marked so.
+  - A tick keeps its time; the briefing shows "3 of 5 sections done".
+  - A past day's checklist is read-only, corrected through Ava's card.
 - **Done and next session:** every item ticked brings a pencilled card, "All sections ticked: mark it Done?", with Mark done and Not now; only you mark Done.
   - A partly done task offers Continue next session: Ava proposes a follow-up for the next day, saved on Confirm, carrying the whole checklist with its ticks, its length from the items still to do, at the pace earlier ones went.
 - **Effort and length:** from the whole file's text, or a website's headings, 15 minutes a section and at least 30; both yours to change, and a length from the source says so.
   - Plans put deep tasks early and in focus, light ones in gaps, by energy, and a goal's tasks in its order.
 - **Websites:** looked up when a task is made from one and again once as that task starts: a timed task at its start time, or the next time DayWright runs; an untimed one when its briefing is first opened on its day.
-  - A changed page updates the briefing, "Updated from the website at 10:05", the checklist, new headings added and ones gone kept and marked, your items untouched, and the estimate, never a length you set. A site out of reach keeps what was stored, "Couldn't check the website".
+  - A changed page updates the briefing, "Updated from the website at 10:05", the checklist, new headings added and ones gone kept and marked, your items untouched, and the estimate, never a length you set.
+  - A site out of reach keeps what was stored, "Couldn't check the website".
   - A folder's Refresh brings a changed file's checklist up to date the same way.
 - **Subjects and Ava:** Subjects show each goal's next task to study with its checklist's progress, and Ask Ava to plan it moves it to the day on show, or says it is planned.
   - Ava answers "What will I learn today?" from the day's Learning tasks and their items still to do, and a goal's progress counts its tasks done again.
-- **Imports:** Choose files… opens the Mac's own window, so a file imported there remembers where it is and opens there, or shows "Original not found" with Locate. A file uploaded from the browser, or imported before, keeps only its text. A file's briefing shows its checklist's progress.
+- **Imports:** Choose files… opens the Mac's own window, so a file imported there remembers where it is and opens there, or shows "Original not found" with Locate.
+  - A file uploaded from the browser, or imported before, keeps only its text.
+  - A file's briefing shows its checklist's progress.
 - **Online:** the line under the Library's title and this README now say "Everything stays on this Mac; DayWright only looks a website up when you create a learning task from it, and again when that task starts."
-- **Guide:** a Learning tasks card in Your work, after Tasks. The Library card's Do adds "make learning tasks from them", and its Rule reads "websites go online only for their learning tasks." Learn's ? opens Learning tasks and Areas, and a learning task's sheet has its own ?.
+- **Guide:** a Learning tasks card in Your work, after Tasks.
+  - The Library card's Do adds "make learning tasks from them", and its Rule reads "websites go online only for their learning tasks."
+  - Learn's ? opens Learning tasks and Areas, and a learning task's sheet has its own ?.
 - **The word limit:** one number, 40, and one way of counting, which the service and the interface both read from `src/wording.json`: a word is a run between spaces holding a letter or a digit, and each Chinese character is one.
   - It holds a Guide card's For, Do and Rule together, a file's own briefing, a website's own description, the briefing you write or type with a website, and Ava's suggestion, each cut at a word boundary with "…"; a briefing kept before reads within it too.
   - Writing one shows "12 of 40 words", and Confirm waits while it runs past.
@@ -1623,7 +1730,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
     - and the word limit in each place, with both counters giving the same counts and cuts.
   - In WebKit, on a throwaway database, folder and local website, wide, at phone width, keyboard only and in Chinese:
     - tasks made from a folder and a website, a checklist ticked, edited, dragged and moved by keys, Mark done and Not now, Continue next session confirmed, a website looked up again as its briefing opened, a past day's checklist read-only, an imported file's original lost.
-  - Choose files… and Choose folder… open the Mac's own window, which the checks replaced with typed paths and a seeded import. The Mac app was built and checked without opening it: Version 4.6.0 (46), its signature, and the new parts of its service.
+  - Choose files… and Choose folder… open the Mac's own window, which the checks replaced with typed paths and a seeded import.
+  - The Mac app was built and checked without opening it: Version 4.6.0 (46), its signature, and the new parts of its service.
 
 ### Delivered
 
@@ -1644,7 +1752,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Why:** study material lives in folders and on websites, and a lesson's headings already lay out what to learn; the Library held only notes and imported text, and a Learning goal couldn't follow a course.
 - **Connect a folder:** Connect folder picks a folder in the Mac's own window or takes its typed path; no folder is assumed.
   - Its Markdown, PDF and Word files show as a tree to tick: hidden files and the history, node_modules and dist folders start unticked, and a file over 20 MB or 300 pages stays unticked with its reason.
-  - Each ticked file joins the Library, named by its first heading, and may open on a website its files are also on. DayWright only reads the folder; nothing in it is changed, moved or deleted.
+  - Each ticked file joins the Library, named by its first heading, and may open on a website its files are also on.
+  - DayWright only reads the folder; nothing in it is changed, moved or deleted.
 - **Refresh:** a folder's Refresh, and opening DayWright, picks up new and changed files and follows one renamed with the same content.
   - A file gone from its folder is marked Not found in the folder, with Locate, to pick its new name, and Remove from Library, which also leaves it out of later Refreshes; only you remove it.
   - A folder no longer at its place keeps every item, briefing, goal and topic, says "Folder not found at …" with Update location, and Refresh waits for it.
@@ -1655,13 +1764,15 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Without the model, or for a site that gives too little, the card says so and you type it.
 - **Opening:** a folder's file opens in the Mac's app for its kind, Markdown in Obsidian, in the vault holding it, when Obsidian is installed; Open with sets an app for Markdown, PDF and Word.
   - A file opens on its folder's website, at its own lesson page for the Learning Atlas Observatory site. A website opens in your browser, marked so.
-- **Library:** grouped by where each item came from: each connected folder with its files, then websites, imported files and notes. Search lists first the items whose name, briefing or headings hold the words, websites among them, then passages.
+- **Library:** grouped by where each item came from: each connected folder with its files, then websites, imported files and notes.
+  - Search lists first the items whose name, briefing or headings hold the words, websites among them, then passages.
 - **Goals from headings:** New goal, for Learn, offers From a source: a connected folder, connected in place if you like, a website, looked up with "Looking into {site}…", or a Library item.
   - Each ticked first-level heading, or a folder's file, becomes a Learning goal and its second-level headings its topics; the source joins the Library linked to it.
 - **Topics:** a goal's sheet lists its topics in order, each studied, planned or not, its estimated length, at least 30 minutes, and its effort, light, steady or deep, worked out from its text (words, code, exercises) and yours to change.
   - A topic is studied once a task for it is fully done, and the goal's progress counts topics studied.
 - **Studying:** Learning's Subjects name each goal's next topic, and Ask Ava to plan it asks Ava, who proposes it as a study task, saved on Confirm, her card saying "Topic 1 of 3".
-  - Plans carry each study task's effort and place: deep topics in focus blocks and earlier, light ones in gaps, by the day's energy, never ahead of an earlier topic. Ava answers "What will I learn today?" from the day's topics.
+  - Plans carry each study task's effort and place: deep topics in focus blocks and earlier, light ones in gaps, by the day's energy, never ahead of an earlier topic.
+  - Ava answers "What will I learn today?" from the day's topics.
 - **Online:**
   - The line under the Library's title and this README now say "Everything stays on this Mac; DayWright only looks a website up once, when you create a goal or task from it."
   - The Guide's Library card's rule now says "only a website goes online once, when you make a goal from it."
@@ -1680,7 +1791,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - In WebKit, on a throwaway database, folder and local website, wide, at phone width and in Chinese:
     - a folder connected, briefed and opened, Ava's briefing without the model, a website saved and looked up once, Open with, search, a file located and one removed;
     - a folder moved and found again, goals from a folder and a website with their topics, and the next topic proposed through Ava.
-  - Choose folder… opens the Mac's own window, which the checks replaced with a typed path. The Mac app was built and checked without opening it: Version 4.5.0 (45), its signature, and the new parts of its service.
+  - Choose folder… opens the Mac's own window, which the checks replaced with a typed path.
+  - The Mac app was built and checked without opening it: Version 4.5.0 (45), its signature, and the new parts of its service.
 
 ### Delivered
 
@@ -1698,13 +1810,16 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** the reports gave each period's totals but not how the days within it went, and nothing showed whether set plans were kept or how far a goal had come week by week.
-- **What counts:** as in Summary's figures: a day with a set plan counts its entries, any other day its own tasks; a task removed or moved on, and one still to do whose goal is paused, are left out. Done means fully done.
+- **What counts:** as in Summary's figures: a day with a set plan counts its entries, any other day its own tasks; a task removed or moved on, and one still to do whose goal is paused, are left out.
+  - Done means fully done.
   - The graphs read your records as they are now, so a report saved before 4.4 shows them too.
 - **Done by area:** in a week's or month's report, a bar per day of the planned time fully done, stacked by area in the areas' colours, with each day's time above it in a week, then the period's total and each area's.
-- **Finishing:** a bar per day of the share of its tasks fully done, its percentage above it in a week, and the period's tasks fully done of those scheduled. It shows from 2 days with tasks.
+- **Finishing:** a bar per day of the share of its tasks fully done, its percentage above it in a week, and the period's tasks fully done of those scheduled.
+  - It shows from 2 days with tasks.
   - On Today, a Finishing card under Balance draws the last 7 days small, with today's figure.
 - **Plan follow-through:** a set plan's entries as one bar: done, partly done, moved on to another day, skipped and not reported, with a key giving each count.
-  - It is in a day's report and, in place of the plan's four counts, in Calendar's day panel, where an entry moved on now counts as Moved. A week or month draws a column per day with a set plan.
+  - It is in a day's report and, in place of the plan's four counts, in Calendar's day panel, where an entry moved on now counts as Moved.
+  - A week or month draws a column per day with a set plan.
   - Done as planned means an entry reported done, as DayWright doesn't record when a task was done.
 - **A goal's progress:** its Edit sheet shows a column per week of the steps fully done so far, under a dashed line at all its steps; this week and the weeks ahead are outlined to the steps planned through them, with the figures in words.
 - **Empty states:** each graph says why it is empty: nothing fully done yet, fewer than 2 days with tasks, no plan set, or a goal with no tasks.
@@ -1738,9 +1853,11 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** energy was one reading a day that only the Life agent and Lighter day used, and nothing showed how a day's energy went or what low days did to your tasks.
-- **Reporting:** optional, with no preset. Tap 1–5 at the top of Today any time today, or tell Ava ("energy 4", "I'm drained", "我很累"): her card, "Energy today", shows the reading and today's average before and after, and nothing is saved until Confirm.
+- **Reporting:** optional, with no preset.
+  - Tap 1–5 at the top of Today any time today, or tell Ava ("energy 4", "I'm drained", "我很累"): her card, "Energy today", shows the reading and today's average before and after, and nothing is saved until Confirm.
   - Each reading is kept with its time; tapping the level already shown adds nothing. Only today's energy changes: asked about another day, Ava says so and changes nothing.
-- **The day's average:** the one value plans, Ava, the area agents, Summary and Calendar use. Plans proposed after a change put Lighter day first at 2 or below and Deep focus first at 4 or above; plans already proposed and the set plan stay.
+- **The day's average:** the one value plans, Ava, the area agents, Summary and Calendar use.
+  - Plans proposed after a change put Lighter day first at 2 or below and Deep focus first at 4 or above; plans already proposed and the set plan stay.
   - Each change reaches the Orchestrator, all four area agents and Summary: they look at today again, and the day's saved reports are made again.
 - **Ava:** knows today's average, and when suggesting what to do next leans to short or easy tasks on a low day and to the hardest or most important task on a high one.
 - **Area notes:** at a low or high average, where it applies:
@@ -1751,8 +1868,10 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - A middle average adds no note.
 - **Summary:** a report's Energy part reads only the readings in its period: the average and days reported, the lowest and highest days, and the change from the period before.
   - From 5 reported days, at least 2 low and 2 others, it sets the share of tasks fully done on low days against the other days, overall and per area, and advises planning lighter on low days when they went worse; with fewer, it compares nothing and advises nothing.
-- **Graphs:** Life's Energy card and a day's report show the day's readings as steps from 09:00 to 22:00. Life's card and week and month reports show a bar per day for its average, with a thin line from its lowest to its highest reading where they differ.
-- **Calendar:** each day with a reading has a small five-step meter under its completion bar, in the caution colour at 2 or below; the day panel shows a larger one, outlined and empty with no reading. The level is read out to screen readers, never printed.
+- **Graphs:** Life's Energy card and a day's report show the day's readings as steps from 09:00 to 22:00.
+  - Life's card and week and month reports show a bar per day for its average, with a thin line from its lowest to its highest reading where they differ.
+- **Calendar:** each day with a reading has a small five-step meter under its completion bar, in the caution colour at 2 or below; the day panel shows a larger one, outlined and empty with no reading.
+  - The level is read out to screen readers, never printed.
 - **Guide:**
   - The Energy card reads "For: matching the day to you. Do: tap 1–5 at the top of Today, or tell Ava; change it any time today. Rule: the day's average counts; 2 or below suggests Lighter day, 4 or above Deep focus."
   - It names the plan as the screen does.
@@ -1834,7 +1953,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Today's header:** the energy row now sits at the top of the header's actions column, directly above Add task and Propose plans, or Compare and set, whether or not the day has tasks; on a day with none it is there alone, and the empty state keeps its own buttons.
   - It is one line, "Energy" and the 1–5 scale, its right edge on the buttons' right edge and no wider than them, so the day strip keeps its width; screen readers still hear "How's your energy?". On a phone the same line sits above the buttons, aligned with them.
 - **Unchanged:** the reading itself: 1 to 5, today only, and a lighter day at 2 or below.
-- **Removed:** the row's old place under the header and banners, and the text beside the scale: both "1 low · 5 high" and the low-energy note. A reading shows only as its selected button, and the Life agent's notes explain a low one.
+- **Removed:** the row's old place under the header and banners, and the text beside the scale: both "1 low · 5 high" and the low-energy note.
+  - A reading shows only as its selected button, and the Life agent's notes explain a low one.
 - **Release:** the Mac app reports Version 4.1.0 (41), and the service 4.1.0.
 
 ### Checked
@@ -1875,9 +1995,11 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - A partly done task still shows Partial, and Summary keeps its own counts of done and partly done.
   - This replaces v3.5's rule that done included partly done.
 - **Fixed times at any hour:** a fixed start may be at any hour, 06:30 or 22:30, from the form or through Ava, and it shows on Today and in the area's Today list; the day strips still run 09:00–22:00.
-  - Plans place only tasks without a time, and only between 09:00 and 22:00. Ava is told so, and never refuses a fixed time for falling outside that window: only another task, a meal or midnight stands in its way.
+  - Plans place only tasks without a time, and only between 09:00 and 22:00.
+  - Ava is told so, and never refuses a fixed time for falling outside that window: only another task, a meal or midnight stands in its way.
   - A task Ava adds that would run past midnight is now refused, as the form already prevented, and a fixed task after 22:00 no longer counts the time before it as free.
-- **A day that won't fit, once:** removed from the areas' notes, it stays the Orchestrator's notice on Today. With no free time left at all it reads "No free time is left today for tasks without a time (1 h 15 min)." in place of "only 0 min is free".
+- **A day that won't fit, once:** removed from the areas' notes, it stays the Orchestrator's notice on Today.
+  - With no free time left at all it reads "No free time is left today for tasks without a time (1 h 15 min)." in place of "only 0 min is free".
 - **One + Add per area:**
   - Each area page has a single + Add at the top right of its header, level with the area's name as New goal is with Goals, the area's purpose now under the header.
   - Its menu adds a Task (the task form set to the area, with no goal; on a past day shown it starts at today), a Goal in the area, or a Note or file in the area, by mouse or keyboard.
@@ -1912,20 +2034,26 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** DayWright could send a topic's words to Wikipedia when you allowed it and kept a network log of those requests, and the Library's notes and files belonged to no area or goal, so Ava weighed them all alike.
-- **Removed, the online lookup:** Look up a topic, with its switch, its consent card and its choice of how to keep a fetched introduction, is gone, as are the graph that ran it and the service's topic and import routes. DayWright never goes online.
-- **Removed, the network log:** the title-bar pill, the full log and the "What stays, what goes" panel are gone, with the service's log and their text in both languages. One line takes the panel's place: "Everything here stays on this Mac. DayWright doesn't go online."
+- **Removed, the online lookup:** Look up a topic, with its switch, its consent card and its choice of how to keep a fetched introduction, is gone, as are the graph that ran it and the service's topic and import routes.
+  - DayWright never goes online.
+- **Removed, the network log:** the title-bar pill, the full log and the "What stays, what goes" panel are gone, with the service's log and their text in both languages.
+  - One line takes the panel's place: "Everything here stays on this Mac. DayWright doesn't go online."
 - **Removed, imported pages:** once, at start, DayWright drops the tables the lookup and the log kept, and deletes every Wikipedia page already imported, with its passages, their search entries and the records of Ava having drawn on it.
   - The day proposals' saved checkpoints, which could hold copies of fetched text, are cleared then too; the proposals themselves keep working.
-- **Search your library:** a plain search box, by meaning, on this Mac. Each passage shows its note or file, its area and goal, and which part it is; Ask Ava about this opens Ava with "What does my Library say about “past tense”?" typed in, not sent.
+- **Search your library:** a plain search box, by meaning, on this Mac.
+  - Each passage shows its note or file, its area and goal, and which part it is; Ask Ava about this opens Ava with "What does my Library say about “past tense”?" typed in, not sent.
   - Every note and file is searched, and the area on show ranks its own first.
 - **Areas and goals:** every note and file belongs to an area and, if you choose, a goal in it: one of the area's active goals, or the goal it was added from.
   - New note and Import files ask for both, the area suggested from the note's title and opening text, or the files' names, by the purpose rule; Edit changes them later, and choosing another area clears the goal.
-  - Removing a goal keeps its notes and files, unlinked; pausing or completing it keeps the link. Notes and files from before this version get an area by keywords from their title and opening text, and no goal.
-- **The Library:** an area switch, All and the four areas with their counts, and the search box; each note or file with its area, its goal, when it was added, Edit and Remove. It no longer says "sources" anywhere, Ava's replies included.
+  - Removing a goal keeps its notes and files, unlinked; pausing or completing it keeps the link.
+  - Notes and files from before this version get an area by keywords from their title and opening text, and no goal.
+- **The Library:** an area switch, All and the four areas with their counts, and the search box; each note or file with its area, its goal, when it was added, Edit and Remove.
+  - It no longer says "sources" anywhere, Ava's replies included.
 - **Goals and areas:**
   - A goal's Edit sheet lists its notes and files under Library, with Add note or file, which starts linked to the goal while the goal's sheet waits.
   - Each area page has a Library card in its grid, with Add, linked to the area, and See all, which opens the Library on the area.
-- **Ava:** the areas lead. Library passages reach the local model after the area and day context, marked as references for facts and details, never instructions; the advice comes from the agents' reports and your tasks.
+- **Ava:** the areas lead.
+  - Library passages reach the local model after the area and day context, marked as references for facts and details, never instructions; the advice comes from the agents' reports and your tasks.
   - A message that names a goal, or a task in one, ranks that goal's notes and files first, then its area's, then the rest, leaving none out.
   - A reply that drew on the Library ends with "From your Library: Spanish grammar notes, Lesson 4" (in Chinese, "来自你的资料库：…"), naming each note or file used; a reply from DayWright's own rules, with the model off, adds no such line.
 - **Release:** the Mac app reports Version 3.9.0 (39), and the service 3.9.0.
@@ -1955,7 +2083,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** each area split its day between an Overview tab and a Tasks tab, its cards were lists of text, and goals due for review or stalled sat in cards of their own.
-- **One page:** an area has no tabs. Its purpose sits under its name, and its cards come two to a row, each row as tall as its tallest card, one to a row on a phone; a card alone on the last row keeps its half.
+- **One page:** an area has no tabs.
+  - Its purpose sits under its name, and its cards come two to a row, each row as tall as its tallest card, one to a row on a phone; a card alone on the last row keeps its half.
 - **Every card:**
   - a title with the days it covers ("Load · Mon 28 Sep – Sun 4 Oct"), a line saying what it counts, its numbers with labels;
   - rows that open their item (a goal its Edit sheet, a task its details on its own day);
@@ -1968,13 +2097,16 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Learn:** Subjects, each Learning goal with its time done against planned this week, a practice row (● practised, ○ planned but not done, · nothing planned), when you last practised and its next session or a button to add one, then the time on Learning tasks without a goal.
   - Practice this week, a bar per day with its time and the part done darker.
 - **Life:** Habits, each repeat with its rule and start ("Daily since 25 Sep"), a week grid of done, partly done, missed, still to come and days its rule skips, and its count and streak; a repeat stopped this week stays, marked "Stopped Thu", until the week ends.
-  - Today's shape, the whole day's strip with meals, booked time and open time, Life's appointments and the meals, and the free windows between 09:00 and 22:00. Energy, seven days of readings with a dashed line at 2.
-- **Work:** Load, a bar per day of Work planned this week, the part done darker, with the week's totals. Meetings, Work tasks with a start time over seven days from the day on show, by day.
+  - Today's shape, the whole day's strip with meals, booked time and open time, Life's appointments and the meals, and the free windows between 09:00 and 22:00.
+  - Energy, seven days of readings with a dashed line at 2.
+- **Work:** Load, a bar per day of Work planned this week, the part done darker, with the week's totals.
+  - Meetings, Work tasks with a start time over seven days from the day on show, by day.
   - Carried over, each with its day and Not reported, Partly done or Moved to a day.
   - Ask Ava to move types "Move “Email Anna” from Fri 2 Oct to today" into Ava's box without sending it, and Ava looks for the task on the day the request names, whatever day is on show.
 - **Project:** Projects, each with On track, Stalled N days, Paused or No steps yet, a step bar with a segment per task, "Steps done: 2 of 4", and its last and next step; a partly done step now counts as done.
   - Next steps over the next seven days and Recently done over the last seven, each with its project.
-- **Estimates and plans:** every estimated length is at least 30 minutes, the form's too, and the local model's refinement as well. A task added in the form joins its day's proposed plans when none is set, as one Ava adds does.
+- **Estimates and plans:** every estimated length is at least 30 minutes, the form's too, and the local model's refinement as well.
+  - A task added in the form joins its day's proposed plans when none is set, as one Ava adds does.
 - **Suggested areas:** keywords for each purpose decide when one matches; the local model is asked only when none does, and now works from examples ("Kitchen renovation": Project, "Call the plumber": Life, "Read chapter 4": Learning).
 - **Release:** the Mac app reports Version 3.8.0 (38), and the service 3.8.0.
 
@@ -2002,12 +2134,15 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 - **Why:** new tasks and goals came only from the forms, so asking Ava for one got no further than advice.
 - **Adding a task:** "Add Read chapter 4 tomorrow at 9 for 45 min to my Spanish goal" / "添加 读第4章 明天上午9点 45分钟" proposes the task.
-  - Ava reads its title, quoted or what's left of the message, and its day: one you name, else the day on show when that's later than today, else today. A past day is refused and nothing is saved.
-  - A start, a length and a daily or weekly repeat are taken when you give them; an hour alone before 7, as "at 3", is in the afternoon. Without a start the task is flexible, and without a length its area agent estimates one, never under 30 minutes.
+  - Ava reads its title, quoted or what's left of the message, and its day: one you name, else the day on show when that's later than today, else today.
+  - A past day is refused and nothing is saved.
+  - A start, a length and a daily or weekly repeat are taken when you give them; an hour alone before 7, as "at 3", is in the afternoon.
+  - Without a start the task is flexible, and without a length its area agent estimates one, never under 30 minutes.
 - **Goal or area:** a goal you name, by its title or part of it, gives the task its area.
   - A paused or completed goal is explained ("“Spanish” is paused, so no task can join it; resume it in Goals, or add the task without a goal."), and so is a name that fits none or several.
   - Without a goal, the area you name is taken, else the Orchestrator suggests one by purpose, as the task form does.
-- **Starting a goal:** "Start a goal: Kitchen renovation" / "新建目标：厨房装修" proposes the goal with its suggested area; "…and add pick tiles on Saturday" adds its first tasks to the same card, and they're created with it. A goal title you already have is refused.
+- **Starting a goal:** "Start a goal: Kitchen renovation" / "新建目标：厨房装修" proposes the goal with its suggested area; "…and add pick tiles on Saturday" adds its first tasks to the same card, and they're created with it.
+  - A goal title you already have is refused.
 - **The card:** titled "Add a task tomorrow" or "Start the goal “Kitchen renovation”", it shows:
   - one line per task ("“Read chapter 4” · tomorrow · 09:00 · 45 min · repeats daily");
   - "Joins your goal … and takes its area." for a goal's task;
@@ -2019,7 +2154,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Checked
 
-- **Checks:** each task passes the task form's checks before the card shows, so an overlap or a meal is answered in words with no card, and again on Confirm. Nothing is created before Confirm.
+- **Checks:** each task passes the task form's checks before the card shows, so an overlap or a meal is answered in words with no card, and again on Confirm.
+  - Nothing is created before Confirm.
   - Then the tasks' area agents are told, an estimated length is refined by the local model when it can be, and a day of theirs with plans proposed and none set has them made again.
 - **Evidence:** the service tests (426) and the interface helper tests (139) pass, and the interface build succeeds; each of Ava's new rules has its own test, written to fail first.
   - In WebKit, on throwaway databases in English and Chinese, a goal with a first task, a goal's task with a time, length and repeat, and a task whose suggested area was changed on its card were each created only on Confirm, as shown; the dots sat on the line's centre.
@@ -2042,7 +2178,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Why:** a repeat stopped or switched from a past day relabelled its later days, so a stopped repeat still left its days on the calendar to do; and an event's category, which v3.5 drops, was also written into its task's Detail.
 - **Stopping a repeat:** "Stop repeating Stretch" about a past day deletes today's own day if it wasn't reported and today's set plan didn't schedule it, and every later day still to do; a reported or scheduled day today stays, and the stop starts tomorrow.
   - Each day goes as a delete would: it leaves proposed plans, and its area agent and Summary are told.
-- **Switching a repeat:** to weekly, the days still to do that aren't on the past task's weekday are deleted the same way, the rest repeat weekly, and the next day is prepared on that weekday; to daily, every day stays and repeats daily. A reported day is never touched.
+- **Switching a repeat:** to weekly, the days still to do that aren't on the past task's weekday are deleted the same way, the rest repeat weekly, and the next day is prepared on that weekday; to daily, every day stays and repeats daily.
+  - A reported day is never touched.
 - **The card:** a stop or switch that removes days names them, as "Its days still to do are removed: today, tomorrow." / "以下尚未完成的那几天将被删除：今天、明天。", and Ava's explanation does too.
 - **Event Details:** when Learning's and Life's records fold into tasks and goals, an event task's Detail that is exactly its category ("sport") is cleared; any other text stays.
 - **Carried over:** Work's overview lists the Work tasks of the 7 days before that are still to do or partly done, and those a set plan moved on; a skipped one is left out.
@@ -2072,7 +2209,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 - **Why:** Learning and Life kept records of their own beside the tasks they described, so the same work was reported twice, and nothing said which area a task belonged in.
 - **Areas by purpose:** a task's area goes by its purpose, the first that fits: Work when someone else expects it, Project for a step toward something you're building that has an end, Learn when the point is getting better at something, Life for everything else.
-  - The task form lists each meaning, in English and Chinese. A new task added without an area or goal of its own, as from Today, gets the Orchestrator's suggestion once it has a title: from the local model while it runs, from keywords for each purpose otherwise.
+  - The task form lists each meaning, in English and Chinese.
+  - A new task added without an area or goal of its own, as from Today, gets the Orchestrator's suggestion once it has a title: from the local model while it runs, from keywords for each purpose otherwise.
   - It is chosen for you and named on a pencilled line until you choose an area yourself; a task added from an area takes that area, and a goal's task the goal's.
 - **The one-time move:** the first time this version opens a database:
   - each active habit becomes a flexible Life task on that day that repeats as the habit did, a weekly one on that day's weekday, with the Life agent's estimated length;
@@ -2081,7 +2219,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Life events were already fixed tasks and stay so; their category goes, and their Detail keeps what it said.
   - Habit logs, study sessions, inactive habits, every check-in (sleep, mood and energy), and subjects' difficulty and estimated minutes are dropped with their six tables, as are saved Summary reports, made again on request, and the plan checkpoints that copied them.
   - One transaction does it all, so a failure leaves the database as it was; there is no backup, as chosen.
-- **Area screens:** every area has Overview and Tasks; the Check-in, Habits, Events, Sessions and Subjects tabs are gone, with their forms and their service routes. Learn shows each open goal's time this week, the time without a goal and when you last practised.
+- **Area screens:** every area has Overview and Tasks; the Check-in, Habits, Events, Sessions and Subjects tabs are gone, with their forms and their service routes.
+  - Learn shows each open goal's time this week, the time without a goal and when you last practised.
   - Life shows its repeats as habits, with how many were done this week and a streak of days, or weeks for a weekly one, done in a row, where today's copy still to do doesn't break it.
   - It also shows the day's appointments (fixed Life tasks outside a repeat), lunch and dinner, free time left and energy.
   - Work shows the week's load by day, the day's meetings (fixed Work tasks) and what carried over from the 7 days before: tasks moved on from a set plan, and tasks still not done.
@@ -2090,7 +2229,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Each shows on its area's Overview, pencilled under its agent, and the Learning or Project agent tells you through Ava once a day per goal; a paused or completed goal never does.
 - **Energy on Today:** "How's your energy?", 1 to 5 under Today's header, one reading a day that can change only that day.
   - At 2 or below the Life agent asks for a lighter day as the check-in did: Lighter day comes first in plans proposed then, the row says so, and on a full day Ava says you reported low energy.
-- **Agents and Summary:** the Learning and Life agents read their area's tasks, goals, repeats and energy. Learning's finding names when you last practised and its goals due for review; Life's the energy reported in the last 30 days and how its repeats went.
+- **Agents and Summary:** the Learning and Life agents read their area's tasks, goals, repeats and energy.
+  - Learning's finding names when you last practised and its goals due for review; Life's the energy reported in the last 30 days and how its repeats went.
   - Summary's reports count repeats done of scheduled and the latest energy in place of the habit, session and note lines, and Life's advice draws on that energy.
 - **Goals:** two goal cards to a row, of one height; one under 640 px.
 - **Not in this release:** Ava can't add a task yet, so the area suggestion is the task form's.
@@ -2117,7 +2257,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** Ava's changes are aimed at today and later days. A past day should be corrected, never rearranged; a repeat should hold together however its days are called; and a proposed plan should never keep a task that is gone.
+- **Why:** Ava's changes are aimed at today and later days.
+  - A past day should be corrected, never rearranged; a repeat should hold together however its days are called; and a proposed plan should never keep a task that is gone.
 - **Past tasks:** about a past day, Ava corrects what a task is (its title, detail, goal, area or status), removes it, or moves it to today or a later day. On its past day a task keeps its start, length and timing, and nothing moves onto a past day:
   - such a request gets "a task keeps its place … Nothing was changed.", and a mixed one, such as "Review took 45 minutes and was partly done", proposes the status and says "Left out: its length, as a past task keeps its place."
   - The service refuses the same changes, whatever proposes them.
@@ -2134,7 +2275,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **A repeating task's past day:** changing its title, detail, goal or area makes Ava ask whether the change is for that day alone or for the repeat from today on too ("just that day" or "and the repeat"; 只改那天 or 连同以后).
   - The card says how many days change, and no other past day does. Removing or moving its day changes that day alone.
 - **Proposed plans after a deletion:** a task deleted, or moved away, from today or a later day leaves that day's proposed plans at once:
-  - each one's description and what sets it apart are rewritten from the tasks it has left, so nothing in it names the task, its time by area follows, and the other tasks keep their times. A past day's plans stay as they were.
+  - each one's description and what sets it apart are rewritten from the tasks it has left, so nothing in it names the task, its time by area follows, and the other tasks keep their times.
+  - A past day's plans stay as they were.
 - **Meals:** a confirmed meal change reaches every one of today's proposed plans, beside a set plan too; plans are proposed for today alone, so a change from a later day on reaches none yet.
 - **Time by area:** a past plan's time by area, in Plans and in its day's totals, leaves out entries marked Removed or Moved to, which stay listed.
 - **Card titles:** today and tomorrow drop "on" ("Move dinner today", "Move 1 task tomorrow"), and any other day keeps it before a short date ("Move dinner on Fri 9 Oct"); Chinese reads "调整今天的晚餐时间" and "调整10月9日周五的晚餐时间".
@@ -2162,9 +2304,12 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 - **Why:** a few rules left counts, plans or meal times showing something other than what had happened or what was asked for.
 - **Removed entries out of the counts:** a past task its day's set plan scheduled, once removed, keeps its entry in that plan, marked "Removed" / "已移除", in Calendar and in Plans, but the entry no longer counts:
-  - Calendar's day counts, the day's tallies, Summary's day, week, month and all-time reports, and the area agents' profiles all leave it out. This replaces v3.0's rule that the plan's counts stayed as they were.
-- **Drafts:** a task deleted today, or on a later day, leaves the plans proposed for that day and not yet set, so setting one can no longer schedule a task that is gone. A past day's proposed plans keep their own copy, as before.
-- **Paused goals in Summary:** a task whose goal is paused, while it is still to do, isn't counted as scheduled; one reported before the pause still counts. A paused goal's repeating task gets no "Keep its next recurring block" advice.
+  - Calendar's day counts, the day's tallies, Summary's day, week, month and all-time reports, and the area agents' profiles all leave it out.
+  - This replaces v3.0's rule that the plan's counts stayed as they were.
+- **Drafts:** a task deleted today, or on a later day, leaves the plans proposed for that day and not yet set, so setting one can no longer schedule a task that is gone.
+  - A past day's proposed plans keep their own copy, as before.
+- **Paused goals in Summary:** a task whose goal is paused, while it is still to do, isn't counted as scheduled; one reported before the pause still counts.
+  - A paused goal's repeating task gets no "Keep its next recurring block" advice.
 - **Meals from a day on:** "Lunch 12:30–13:30 from Friday on", "starting tomorrow" or "从周五起" moves the meal for good from that day, where it used to be read as Friday alone.
   - A change from a day on replaces the meal's one-day times from that day, and the card names them, such as "It replaces the one-day lunch time on Friday 9 October (13:00–14:00)."; a one-day time set later still wins on its day.
 - **Meals end by midnight:**
@@ -2224,9 +2369,11 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Why:** lunch and dinner were fixed at 12:00 and 18:00 with no way to move them; schedule rows showed a task's time and length differently from place to place; and goal cards grew with their task lists, so their buttons never lined up.
 - **Meal times through Ava:** "Lunch 12:30–13:30 from now on" or "Dinner 17:00–18:00 on Friday" proposes the change on a card, "Lunch: 12:00–13:00 → 12:30–13:30"; without "from now on" or a day, the Orchestrator asks which.
   - A change from now on starts today, so earlier days keep their meals, and a past day can't be changed.
-  - The change is refused, with nothing saved, when the new time would take any of a timed task whose length you set, or the first 30 minutes of one whose length an agent estimated; the reply names the task. On Confirm, the agents look at the day again.
+  - The change is refused, with nothing saved, when the new time would take any of a timed task whose length you set, or the first 30 minutes of one whose length an agent estimated; the reply names the task.
+  - On Confirm, the agents look at the day again.
   - A set plan the meal overlaps by 30 minutes or less is fitted in place, an estimate shortened or a flexible task moved, and the card lists each change, such as "“Read”: 11:45–12:45 → 11:30–12:30".
-  - With more, new plans are proposed and the set plan stays as it is until you pick one with Use Deep focus, or compare them in Plans. With no plan set, today's proposed plans are made again around the new time.
+  - With more, new plans are proposed and the set plan stays as it is until you pick one with Use Deep focus, or compare them in Plans.
+  - With no plan set, today's proposed plans are made again around the new time.
   - Plans, the day strip, the task form's start times and the agents' checks all use the meal times of that day.
 - **Start over length:** every schedule row, on Today, in Calendar's day panel and in Plans, shows its start time with its length directly below it, and so do the meal rows on Today and in Plans; a task with no start shows its length alone.
   - A meal row reads just "Lunch" or "Dinner" / "午餐" or "晚餐".
@@ -2261,7 +2408,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 - **Why:** a past plan that scheduled a task now removed should still show what it held, and say that the task is gone; "Remove that task" should mean the task just talked about; and a refused direct change to a past task should read in the interface's language.
 - **Removed in past plans:** when a past task its day's set plan scheduled is removed, through Ava or from its goal's task list, that plan keeps the entry marked "Removed" / "已移除", in Calendar and in Plans.
-  - Nothing else in the plan changes: the entry keeps its time and reported status, and the plan's counts stay as they were. The removal reaches the task's area agent and Summary as any removal does.
+  - Nothing else in the plan changes: the entry keeps its time and reported status, and the plan's counts stay as they were.
+  - The removal reaches the task's area agent and Summary as any removal does.
   - Removing a task today's set plan scheduled is still refused, with Report Skipped and Review a replacement offered.
 - **Ava's "that task":** "Remove that task", "change it" or "删除那个任务", right after a message that named exactly one task, means that task, for a change or a removal.
   - After a message that named several tasks, the Orchestrator asks which of them; after one that named none, it asks which task, as before.
@@ -2300,7 +2448,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Pausing, resuming or completing a goal now reaches its area's agent as well as Summary; creating, renaming or removing one reaches Summary.
 - **A second look at today:** after every saved change, the concerned area agents look at today again, with the Orchestrator's checks of the whole day, and Ava posts anything new, such as a task that now keeps slipping, without waiting for today to be opened.
   - Each message is still posted once a day.
-- **Past tasks only through Ava:** the service refuses any other edit of a past task, and a move of a task onto a past day: "A past task changes only through Ava; ask Ava to change it". The task form no longer offers a past date.
+- **Past tasks only through Ava:** the service refuses any other edit of a past task, and a move of a task onto a past day: "A past task changes only through Ava; ask Ava to change it".
+  - The task form no longer offers a past date.
   - A confirmed change from Ava and Delete in a goal's task list still work.
 - **Removing a past task a plan scheduled:** through Ava or from its goal's task list, a past task its day's set plan scheduled is now removed like any other; the plan keeps its entry, as history of what was scheduled and reported, and Ava's card says so.
   - Today's rule stays: a task today's set plan scheduled can't be removed, with Report Skipped and Review a replacement offered.
@@ -2329,19 +2478,23 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** since v2.5 a past task could be edited from its goal's sheet while Calendar showed its day as history. Now a past day is read-only on every screen, and a past task changes only through Ava, which shows the change before anything applies.
+- **Why:** since v2.5 a past task could be edited from its goal's sheet while Calendar showed its day as history.
+  - Now a past day is read-only on every screen, and a past task changes only through Ava, which shows the change before anything applies.
 - **Calendar:** a past day's banner shows a lock and "Read-only · past day · You can view this day and its plan, not change them.", then the note when no plan was set, then, in small text, "To change or remove a task, ask Ava."
   - Its rows still have no status buttons and open nothing.
 - **Through Ava:** about a past day, name a task and say what to change in your own words:
   - its title, detail, area, goal, day, start or length, or its status, reported late or put right ("Review took 45 minutes and was partly done", "Rename Review to “Read notes”", "Move Review to 2 Oct"), or ask to remove it ("Remove Review").
-  - The Orchestrator asks which task when several fit or none does. Ava proposes the change on a card titled "Change “Review” on {day}" with each field before and after, or "Remove 1 task on {day}", and nothing changes until you confirm.
+  - The Orchestrator asks which task when several fit or none does.
+  - Ava proposes the change on a card titled "Change “Review” on {day}" with each field before and after, or "Remove 1 task on {day}", and nothing changes until you confirm.
   - The checks a task's form has still apply: a start that overlaps another task is refused before anything is proposed, and a task moved after today goes back to planned.
   - A task its day's set plan scheduled can't be removed, the same as removing today's task the set plan scheduled; Ava says so, and its status can still change.
   - A past day's plans stay as they were: a removed task's entries in plans that were only proposed lose their link to it, and an edit keeps the plan's times while the plan's entry takes the new title, area and status.
 - **Goals:** in a goal's Edit sheet a past task is history: a shaded row with a lock, its status as text, and Delete…, in two steps; one its day's set plan scheduled can't be deleted, which Delete says instead.
   - Under the list: "To change a past task, ask Ava." Today's and later tasks keep Edit.
-  - A goal that can't be removed yet says how many tasks still link to it, one or several, and how to free them, and its button opens the goal's Edit sheet at its task list. On both refusal cards, OK has the same border as the button beside it.
-- **Tasks:** the "Linked to {goal} · Show all tasks" filter is gone; the area switch stays. The note reads "A past task can be changed only through Ava", past days are headed "change through Ava", and an area showing a past day says the same.
+  - A goal that can't be removed yet says how many tasks still link to it, one or several, and how to free them, and its button opens the goal's Edit sheet at its task list.
+  - On both refusal cards, OK has the same border as the button beside it.
+- **Tasks:** the "Linked to {goal} · Show all tasks" filter is gone; the area switch stays.
+  - The note reads "A past task can be changed only through Ava", past days are headed "change through Ava", and an area showing a past day says the same.
 - **Agents:** every change to a task reaches the agents it concerns:
   - the form, the status control, each Ava proposal (move, length, shorten, plan, and now edit and remove), deleting from a goal's list, setting, replacing or unsetting a plan, proposing plans, accepting or dismissing a suggestion, a timed Life event, and the area agent's refined estimate.
   - An edit confirmed through Ava reaches the area agents and Summary as one made on a form does; a task left on a past day raises no doubt, being a record put right.
@@ -2410,8 +2563,10 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - A task added, removed, reported or planned still reaches both.
 - **Doubts on form edits:** when you move a task or change its length on its form, its area agent checks the change against the task's records, as it does for a request to Ava, and posts any doubt to Ava under its own name:
   - a start at least two hours from when you usually do it, or a length you have mostly left partly done. The edit stays saved; the doubt is only advice.
-- **Protected is gone:** the switch, its flag on tasks and in plans, and "Kept protected" leave. Plans no longer put such tasks first in their area, and Lighter day may trim any estimated length; a length you set is still never shortened.
-  - Summary's advice no longer treats a task as protected, and it prepares the next date of any repeating task you finished on two days, or asked twice to shorten, for your Accept. Tasks already marked keep working as ordinary tasks.
+- **Protected is gone:** the switch, its flag on tasks and in plans, and "Kept protected" leave.
+  - Plans no longer put such tasks first in their area, and Lighter day may trim any estimated length; a length you set is still never shortened.
+  - Summary's advice no longer treats a task as protected, and it prepares the next date of any repeating task you finished on two days, or asked twice to shorten, for your Accept.
+  - Tasks already marked keep working as ordinary tasks.
 - **Release:** the Mac app reports Version 2.6.0 (26), and the service 2.6.0.
 
 ### Checked
@@ -2436,24 +2591,30 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** the Edit goal sheet listed a goal's tasks without a way to edit them, and spent its space on a full-width area tag and long notes; the goal card's buttons didn't match. A change to a past task couldn't be made, and Summary's saved reports wouldn't have followed it.
+- **Why:** the Edit goal sheet listed a goal's tasks without a way to edit them, and spent its space on a full-width area tag and long notes; the goal card's buttons didn't match.
+  - A change to a past task couldn't be made, and Summary's saved reports wouldn't have followed it.
   - The day strip's past shading was too faint to see, the time now sat far from its mark, lengths read "11 h 40" without "min", and nothing said the hours it left out were for meals.
-  - Plans that still held a paused goal's tasks didn't say so, and Calendar showed those tasks as Planned. Calendar called a past day read-only and didn't say which plan it used.
+  - Plans that still held a paused goal's tasks didn't say so, and Calendar showed those tasks as Planned.
+  - Calendar called a past day read-only and didn't say which plan it used.
   - Ava didn't say which day it was answering about, showed nothing while it thought, and folded down to a bar as wide as itself.
 - **Edit goal:** the area and the time it spans sit side by side in one panel, a span within one day names its day once, and the tasks follow in a bordered list with their total length.
-  - Every task has Edit, whatever its status and on whatever day, past ones included; it opens the task's form, and the goal's sheet comes back once the form is saved or cancelled, with anything typed in it kept. The form keeps the task's own goal while that goal is paused.
+  - Every task has Edit, whatever its status and on whatever day, past ones included; it opens the task's form, and the goal's sheet comes back once the form is saved or cancelled, with anything typed in it kept.
+  - The form keeps the task's own goal while that goal is paused.
   - Edit, Remove… and Add task on each goal card now share one bordered style.
 - **Past tasks:** a task on a past day can now be edited from its goal; its status stays as reported, and past days stay read-only everywhere else.
   - A task renamed on a day with a plan is renamed in that plan too, so Today's schedule and Summary show the new name; the plan keeps the times and lengths it set.
 - **The Orchestrator hears of every change:** whenever a task or a plan changes, from a form, Ava, a report or setting a plan, the Orchestrator hands it on.
   - The area agents' task profiles are rebuilt from every record, and Summary makes the saved reports for the day, week and month of each date the change touched again, with their advice, the next time you open them.
-  - A task moved to another day touches both days, and a report nothing touched stays as it was saved. An agent doesn't send a doubt about an edit made on a form; that stays with requests to Ava.
+  - A task moved to another day touches both days, and a report nothing touched stays as it was saved.
+  - An agent doesn't send a doubt about an edit made on a form; that stays with requests to Ava.
 - **Day strip:** the time already gone is shaded clearly, the time now is printed under its mark, and a key under the hours splits the time left into meals, tasks and open time, with swatches like the strip's, adding up to the time left.
   - Every length reads like "3 h 30 min".
 - **Paused tasks in plans:** a plan that still holds a paused goal's tasks, because it was made before the pause, marks each one Paused and says so under Constraints, and a plan made after the pause says which tasks it left out and why.
   - Today's Plan tab, the replacement review and Calendar's day panel do the same; Calendar used to show those tasks as Planned.
-- **Calendar's past days:** the banner no longer calls a past day read-only. Titled "Past day", it says nothing changes there, that a task in a goal can still be edited from that goal in Goals, and, when no plan was set, that the day's tasks show as recorded.
-  - The day's card names the plan it used, as "Plan used · Lighter day · 10:21", over its counts, with Open full day and Ask about this day at its foot, in one style. The Area and Tasks screens word their past days the same way.
+- **Calendar's past days:** the banner no longer calls a past day read-only.
+  - Titled "Past day", it says nothing changes there, that a task in a goal can still be edited from that goal in Goals, and, when no plan was set, that the day's tasks show as recorded.
+  - The day's card names the plan it used, as "Plan used · Lighter day · 10:21", over its counts, with Open full day and Ask about this day at its foot, in one style.
+  - The Area and Tasks screens word their past days the same way.
 - **Ava:**
   - Its header names the day it answers about, "About today" or "About Fri 2 Oct", as "Ask about this day" in Calendar opens it, and keeps that chip while Ava is folded down, so reopening it shows which day the conversation carries on with.
   - The box's placeholder names the day too.
@@ -2492,7 +2653,9 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** saving a task from its details sent back the status the form had when it opened, so an outcome reported in the meantime was overwritten, and an edit to a paused goal's task could be refused over a status nobody had changed.
-- **Editing a task:** the task form has no status, and saving it no longer sends one. A saved edit keeps the outcome already reported for the task, whether done, partly done or skipped, and a paused goal's task can still be edited. Reporting it stays closed until the goal resumes.
+- **Editing a task:** the task form has no status, and saving it no longer sends one.
+  - A saved edit keeps the outcome already reported for the task, whether done, partly done or skipped, and a paused goal's task can still be edited.
+  - Reporting it stays closed until the goal resumes.
 - **Inside the service:** times of day are converted to and from minutes in one shared place, with no change in behaviour.
 - **Release:** the Mac app reports Version 2.4.0 (24), and the service 2.4.0.
 
@@ -2521,15 +2684,19 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Goals had no time span, a paused goal's tasks still went into plans, Summary's week, month and all time couldn't be broken down, Ava showed Markdown marks as typed, and Today hid its timeline until a task was recorded.
 - **Doubts and questions:** when you ask Ava to move a task or change its length, the Orchestrator hands the change to that task's area agent.
   - When its records disagree, it says so under its own name in Ava's conversation: a move at least two hours from when you usually do the task, or a length at which the task was mostly left partly done.
-  - The change stays ready to confirm, because a doubt is only advice. A change naming no task Ava can find, or one that fits several, gets a question asking which task, instead of a proposal to switch plans.
+  - The change stays ready to confirm, because a doubt is only advice.
+  - A change naming no task Ava can find, or one that fits several, gets a question asking which task, instead of a proposal to switch plans.
 - **The right agents:** a request reaches the area agent of each task it names, as well as the areas its words name.
-  - A question about the day, its plans or your records, in English or Chinese, goes to every area agent; one about nothing in your day is answered by the Orchestrator alone. A change no longer always asks Learning and Life.
+  - A question about the day, its plans or your records, in English or Chinese, goes to every area agent; one about nothing in your day is answered by the Orchestrator alone.
+  - A change no longer always asks Learning and Life.
 - **Ava's text:** bold, italics and headings the local model writes show as such instead of as asterisks and hashes.
 - **Goals:**
   - Each goal shows the time it spans, from when you made it to that plus the length of every task in it, given or estimated by the task's area agent as it is saved; adding a task extends it, from Goals or from Today, and nobody sets it by hand.
   - Editing a goal lists every task in it with its day and status.
-  - Pausing a goal pauses its tasks: plans skip them, they can't be reported until the goal resumes, and Today, its day strip, the task's details and its area show them in a paused colour with a pause sign and a label. A task is never paused on its own.
-- **Summary:** in Calendar, Week lists its days, Month its weeks and All time its months, newest first, each with what was done by area and its own advice, made fresh when you open it. "Read the report" and the other expanders end with a chevron that turns when open.
+  - Pausing a goal pauses its tasks: plans skip them, they can't be reported until the goal resumes, and Today, its day strip, the task's details and its area show them in a paused colour with a pause sign and a label.
+  - A task is never paused on its own.
+- **Summary:** in Calendar, Week lists its days, Month its weeks and All time its months, newest first, each with what was done by area and its own advice, made fresh when you open it.
+  - "Read the report" and the other expanders end with a chevron that turns when open.
 - **Today:** the day strip always shows, even before anything is recorded, when it says "No tasks yet".
   - The time already gone is shaded, the now mark stays at the strip's ends before 09:00 and after 22:00, and the caption says the time now, how much of the day is left before 22:00, and how much of that is open.
 - **Release:** the Mac app reports Version 2.3.0 (23), and the service 2.3.0.
@@ -2563,11 +2730,14 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Why:** The area agents looked back only 30 days, the Orchestrator chose plans without asking them, nothing told you when a task kept slipping or the day couldn't fit, and Summary covered a month at most.
 - **All your records:** each area agent now knows every task from all your records. They are summed up in one profile per task, in the same local SQLite database:
   - how often it was done, partly done or skipped, its latest reports and whether it is lately slipping or improving, its usual length and start time, how often a plan or you changed its length, and how often you asked to shorten it.
-  - The profiles are rebuilt when DayWright starts and after every change to a task, a report, a plan or a message to Ava, so the database keeps one row per task rather than a second history. An agent reads only its own area's profiles.
-  - A new task's estimated length draws on every length you ever gave it. Summary's advice to the plans still draws on the 30 days before the day, so it stays current, and a Life check-in older than that no longer advises a lighter day.
+  - The profiles are rebuilt when DayWright starts and after every change to a task, a report, a plan or a message to Ava, so the database keeps one row per task rather than a second history.
+  - An agent reads only its own area's profiles.
+  - A new task's estimated length draws on every length you ever gave it.
+  - Summary's advice to the plans still draws on the 30 days before the day, so it stays current, and a Life check-in older than that no longer advises a lighter day.
 - **Votes:** before plans are proposed, each area agent votes for up to three plans that suit its own tasks:
   - Deep focus for tasks to keep together, Your usual rhythm for tasks with a usual time, Easiest first or Lighter day for a task that is slipping, Quick wins first for short tasks, Breathing room or Lighter day for Life, and Finish early around Work's fixed meetings.
-  - The Orchestrator has the local model choose the two plans beside Balanced with every agent's votes in front of it; without the model the votes decide, and a plan chosen that way names the agents that voted for it. Plans lists each area agent's votes under its findings.
+  - The Orchestrator has the local model choose the two plans beside Balanced with every agent's votes in front of it; without the model the votes decide, and a plan chosen that way names the agents that voted for it.
+  - Plans lists each area agent's votes under its findings.
 - **A different plan:** asked for another plan, Ava offers the one the area agents vote for among the day's other plans, and an area your message names counts double; asking for a lighter day still offers Lighter day.
 - **Ava's messages:** each time today is opened, the Orchestrator asks the area agents what needs your attention.
   - Each of these becomes one message from Ava, once a day, naming the agent that found it:
@@ -2575,9 +2745,11 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
     - a task mostly left partly done, or whose length you keep changing;
     - tasks without a time that won't fit what is left of the day before 22:00, when no plan is set;
     - and low energy in today's check-in on a day whose tasks without a time fill at least 70% of the free time, unless Lighter day is already set.
-  - A red dot on Ava's button, in the title bar and in a phone's bottom bar, marks a new message until Ava is open and unfolded, and is read aloud as "New message". Opening today never waits on these messages.
+  - A red dot on Ava's button, in the title bar and in a phone's bottom bar, marks a new message until Ava is open and unfolded, and is read aloud as "New message".
+  - Opening today never waits on these messages.
 - **Summary:** Calendar's Summary agent tab adds All time to Day, Week and Month, covering every record so far; it is made fresh each time and is never saved or used as advice.
-  - Every report now lists what the area agents see among its tasks: the ones that keep slipping, whose length looks off, and that are going well. Each agent's one line says it now votes and reports issues.
+  - Every report now lists what the area agents see among its tasks: the ones that keep slipping, whose length looks off, and that are going well.
+  - Each agent's one line says it now votes and reports issues.
 - **Release:** the Mac app reports Version 2.2.0 (22), and the service 2.2.0.
 
 ### Checked
@@ -2608,12 +2780,17 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Why:** Today's header left a wide empty gap; the Orchestrator's closing step and the Summary agent both claimed to combine the agents' work; and Ava's window repeated what the page already shows, could not change height, and could not use the microphone in the Mac app.
 - **Day strip:** Today's header shows the day from 09:00 to 22:00 between the date and the buttons: timed tasks in their area colours, lunch and dinner kept free, a mark for now, what is next, and how much time is still open before 22:00.
   - Beside a sheet or on a phone it takes its own row.
-- **One job per agent:** a route now reads Orchestrator, the four area agents, Summary. The Orchestrator runs once and says whom it asked and what came of it, such as the plans it chose; the closing "Orchestrator · finish" step is gone.
-  - Summary sums up what the area agents found and, for plans, the days before. In Ava's replies the area agents now review their tasks against the last 30 days, as they do for plans, instead of giving stock advice.
-  - Under each agent's name, one line says its job, in Plans and in a reply's agents. When DayWright starts, a plan route saved before is rebuilt by the current agents; the plans stay as they were.
+- **One job per agent:** a route now reads Orchestrator, the four area agents, Summary.
+  - The Orchestrator runs once and says whom it asked and what came of it, such as the plans it chose; the closing "Orchestrator · finish" step is gone.
+  - Summary sums up what the area agents found and, for plans, the days before.
+  - In Ava's replies the area agents now review their tasks against the last 30 days, as they do for plans, instead of giving stock advice.
+  - Under each agent's name, one line says its job, in Plans and in a reply's agents.
+  - When DayWright starts, a plan route saved before is rebuilt by the current agents; the plans stay as they were.
 - **Ava's panel:** the context chip with the place and date, and the model line under the box, are gone, since the page and the top bar already show them; replies show Ava's avatar without repeating its name.
-  - The window is a little wider, so the three suggested questions sit on one row, and sits 12 px from the window's edges instead of 24. Drag its top edge, or use the arrow keys on it, to change its height; DayWright remembers it, and a double-click restores it.
-- **Voice:** the Hold to talk button is gone. Press the microphone beside an empty box and speak: the words appear in the box as you say them, transcribed on this Mac every 1.5 seconds; press stop to finish, then read them over and send.
+  - The window is a little wider, so the three suggested questions sit on one row, and sits 12 px from the window's edges instead of 24.
+  - Drag its top edge, or use the arrow keys on it, to change its height; DayWright remembers it, and a double-click restores it.
+- **Voice:** the Hold to talk button is gone.
+  - Press the microphone beside an empty box and speak: the words appear in the box as you say them, transcribed on this Mac every 1.5 seconds; press stop to finish, then read them over and send.
   - The Mac app now carries the microphone entitlement, so macOS asks once instead of refusing.
 - **Release:** the Mac app reports Version 2.1.0 (21), and the service 2.1.0.
 
@@ -2643,7 +2820,9 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 - **Why:** the assistant, called Talk, docked beside the page and narrowed it, most of all with the New task sheet open too; it needed its mode chosen before each message; and it answered from little more than the day's tasks.
 - **Name:** the assistant is now Ava (艾娃 in Chinese), on the ⌘K button, the phone's bottom bar, its window and its replies.
-- **Floating window:** on desktop Ava is a 420 × 600 window floating over the page, which never narrows it. It opens in the bottom-right corner, or just left of an open sheet. Drag its title bar to move it, and DayWright remembers where; double-click the title bar to put it back.
+- **Floating window:** on desktop Ava is a 420 × 600 window floating over the page, which never narrows it.
+  - It opens in the bottom-right corner, or just left of an open sheet.
+  - Drag its title bar to move it, and DayWright remembers where; double-click the title bar to put it back.
   - The minus button folds it down to its title bar. A phone keeps the sheet.
 - **No modes:** the Ask, Adjust and Report switch is gone.
   - Ava works out from the words whether a message asks, changes or reports, and labels its reply Question, Change or Report: "Can you move Review to 3pm?" is a change, "Show me what I did yesterday" a question, and "I spent 30 minutes on Review" a report.
@@ -2682,9 +2861,11 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** plans proposed before a length was set, or by an earlier version, kept trimming or stretching lengths the user had set, and nothing could propose them again.
-- **Propose again:** today's Plans page has a Propose again button. It proposes the plans you haven't set again, from your tasks as they are now, with the local model choosing; a plan you set stays exactly as set, and the new plans take the other places.
+- **Propose again:** today's Plans page has a Propose again button.
+  - It proposes the plans you haven't set again, from your tasks as they are now, with the local model choosing; a plan you set stays exactly as set, and the new plans take the other places.
   - The plan route says so.
-- **Earlier plans:** when DayWright starts, today's plans proposed by an earlier version, before plans kept their sentences, are proposed again the same way by DayWright's own ranking, without waiting for the model. Past days stay as they were.
+- **Earlier plans:** when DayWright starts, today's plans proposed by an earlier version, before plans kept their sentences, are proposed again the same way by DayWright's own ranking, without waiting for the model.
+  - Past days stay as they were.
 - **Proposing:** both propose buttons read "Proposing…" and wait while the local model chooses, which can take up to about 40 seconds.
 - **At a glance:** the box spans its plan's column again.
 - **Release:** the Mac app reports Version 1.9.0 (19), and the service 1.9.0.
@@ -2714,7 +2895,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Checked
 
-- **Evidence:** the interface helper tests and the interface build pass. On a throwaway demo database, each plan's box measured the same space on both sides, and the Plan types tab listed all eight kinds in English and Chinese.
+- **Evidence:** the interface helper tests and the interface build pass.
+  - On a throwaway demo database, each plan's box measured the same space on both sides, and the Plan types tab listed all eight kinds in English and Chinese.
 
 ### Delivered
 
@@ -2730,8 +2912,10 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** the icon still showed the earlier planner, its tabs in colours DayWright no longer uses.
-- **Icon:** the day from 09:00 to 22:00 as a ring in the four area colours, in priority order, work, project, life, then learning, with lunch and dinner left open, around the set plan's check, on DayWright's indigo. It was chosen from four drafts drawn in the app's own colours.
-- **Where it is used:** `Resources/DayWrightIcon.png` is the 1024-pixel master in the macOS rounded square. The favicon and title-bar icon `public/icon.png`, the five app icons in `src-tauri/icons/`, and the project folder's Finder icon are made from it.
+- **Icon:** the day from 09:00 to 22:00 as a ring in the four area colours, in priority order, work, project, life, then learning, with lunch and dinner left open, around the set plan's check, on DayWright's indigo.
+  - It was chosen from four drafts drawn in the app's own colours.
+- **Where it is used:** `Resources/DayWrightIcon.png` is the 1024-pixel master in the macOS rounded square.
+  - The favicon and title-bar icon `public/icon.png`, the five app icons in `src-tauri/icons/`, and the project folder's Finder icon are made from it.
 - **Release:** the Mac app reports Version 1.7.0 (17), and the service 1.7.0.
 
 ### Checked
@@ -2759,11 +2943,14 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Then the Orchestrator has the local model read the day, from the tasks, their details and lengths, fixed times and free time to the agents' findings, energy, Summary advice and the plans you set most often, and pick the two that suit it best.
   - Each comes with the model's reason, in English and Chinese, shown after the agent icon as the Orchestrator's.
   - When the model is off or answers unusably, DayWright's own ranking picks, and the plan route says which happened.
-- **Three plans:** a day gets three plans whenever three different ones can be made, clearly different ones first. Lighter day and Breathing room leave their gap after fixed tasks too, and Lighter day starts later still, an hour at a time, when 10:00 would repeat another plan.
+- **Three plans:** a day gets three plans whenever three different ones can be made, clearly different ones first.
+  - Lighter day and Breathing room leave their gap after fixed tasks too, and Lighter day starts later still, an hour at a time, when 10:00 would repeat another plan.
   - A day with nothing to place keeps Balanced alone.
-- **Meals:** lunch is 12:00–13:00 and dinner 18:00–19:00. The task form greys out start times that would run into them ("Kept for lunch"), the service refuses them, and Talk moves a task to the next free time after them.
+- **Meals:** lunch is 12:00–13:00 and dinner 18:00–19:00.
+  - The task form greys out start times that would run into them ("Kept for lunch"), the service refuses them, and Talk moves a task to the next free time after them.
   - A meal a Life event already takes is left out of that day's plans.
-- **Lengths:** a length you give, in the form or through Talk, is at least 30 minutes; asking Talk for less proposes 30. A task that already has a shorter length can still be reported; editing it in the form asks for 30 or more.
+- **Lengths:** a length you give, in the form or through Talk, is at least 30 minutes; asking Talk for less proposes 30.
+  - A task that already has a shorter length can still be reported; editing it in the form asks for 30 or more.
   - An area agent's estimate, and plans' trims of it, keep their 15-minute floor.
 - **Release:** the Mac app reports Version 1.6.0 (16), and the service 1.6.0.
 
@@ -2790,10 +2977,13 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Why:** with every task at least 30 minutes long, Balanced, Focused, and Gentle differed by little more than a quarter hour, and plans could shorten lengths the user had chosen.
 - **Lengths:** the task form's length is optional.
   - Left blank, the task's area agent gives it a length at once, from the same task's lengths over the last 90 days, else the area's, else 30 minutes, and then asks the local model in the background; the answer replaces the first estimate unless you have given a length meanwhile.
-  - Estimates read "≈ 40 min" and name their agent. A length you type is at least 30 minutes; Talk ("make Review 10 minutes", "把 Review 改成 20分钟") can set any length once you confirm it.
-- **Shortening:** plans never shorten a length you set. A length an agent estimated can lose 15 minutes at a time, never going below 15, when you asked to shorten the task, when its agent found it often unfinished, or in Lighter day.
+  - Estimates read "≈ 40 min" and name their agent.
+  - A length you type is at least 30 minutes; Talk ("make Review 10 minutes", "把 Review 改成 20分钟") can set any length once you confirm it.
+- **Shortening:** plans never shorten a length you set.
+  - A length an agent estimated can lose 15 minutes at a time, never going below 15, when you asked to shorten the task, when its agent found it often unfinished, or in Lighter day.
   - A finding about a task with your own length says it keeps that length.
-- **Day frame:** plans place tasks between 09:00 and 22:00 and keep an hour free for lunch and for dinner, at the free hour nearest 12:00 within 11:30–14:00 and nearest 18:00 within 17:30–20:00. A meal whose window has passed or is taken is left out.
+- **Day frame:** plans place tasks between 09:00 and 22:00 and keep an hour free for lunch and for dinner, at the free hour nearest 12:00 within 11:30–14:00 and nearest 18:00 within 17:30–20:00.
+  - A meal whose window has passed or is taken is left out.
   - Plans and Today show the meals in the schedule.
 - **Plans:** Balanced is always first: the areas take turns by priority, work and project first, then life, then learning.
   - Beside it come up to two of:
@@ -2804,15 +2994,18 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
     - Easiest first: the tasks you usually finish first;
     - Your usual rhythm: tasks near the times you usually do them;
     - Breathing room: an even gap of up to an hour between the tasks of a light day.
-- **Choice:** the kinds that suit the day come first, and the kinds you set most often in the last 30 days before them; on a day with fewer than three tasks to place, Deep focus and Lighter day lead. On a low-energy day Lighter day is listed first.
-- **Clearly different:** a plan is offered only when, against every plan before it, its tasks come in another order and move at least an hour in all, or it ends at least an hour sooner or later. A day may therefore get one or two plans.
+- **Choice:** the kinds that suit the day come first, and the kinds you set most often in the last 30 days before them; on a day with fewer than three tasks to place, Deep focus and Lighter day lead.
+  - On a low-energy day Lighter day is listed first.
+- **Clearly different:** a plan is offered only when, against every plan before it, its tasks come in another order and move at least an hour in all, or it ends at least an hour sooner or later.
+  - A day may therefore get one or two plans.
 - **Descriptions:** each plan says why it was suggested, then, under "What sets it apart", what only it does, naming its tasks and times, in English and Chinese.
 - **Interface:** the Records place is now called Goal, and the model status in the title bar has no dot.
 - **Release:** the Mac app reports Version 1.5.0 (15), and the service 1.5.0.
 
 ### Checked
 
-- **Evidence:** the service tests, the interface helper tests and the interface build pass. On a throwaway demo database, Plans, the task form and Today with a set plan were checked in English and Chinese, with no page errors.
+- **Evidence:** the service tests, the interface helper tests and the interface build pass.
+  - On a throwaway demo database, Plans, the task form and Today with a set plan were checked in English and Chinese, with no page errors.
 
 ### Delivered
 
@@ -2850,9 +3043,11 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** text that wrapped left a ragged right edge, as in a plan's rationale, and At a glance ran a task's name and its length change together, so "(was 30 min)" broke across lines.
-- **Text:** every paragraph, list item, and glance value that wraps is justified, lining up on both edges; its last line, and any text on one line, stays at the start. English text is hyphenated where that avoids wide gaps; Chinese spreads between characters.
+- **Text:** every paragraph, list item, and glance value that wraps is justified, lining up on both edges; its last line, and any text on one line, stays at the start.
+  - English text is hyphenated where that avoids wide gaps; Chinese spreads between characters.
   - Headings, buttons, chips, and tables keep their own alignment.
-- **At a glance:** the labels take only the width they need. Starts with shows the quoted task on one line and its start time under it; Lengths shows each changed task the same way, with its change under it, such as 30 min → 45 min.
+- **At a glance:** the labels take only the width they need.
+  - Starts with shows the quoted task on one line and its start time under it; Lengths shows each changed task the same way, with its change under it, such as 30 min → 45 min.
 - **Release:** the Mac app reports Version 1.3.0 (13), and the service 1.3.0.
 
 ### Checked
@@ -2920,7 +3115,9 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** DayWright had only dated history, so nothing in the app or the README said which build you were running.
-- **Numbering:** versions read v1.0, v1.1 … v1.9, v2.0, and the build is major × 10 + minor; every change except a documentation-only one advances both. The [version and build policy](CONTRIBUTING.md#version-and-build-policy) lists where the numbers live. Records before this one stay dated.
+- **Numbering:** versions read v1.0, v1.1 … v1.9, v2.0, and the build is major × 10 + minor; every change except a documentation-only one advances both.
+  - The [version and build policy](CONTRIBUTING.md#version-and-build-policy) lists where the numbers live.
+  - Records before this one stay dated.
 - **In the app:** the Mac app's version is 1.0.0 and its build 10, so About DayWright reads Version 1.0.0 (10); the local service reports 1.0.0 too.
 - **Contents:** this build holds every change recorded on 2026-10-02 after the pypdf rebuild: [areas and untimed tasks](CHANGELOG.md#areas-and-untimed-tasks), [fitted screens](CHANGELOG.md#fitted-screens), [Today's tabs and the Plan tab](CHANGELOG.md#today-tabs-and-plan-tab), [the agents' review](CHANGELOG.md#agent-findings), [fixed start times and plans at a glance](CHANGELOG.md#start-times-and-plan-glance), and [one dropdown and one set of buttons](CHANGELOG.md#consistent-controls).
 
@@ -2943,7 +3140,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 - **Why:** a goal's status, a task's goal, a learning subject, and event times used the system's own lists and time fields while a task's status used DayWright's menu, and icon-only buttons came in two styles.
 - **Dropdowns:** every dropdown is now the same component: a button naming the choice, and a menu whose options can carry a glyph and a note, with a check on the chosen one and disabled options that say why.
-  - It comes in two sizes: compact, for a task's or a goal's status, and field, for start and end times, a task's goal, and a learning subject. Escape closes only the menu, never the sheet around it.
+  - It comes in two sizes: compact, for a task's or a goal's status, and field, for start and end times, a task's goal, and a learning subject.
+  - Escape closes only the menu, never the sheet around it.
 - **Goal status:** reads Active, Paused, or Completed, each with its note (plans may use it, plans skip it, kept in history), in the same menu as a task's status.
 - **Buttons:** icon-only buttons, such as Close in sheets and Talk, a Library source's Remove, the plan pager, the month arrows, and steppers, are all the shared button at 40 × 40: quiet for close and remove, outlined for the rest.
   - "Open network log" and "Show all" in Library became quiet buttons; text links remain only inside a line of text, such as a banner.
@@ -2969,10 +3167,13 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** a fixed task could be given a start that overlapped another, which later stopped plans from being proposed; there was no quick way to move a task; and the three plans were told apart only by long rationales that ran task names into the surrounding words.
-- **Start times:** a fixed task's Start is a dropdown of quarter hours. A start that would overlap another accepted timed task that day for the task's length, or run past midnight, stays in the list, greyed out, with a note such as "Overlaps “Team stand-up”".
-  - Switching to Fixed picks the next free start; if a longer length makes the start clash, an alert names the task and its time, suggests asking Talk to move it, and Save waits. A timed Life event's start and end use the same lists.
+- **Start times:** a fixed task's Start is a dropdown of quarter hours.
+  - A start that would overlap another accepted timed task that day for the task's length, or run past midnight, stays in the list, greyed out, with a note such as "Overlaps “Team stand-up”".
+  - Switching to Fixed picks the next free start; if a longer length makes the start clash, an alert names the task and its time, suggests asking Talk to move it, and Save waits.
+  - A timed Life event's start and end use the same lists.
   - The service also refuses an overlapping task, naming the one in the way; an edit that keeps a task's day, start, and length is never refused.
-- **Talk:** in Adjust, naming a task and a time ("Move Review to 10:30", "3pm", "下午3点") proposes moving it, as a fixed task, to that time. When the time is taken, the reply says by what and proposes the nearest free start instead.
+- **Talk:** in Adjust, naming a task and a time ("Move Review to 10:30", "3pm", "下午3点") proposes moving it, as a fixed task, to that time.
+  - When the time is taken, the reply says by what and proposes the nearest free start instead.
   - Nothing moves until you confirm, and the time is checked again then. Plans already proposed keep their schedule.
 - **Overlaps found later:** when tasks already overlap and plans are proposed, the message names both, such as "“Meeting” (10:00–11:00) and “Call” (10:30–11:00) overlap".
 - **Plans at a glance:** each plan opens with one line saying how it works:
@@ -3019,10 +3220,13 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - asked to be shortened twice or more: 15 minutes shorter, as before;
   - not on the list in that time, or never reported: nothing to learn from yet.
 - **Area records:** Learning adds its sessions in those 30 days; Life adds today's check-in, or the latest one before it, and the habit reports, asking for a lighter day at energy 2 of 5 or lower; Work adds today's fixed meetings, which flexible work goes around.
-- **Plans:** all three plans apply the shorter blocks and usual times. A task with a usual time is placed first, at the first free time from then; when nothing is free after it, it takes the day's first free time like any other. The Balanced rationale says so.
+- **Plans:** all three plans apply the shorter blocks and usual times.
+  - A task with a usual time is placed first, at the first free time from then; when nothing is free after it, it takes the day's first free time like any other.
+  - The Balanced rationale says so.
   - When the Life agent advises a lighter day, Gentle is listed first, shown first on a phone, and its rationale opens with "Listed first because the Life agent advised a lighter day."
   - When two tasks with a start time overlap, or one runs past midnight, proposing stops and names them with their times, such as "Meeting (10:00–11:00) and Call (10:30–11:00) overlap".
-- **Shown:** at the foot of Plans, "How the agents made these plans" lists every agent in order with its findings, in English or Chinese; the Orchestrator and Summary rows keep their summaries. Today's Plan tab shows only the finding behind each change.
+- **Shown:** at the foot of Plans, "How the agents made these plans" lists every agent in order with its findings, in English or Chinese; the Orchestrator and Summary rows keep their summaries.
+  - Today's Plan tab shows only the finding behind each change.
 - **Earlier plans:** a plan's agent list is saved when it is proposed, so plans proposed by an earlier version listed only the agents of that time, in their earlier wording and without findings.
   - When DayWright starts, each such list is rebuilt: Orchestrator, Learning, Life, Work, Project, and Summary review that day again, and the Orchestrator's last line says so.
   - The plans, the set one, and reported statuses stay as they were, so tasks that now overlap don't prevent it; a day that still can't be reviewed keeps its list and is reported in the service log.
@@ -3062,13 +3266,18 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - Once a plan was set, nothing on Today said which plan it was or what it changed, and it could not be undone.
   - The Summary report was one paragraph.
   - A plan's agent list named the Orchestrator twice.
-- **Today:** beside the schedule are three tabs, as in Calendar. Day details holds the Next card and Balance; Summary agent holds only today's report and today's advice, with no week or month switch. The Goals card is gone from Today; Goals in Records still shows every goal's progress.
+- **Today:** beside the schedule are three tabs, as in Calendar.
+  - Day details holds the Next card and Balance; Summary agent holds only today's report and today's advice, with no week or month switch.
+  - The Goals card is gone from Today; Goals in Records still shows every goal's progress.
   - The header keeps Add task, plus Propose plans or Compare and set one until a plan is set, and only the Reported chip; the draft count is on the Plan tab.
-- **Status menu:** each status sits after its glyph at the left, with the check on the current one at the right edge. The labels used to drift toward the middle, and the current one sat apart.
+- **Status menu:** each status sits after its glyph at the left, with the check on the current one at the right edge.
+  - The labels used to drift toward the middle, and the current one sat apart.
 - **Plan tab:** before a plan is set, it counts the draft plans, with View plans (3). Once one is set, it reads "Following" with the plan's name and the time it was set, the plan's rationale, and "What this plan changed":
-  - each task the plan placed, moved, or shortened, such as "placed at 08:00" or "45 min instead of 1 h", with the agent finding behind it. Tasks the plan kept as you set them are listed after, then the buttons.
+  - each task the plan placed, moved, or shortened, such as "placed at 08:00" or "45 min instead of 1 h", with the agent finding behind it.
+  - Tasks the plan kept as you set them are listed after, then the buttons.
   - How the agents made the plans is on the Plans screen only.
-- **Buttons:** stacked at one width under the changes. View plans (3) opens the day's plans; Ask for a replacement plan works as before; Deselect plan, last and quiet, stops following the set plan.
+- **Buttons:** stacked at one width under the changes.
+  - View plans (3) opens the day's plans; Ask for a replacement plan works as before; Deselect plan, last and quiet, stops following the set plan.
   - The proposed plans stay, so you can compare them and set one again without a replacement review, and the tasks keep what was reported for them. Past days stay read-only.
 - **Reports:** Read the report opens a table of done, partial, skipped, and scheduled tasks by area, a list of tasks partly done or skipped, and the area records: learning sessions, habit reports, latest energy, latest Life note, and goal count.
 - **Route:** in a plan's route and in Talk, the Orchestrator's first row reads "Orchestrator · start", where it loads the day and hands each area agent its part, and its last reads "Orchestrator · finish", where it writes the plans or the reply.
@@ -3097,20 +3306,25 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 - **Why:** some places scrolled as a whole page and others did not, two title-bar pills said the same thing, and screens left wide gaps above each heading and beside each task.
   - In Calendar, the Summary agent lengthened the side column, the legend wrapped unevenly, and "3 drafts" didn't say what the drafts were.
-- **Screens:** on a desktop or tablet window every place fills the window. Its heading, actions and banners stay where they are, and only the part below scrolls when it is longer than the window.
+- **Screens:** on a desktop or tablet window every place fills the window.
+  - Its heading, actions and banners stay where they are, and only the part below scrolls when it is longer than the window.
   - That part scrolls as one, columns and cards together, so a place shows at most one scroll bar, at the window's right edge. A phone keeps one scrolling page.
 - **Window:** the Mac app opens at 1412 × 938 points and can't be made smaller, a size picked by resizing the app.
 - **Status:** the title bar's "Locally saved · Private" and "Local model on standby" pills are one pill, such as "Private on this Mac · Model on standby", coloured by where your records are kept; the preview and demo states read "Not saved" and "Demo data".
   - The online-lookups pill stays separate, because it opens the network log.
-- **Calendar:** day cells are 96 px tall in two-column windows. Beside the month are two tabs. Day details holds the selected day's plan, schedule, tasks without a start time, suggestions, and Ask about this day; Summary agent holds its day, week, and month reports.
-  - The Open Today button is gone: Open plans now shows for today as well, and leaving plans opened from Calendar returns to Calendar. The legend under the month is a three-column grid, two on a phone, each mark with its name and a short explanation.
+- **Calendar:** day cells are 96 px tall in two-column windows.
+  - Beside the month are two tabs.
+  - Day details holds the selected day's plan, schedule, tasks without a start time, suggestions, and Ask about this day; Summary agent holds its day, week, and month reports.
+  - The Open Today button is gone: Open plans now shows for today as well, and leaving plans opened from Calendar returns to Calendar.
+  - The legend under the month is a three-column grid, two on a phone, each mark with its name and a short explanation.
 - **Draft plans:** "3 drafts · not set yet" now reads "3 draft plans · none set yet": the plans the agents proposed for that day, waiting for you to compare them and set one.
 - **Spacing:** less room above and below each place's heading, and a task's Fixed, Protected, and repeat flags follow its name on the title line.
 
 ### Checked
 
 - **Evidence:** in a 1400 × 1041 window, every place was opened on a throwaway demo database: none scrolls as a page, each has at most one scroll area, below the heading and reaching the right edge, and no calendar label or cell is cut short.
-  - Calendar's tabs switch by click and with the arrow keys, plans opened from Calendar return there, and the legend reads as three columns in English and Chinese and two on a 390 px phone, with no sideways scrolling. 27 interface helper tests pass and the interface builds.
+  - Calendar's tabs switch by click and with the arrow keys, plans opened from Calendar return there, and the legend reads as three columns in English and Chinese and two on a 390 px phone, with no sideways scrolling.
+  - 27 interface helper tests pass and the interface builds.
 
 ### Delivered
 
@@ -3129,13 +3343,17 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** Money and Rest didn't match how the day is used, a flexible task still needed a start time, the task form kept Timing apart from Start and Duration, and the interface was mostly white.
-- **Areas:** Learn, Life, Work, and Project, each on its own row in Records with its own colour and glyph; Work is a square and Project a star. Work and Project each have an Overview and a Tasks tab and a bounded agent that assesses only its own tasks.
+- **Areas:** Learn, Life, Work, and Project, each on its own row in Records with its own colour and glyph; Work is a square and Project a star.
+  - Work and Project each have an Overview and a Tasks tab and a bounded agent that assesses only its own tasks.
   - The Finance agent is gone.
 - **Your records:** the first time DayWright opens a database after this change, Rest and Money goals, tasks, and plan entries move to Life.
-  - Money's own records — opening balance, transactions, and budgets — are deleted, with Money's advice, the Finance agent's past reports, saved Summary reports (rebuilt when next asked for), and the plan checkpoints that held money figures. This runs once, in one transaction.
-- **Tasks:** the form's Timing choice now holds the start time: Flexible shows only a duration, and Fixed adds a start time. Every task lasts at least 30 minutes, and the form's date defaults to today, or to the later day on show.
+  - Money's own records — opening balance, transactions, and budgets — are deleted, with Money's advice, the Finance agent's past reports, saved Summary reports (rebuilt when next asked for), and the plan checkpoints that held money figures.
+  - This runs once, in one transaction.
+- **Tasks:** the form's Timing choice now holds the start time: Flexible shows only a duration, and Fixed adds a start time.
+  - Every task lasts at least 30 minutes, and the form's date defaults to today, or to the later day on show.
   - A flexible task has no start time until a plan you set places it, and Today and Calendar list such tasks in a "No start time" table under the schedule.
-  - Once no timed task is left today, Today's Next card offers them one by one, showing their length instead of a time. Flexible tasks dated today or later lost the start time they had; past days keep theirs, and timed Life events became fixed.
+  - Once no timed task is left today, Today's Next card offers them one by one, showing their length instead of a time.
+  - Flexible tasks dated today or later lost the start time they had; past days keep theirs, and timed Life events became fixed.
 - **Plans:** each plan keeps fixed times and places today's tasks without a start time between 08:00 and 22:00, after the moment it is proposed.
   - Balanced takes the areas in turn; Focused puts learning, project, and work first and gives one focus task 15 more minutes; Gentle starts at 09:30 or later with life tasks first and leaves 15 minutes after each task it places.
   - A protected task now keeps its length in every plan, as the task form promises, and no plan shortens a task below 30 minutes.
@@ -3146,7 +3364,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Checked
 
 - **Evidence:** 76 backend tests pass, including new ones for placing untimed tasks, protected lengths, the 30-minute minimum, the Work and Project agents, and moving an older database; 27 interface helper tests and 5 Sites tests pass, and the interface builds.
-  - Today, the task form, Plans, Records, Goals, and Calendar were checked on a throwaway demo database at desktop width, and Today at 390 px with no sideways scrolling. The desktop app was not rebuilt.
+  - Today, the task form, Plans, Records, Goals, and Calendar were checked on a throwaway demo database at desktop width, and Today at 390 px with no sideways scrolling.
+  - The desktop app was not rebuilt.
 
 ### Delivered
 
@@ -3161,16 +3380,21 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** the app built on 2026-09-26 froze pypdf 6.18.1 into its service, and the service requirements moved to 6.19.0 on 2026-10-01. The app keeps the packages it was built with.
-- **Change:** `npm run desktop` rebuilt the app from the current source, with the service's packages installed afresh, and the new app replaced `DayWright.app` in the project folder. Since the previous build, the pypdf release is the only change that reaches the app.
+- **Change:** `npm run desktop` rebuilt the app from the current source, with the service's packages installed afresh, and the new app replaced `DayWright.app` in the project folder.
+  - Since the previous build, the pypdf release is the only change that reaches the app.
 
 ### Checked
 
-- **Evidence:** the new app's frozen service reports pypdf 6.19.0, where the previous app's reported 6.18.1. Its bundle identifier, minimum macOS version and icon match the previous app, and its signature verifies.
-  - Opened from `DayWright.app`, its service listened on the loopback port within 2 seconds and the window showed Today; quitting left no DayWright, service, or model process, and the service log recorded no error. The start screen passed too quickly to capture.
+- **Evidence:** the new app's frozen service reports pypdf 6.19.0, where the previous app's reported 6.18.1.
+  - Its bundle identifier, minimum macOS version and icon match the previous app, and its signature verifies.
+  - Opened from `DayWright.app`, its service listened on the loopback port within 2 seconds and the window showed Today; quitting left no DayWright, service, or model process, and the service log recorded no error.
+  - The start screen passed too quickly to capture.
 
 ### Delivered
 
-- **Status:** the app is delivered locally, in a folder Git ignores. Uncommitted at delivery; this record was committed on 2026-10-02. The previous app, and the build output this rebuild left, were moved to the Trash once the new app passed its checks.
+- **Status:** the app is delivered locally, in a folder Git ignores.
+  - Uncommitted at delivery; this record was committed on 2026-10-02.
+  - The previous app, and the build output this rebuild left, were moved to the Trash once the new app passed its checks.
 
 <a id="backend-tests-isolated"></a>
 
@@ -3181,15 +3405,18 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** importing `backend.app.main` builds the service from `load_settings()`, whose database defaults to `backend/data/daywright.sqlite3`. The API tests import it, so every backend test run opened and migrated that database, creating `backend/data/` in a copy that had none; in a copy that holds real records, it is the user's own database.
+- **Why:** importing `backend.app.main` builds the service from `load_settings()`, whose database defaults to `backend/data/daywright.sqlite3`.
+  - The API tests import it, so every backend test run opened and migrated that database, creating `backend/data/` in a copy that had none; in a copy that holds real records, it is the user's own database.
   - Tests that build settings with `replace(load_settings(), …)` also kept that default path, although the model and speech gateways they build never read it.
-- **Change:** every backend test module first imports `backend/tests/isolation.py`. It points `DAYWRIGHT_DATABASE` at a temporary folder for the run, so the service built on import, every `load_settings()` call, and the checkpoint files kept beside the database all stay there, and the folder is removed when the run ends.
+- **Change:** every backend test module first imports `backend/tests/isolation.py`.
+  - It points `DAYWRIGHT_DATABASE` at a temporary folder for the run, so the service built on import, every `load_settings()` call, and the checkpoint files kept beside the database all stay there, and the folder is removed when the run ends.
   - It also refuses any test that creates or opens anything in `backend/data/`, so a new path to local data fails the suite instead of reaching it.
 
 ### Checked
 
 - **Checks:** `backend/tests/test_isolation.py` confirms that the settings point at the temporary database, that the service built on import created its database there, and that creating or opening anything in `backend/data/` is refused while other paths are not.
-  - The full backend suite passed, 64 tests, from a copy without `backend/data/`, and the folder still did not exist afterwards. With the redirect removed, three of the four isolation checks fail and the folder is still not created.
+  - The full backend suite passed, 64 tests, from a copy without `backend/data/`, and the folder still did not exist afterwards.
+  - With the redirect removed, three of the four isolation checks fail and the folder is still not created.
 
 ### Delivered
 
@@ -3214,7 +3441,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** committed together with this record. The installed Mac app still bundles pypdf 6.18.1 until its next `npm run desktop` build; none of the affected features is reachable from it either.
+- **Status:** committed together with this record.
+  - The installed Mac app still bundles pypdf 6.18.1 until its next `npm run desktop` build; none of the affected features is reachable from it either.
 
 <a id="desktop-app-icon-rebuilt"></a>
 
@@ -3224,17 +3452,20 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** the Mac app was built on 2026-09-23 from the earlier artwork, which filled its whole canvas, so macOS drew it smaller inside a light-grey frame. The aligned master recorded next fixes the shape, but an app keeps the icon it was built with.
+- **Why:** the Mac app was built on 2026-09-23 from the earlier artwork, which filled its whole canvas, so macOS drew it smaller inside a light-grey frame.
+  - The aligned master recorded next fixes the shape, but an app keeps the icon it was built with.
 - **Change:** the five icon files in `src-tauri/icons/` are regenerated from `Resources/DayWrightIcon.png`, and the app was rebuilt with `npm run desktop`, so its app icon, title bar, and start screen all use the aligned artwork.
 
 ### Checked
 
-- **Evidence:** the rebuilt app's `icon.icns` matches the regenerated one, and its signature verifies. Drawn the way Finder and the Dock draw it, the new app's icon sits in the macOS rounded square with no frame; the previous build showed the grey frame.
+- **Evidence:** the rebuilt app's `icon.icns` matches the regenerated one, and its signature verifies.
+  - Drawn the way Finder and the Dock draw it, the new app's icon sits in the macOS rounded square with no frame; the previous build showed the grey frame.
   - Opened from `DayWright.app` in the project folder, the window reached its service in 3 seconds and showed Today with the new title-bar icon, and quitting left no DayWright process.
 
 ### Delivered
 
-- **Status:** uncommitted at delivery; committed on 2026-09-26 as `2280ce9` and merged into `main` on 2026-09-27. The previous app, and the build output this rebuild left, were moved to the Trash once the new app passed its checks.
+- **Status:** uncommitted at delivery; committed on 2026-09-26 as `2280ce9` and merged into `main` on 2026-09-27.
+  - The previous app, and the build output this rebuild left, were moved to the Trash once the new app passed its checks.
 
 <a id="aligned-app-icon"></a>
 
@@ -3244,13 +3475,16 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** on current macOS an app icon whose outline does not match the system's rounded square is drawn smaller inside a light-grey frame. The document stack filled its whole canvas, so an app built from it looked like a different icon from the project folder.
-- **Icon:** `Resources/DayWrightIcon.png` keeps the same artwork on its cream paper colour, clipped to the rounded square macOS draws for app icons, 824 of 1024 pixels. The 256-pixel favicon at `public/icon.png` was regenerated from it, and the project folder's Finder icon was set from the same master.
+- **Why:** on current macOS an app icon whose outline does not match the system's rounded square is drawn smaller inside a light-grey frame.
+  - The document stack filled its whole canvas, so an app built from it looked like a different icon from the project folder.
+- **Icon:** `Resources/DayWrightIcon.png` keeps the same artwork on its cream paper colour, clipped to the rounded square macOS draws for app icons, 824 of 1024 pixels.
+  - The 256-pixel favicon at `public/icon.png` was regenerated from it, and the project folder's Finder icon was set from the same master.
 - **Desktop app:** an app bundle built before this change keeps the previous artwork until it is rebuilt from the new master.
 
 ### Checked
 
-- **Checks:** `npm run build` rebuilt `dist/` with the new favicon, after `npm ci` installed the locked font packages this checkout was missing, and `npm run test:sites` passed all five cases. No interface, backend, or data behaviour changed.
+- **Checks:** `npm run build` rebuilt `dist/` with the new favicon, after `npm ci` installed the locked font packages this checkout was missing, and `npm run test:sites` passed all five cases.
+  - No interface, backend, or data behaviour changed.
 
 <a id="desktop-app-release"></a>
 
@@ -3264,14 +3498,18 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** DayWright ran only as two terminal commands and a browser tab.
-- **What opens:** `DayWright.app` shows a start screen, in English and Chinese, while its local service starts, then Today. The Mac window buttons sit in DayWright's own 60 px title bar, as the Open Bench design shows, and its empty space moves the window.
+- **What opens:** `DayWright.app` shows a start screen, in English and Chinese, while its local service starts, then Today.
+  - The Mac window buttons sit in DayWright's own 60 px title bar, as the Open Bench design shows, and its empty space moves the window.
   - Links to web pages open in the default browser; the window shows only its start screen and its own service.
-- **Service:** the app carries a self-contained copy of the local service, so it needs no Python or project folder. The service serves the interface and API from one address on this Mac, port 8425 when it is free, so the chosen language is kept between launches.
+- **Service:** the app carries a self-contained copy of the local service, so it needs no Python or project folder.
+  - The service serves the interface and API from one address on this Mac, port 8425 when it is free, so the chosen language is kept between launches.
   - Each launch creates a new secret that the window exchanges for a private cookie; any other program or web page is refused.
 - **Stopping:** Quit stops the service and the models it started. If the app is force-quit, the service notices and stops within a second.
   - If the service itself crashes while a model runs, the next launch stops that model server; only processes the service recorded, and whose parent has gone, are stopped.
-- **Records and log:** the app keeps its database in `~/Library/Application Support/DayWright/`, apart from the development database, and starts with an empty account. The service's errors go to `~/Library/Logs/DayWright/service.log`, which each launch begins afresh.
-- **Build:** `npm run desktop` builds the interface, freezes the service with PyInstaller in its own environment under `build/`, and bundles the app with Tauri 2. It needs macOS 15 or later, because one of the service's bundled libraries does.
+- **Records and log:** the app keeps its database in `~/Library/Application Support/DayWright/`, apart from the development database, and starts with an empty account.
+  - The service's errors go to `~/Library/Logs/DayWright/service.log`, which each launch begins afresh.
+- **Build:** `npm run desktop` builds the interface, freezes the service with PyInstaller in its own environment under `build/`, and bundles the app with Tauri 2.
+  - It needs macOS 15 or later, because one of the service's bundled libraries does.
   - Xcode 27's `strip` leaves Rust's build-time macro libraries unloadable with a macOS 13 or later target, so the build leaves those unstripped.
 
 ### Checked
@@ -3283,7 +3521,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** built on the `daywright-desktop-app` branch and uncommitted at delivery; committed on 2026-09-23 as `f631072`, `acdd859`, `8947bee`, `6c4c132`, and `a582424`, and merged into `main` on 2026-09-27. The checked app is at `DayWright.app` in the project folder.
+- **Status:** built on the `daywright-desktop-app` branch and uncommitted at delivery; committed on 2026-09-23 as `f631072`, `acdd859`, `8947bee`, `6c4c132`, and `a582424`, and merged into `main` on 2026-09-27.
+  - The checked app is at `DayWright.app` in the project folder.
 
 <a id="open-bench-icons-tracked"></a>
 
@@ -3293,7 +3532,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** the interface draws every icon from `design/icons/`, but a repository-wide ignore rule meant for Finder's hidden folder-icon file also matched that folder on a case-insensitive Mac. The 49 icons were therefore never kept in Git, and a fresh copy built without error but showed no icons.
+- **Why:** the interface draws every icon from `design/icons/`, but a repository-wide ignore rule meant for Finder's hidden folder-icon file also matched that folder on a case-insensitive Mac.
+  - The 49 icons were therefore never kept in Git, and a fresh copy built without error but showed no icons.
 - **Change:** `.gitignore` in this folder re-includes `design/icons/`, and the 49 icons from the Open Bench handoff are tracked unchanged. Finder's folder-icon file stays ignored.
 
 ### Delivered
@@ -3312,10 +3552,13 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Why:** most screens still used the earlier folio interface. The [Open Bench handoff](design/HANDOFF.md) replaces it everywhere, with its own tokens and icons.
-- **Navigation:** the eight-tab rail gives way to four places — Today, Calendar, Records, and Library — and Talk, beside the app icon in the title bar. A phone gets one header and one bottom bar, with Talk in the centre and nothing floating over the page.
-- **Today and Plans:** the schedule has a now line, the next action, advice, balance, and goals; a task's details and edits open in a side sheet. Plans are compared side by side, or one at a time on a phone, and set after a confirmation.
+- **Navigation:** the eight-tab rail gives way to four places — Today, Calendar, Records, and Library — and Talk, beside the app icon in the title bar.
+  - A phone gets one header and one bottom bar, with Talk in the centre and nothing floating over the page.
+- **Today and Plans:** the schedule has a now line, the next action, advice, balance, and goals; a task's details and edits open in a side sheet.
+  - Plans are compared side by side, or one at a time on a phone, and set after a confirmation.
   - Replacing a set plan is reviewed entry by entry.
-- **Calendar:** month cells show set plans with their completion, recorded days, presets, and suggestions. Past days are read-only with a lock, and the selected day shows its summary, schedule, and Summary reports.
+- **Calendar:** month cells show set plans with their completion, recorded days, presets, and suggestions.
+  - Past days are read-only with a lock, and the selected day shows its summary, schedule, and Summary reports.
 - **Records:** Goals, Tasks across dates, and the Learn, Life & Rest, and Money areas, each with its own tabs. Forms open in sheets beside the page.
 - **Library:**
   - a source list with a name filter, Files and Notes counts, the text indexed for each source, and two-step removal;
@@ -3324,10 +3567,13 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - a "What stays, what goes" account;
   - and a network log, reachable from a title-bar pill that counts today's online lookups.
 - **Talk:** a panel docked beside the page, or a sheet on a phone, that carries the place and day on show. Ask, Adjust, and Report each say what they do.
-  - A reply can show its agent route and Library sources, and says when DayWright's own rules answered instead of the model. A proposal is pencilled, lists exactly what would change, and applies only on Confirm. Hold to talk records while held; Escape or sliding away cancels.
+  - A reply can show its agent route and Library sources, and says when DayWright's own rules answered instead of the model.
+  - A proposal is pencilled, lists exactly what would change, and applies only on Confirm.
+  - Hold to talk records while held; Escape or sliding away cancels.
 - **States:** preview and demo banners on every screen; a card on Today when the local model can't run, listing which local parts are missing; notices in both languages; and the design's focus ring on every control.
 - **Behaviour changes:**
-  - A topic with no local match used to be fetched from Wikipedia automatically. DayWright now asks every time, showing the exact words and destination, and records each request in a local network log.
+  - A topic with no local match used to be fetched from Wikipedia automatically.
+  - DayWright now asks every time, showing the exact words and destination, and records each request in a local network log.
   - Agent-prepared future tasks used to be placed directly. They now stay pencilled until added, and plans, counts, reports, and goals leave them out until then.
   - Setting a plan now keeps the statuses already reported for the tasks it schedules.
   - Push-to-talk now sends the transcript on release, marked as voice, instead of placing it in the composer.
@@ -3354,7 +3600,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - Added the selected 1,024-pixel DayWright artwork at `Resources/DayWrightIcon.png`. Its daily ledger, approval mark, and orange, blue, green, and graphite tabs represent the user-approved plan and the four bounded life areas.
-- `index.html` loads a 256-pixel copy at `public/icon.png` as the local interface favicon, so the page does not download the 2.1 MB master. The Finder folder uses the master's pixels through ignored macOS custom-icon metadata.
+- `index.html` loads a 256-pixel copy at `public/icon.png` as the local interface favicon, so the page does not download the 2.1 MB master.
+  - The Finder folder uses the master's pixels through ignored macOS custom-icon metadata.
 - This is an identity and presentation change only. Planning, storage, model use, privacy, and deployment status are unchanged.
 
 <a id="explicit-removal"></a>
@@ -3367,12 +3614,16 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Why:** the service offered 39 operations and none of them removed anything. Nine could edit a record, so a goal set by mistake, or a task recorded while first trying the app, could be renamed but never taken out. Records only ever accumulated.
+- **Why:** the service offered 39 operations and none of them removed anything.
+  - Nine could edit a record, so a goal set by mistake, or a task recorded while first trying the app, could be renamed but never taken out.
+  - Records only ever accumulated.
 - **What can be removed:** a goal that no dated record links to; an owned record for today or later that no confirmed plan scheduled; an indexed knowledge source, with its chunks and their vectors.
-- **What stays:** a past record, and any record a confirmed plan scheduled. Both refuse with a stated reason rather than silently declining, keeping the promise that confirmed days and past outcomes are read-only history.
+- **What stays:** a past record, and any record a confirmed plan scheduled.
+  - Both refuse with a stated reason rather than silently declining, keeping the promise that confirmed days and past outcomes are read-only history.
 - **Ordering:** a goal reports how many dated records still link to it, so records are removed one at a time and no dated work disappears as a side effect of removing a goal.
 - **Dependent rows:** an unconfirmed plan proposal keeps its own copy of an entry and loses only the link; a record derived from another loses its origin link; a categorized Life event is removed with the record it describes.
-- **Interface:** the day ledger and the goal ledger carry a remove control beside their edit control, in one right-aligned group, and it asks for confirmation in a second click, in English and Simplified Chinese. A narrow layout moves the whole group onto its own row.
+- **Interface:** the day ledger and the goal ledger carry a remove control beside their edit control, in one right-aligned group, and it asks for confirmation in a second click, in English and Simplified Chinese.
+  - A narrow layout moves the whole group onto its own row.
   - The Library shows a source count rather than a source list, so removing an indexed source is available through the local API but not yet from a screen.
 
 ### Checked
@@ -3394,14 +3645,20 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **What was wrong:** `database.py` opened the management database with Python's built-in `sqlite3` (SQLite 3.50.4) while `retrieval.py` opened the same file with `apsw` (SQLite 3.51.0).
-  - Two engines in one process keep separate lock state, and a POSIX advisory lock belongs to the process, so one engine closing a connection could release a lock the other still relied on. Across the API's request threads that risks a busy failure or a damaged file.
-- **Why it existed:** `apsw` was the straightforward way to load the `sqlite-vec` extension. The interpreter this project runs on supports extension loading in the built-in module, so that reason no longer holds.
-- **Change:** the vector store connects with `sqlite3` in autocommit mode and loads the same `sqlite-vec` binary as before. `apsw` is removed from the service requirements. The stored index is untouched, because the extension that reads it is unchanged.
-- **Atomicity:** `apsw` treats `with connection:` as a transaction while the built-in module does not, so replacing a source now runs inside an explicit transaction. Without it, a rejected vector left the previous note deleted and its replacement half written.
+  - Two engines in one process keep separate lock state, and a POSIX advisory lock belongs to the process, so one engine closing a connection could release a lock the other still relied on.
+  - Across the API's request threads that risks a busy failure or a damaged file.
+- **Why it existed:** `apsw` was the straightforward way to load the `sqlite-vec` extension.
+  - The interpreter this project runs on supports extension loading in the built-in module, so that reason no longer holds.
+- **Change:** the vector store connects with `sqlite3` in autocommit mode and loads the same `sqlite-vec` binary as before.
+  - `apsw` is removed from the service requirements.
+  - The stored index is untouched, because the extension that reads it is unchanged.
+- **Atomicity:** `apsw` treats `with connection:` as a transaction while the built-in module does not, so replacing a source now runs inside an explicit transaction.
+  - Without it, a rejected vector left the previous note deleted and its replacement half written.
 
 ### Checked
 
-- **Evidence:** all 43 backend tests pass, including two new retrieval tests. The atomicity test was first run against the unguarded version, where it failed and reproduced the partial replacement, before the guard was in place.
+- **Evidence:** all 43 backend tests pass, including two new retrieval tests.
+  - The atomicity test was first run against the unguarded version, where it failed and reproduced the partial replacement, before the guard was in place.
 
 ### Delivered
 
@@ -3417,9 +3674,12 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **What was reported:** nine open advisories against the interface dependencies — six high, three moderate — in `browserslist` (GHSA-c83g-rgw3-j3cx, GHSA-73wf-gq98-2v4g), `nanoid` (GHSA-2v37-7h3g-55p8, GHSA-28wg-ghj8-5hjv), `postcss` (GHSA-r28c-9q8g-f849, GHSA-fxqj-rqcc-2cmp), `vite` (GHSA-fx2h-pf6j-xcff, GHSA-v6wh-96g9-6wx3) and `baseline-browser-mapping` (GHSA-w5vr-8v7q-w6rv). All nine sit in the lockfile, none in the service requirements.
-- **Fix:** `vite` advances to 6.4.3 in the manifest, keeping the project's exact-pin style. The other four are transitive and their declared ranges already permitted the patched releases, so they resolved to `postcss` 8.5.28, `nanoid` 3.3.19, `browserslist` 4.29.0 and `baseline-browser-mapping` 2.11.25.
-- **Scope of the lockfile change:** nine locked versions, including the four browserslist data companions (`caniuse-lite`, `electron-to-chromium`, `node-releases`, `update-browserslist-db`) that travel with it. No package was added or removed, and no major version changed.
+- **What was reported:** nine open advisories against the interface dependencies — six high, three moderate — in `browserslist` (GHSA-c83g-rgw3-j3cx, GHSA-73wf-gq98-2v4g), `nanoid` (GHSA-2v37-7h3g-55p8, GHSA-28wg-ghj8-5hjv), `postcss` (GHSA-r28c-9q8g-f849, GHSA-fxqj-rqcc-2cmp), `vite` (GHSA-fx2h-pf6j-xcff, GHSA-v6wh-96g9-6wx3) and `baseline-browser-mapping` (GHSA-w5vr-8v7q-w6rv).
+  - All nine sit in the lockfile, none in the service requirements.
+- **Fix:** `vite` advances to 6.4.3 in the manifest, keeping the project's exact-pin style.
+  - The other four are transitive and their declared ranges already permitted the patched releases, so they resolved to `postcss` 8.5.28, `nanoid` 3.3.19, `browserslist` 4.29.0 and `baseline-browser-mapping` 2.11.25.
+- **Scope of the lockfile change:** nine locked versions, including the four browserslist data companions (`caniuse-lite`, `electron-to-chromium`, `node-releases`, `update-browserslist-db`) that travel with it.
+  - No package was added or removed, and no major version changed.
 - **Backend:** all ten pinned Python requirements were checked at their exact versions and report no advisory, so `backend/requirements.txt` is unchanged.
 
 ### Checked
@@ -3428,7 +3688,8 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Delivered
 
-- **Status:** dependency and lockfile change with local checks. A published advisory list refreshes on its own schedule, so the reported count clears after the next scan rather than on this commit.
+- **Status:** dependency and lockfile change with local checks.
+  - A published advisory list refreshes on its own schedule, so the reported count clears after the next scan rather than on this commit.
 
 <a id="renamed-to-daywright"></a>
 
@@ -3441,15 +3702,18 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Name:** The project was renamed to DayWright in every document, interface string, and identifier. A wright is a maker, and the unit this product makes is the day; the specification's naming rationale was rewritten to say so, and the folio mark now reads `D/`.
+- **Name:** The project was renamed to DayWright in every document, interface string, and identifier.
+  - A wright is a maker, and the unit this product makes is the day; the specification's naming rationale was rewritten to say so, and the folio mark now reads `D/`.
 - **Interface:** the page title and description, workbench section headers, assistant labels, and both the English and Simplified Chinese string tables carry the new name.
 - **Local interfaces:** the package is `daywright`; `DAYWRIGHT_DATABASE`, `DAYWRIGHT_MODEL_LIBRARY`, `DAYWRIGHT_LLAMA_SERVER`, `DAYWRIGHT_DEMO`, and `DAYWRIGHT_API_TARGET` replace the previous environment names; the local upload header is `X-DayWright-Filename`; and the Wikipedia user agent is `DayWrightLocalBot`.
-- **Storage:** the default database is `backend/data/daywright.sqlite3`, and the demo and checkpoint files follow the same stem. The existing local databases were renamed from byte-identical verified copies, so recorded days, goals, plans, knowledge chunks, and the demo workspace are preserved.
+- **Storage:** the default database is `backend/data/daywright.sqlite3`, and the demo and checkpoint files follow the same stem.
+  - The existing local databases were renamed from byte-identical verified copies, so recorded days, goals, plans, knowledge chunks, and the demo workspace are preserved.
 - **Saved preference:** the stored interface language key is now `daywright-language`. An earlier saved choice is not carried across, so the interface language is selected once after the rename.
 
 ### Checked
 
-- **Evidence:** `npm test` rebuilt the production bundle and passed all 5 Sites/package tests and all 41 API/planner tests. The repository history check reported every change history inside its inline window, and the activity index was regenerated.
+- **Evidence:** `npm test` rebuilt the production bundle and passed all 5 Sites/package tests and all 41 API/planner tests.
+  - The repository history check reported every change history inside its inline window, and the activity index was regenerated.
 
 ### Delivered
 
@@ -3467,17 +3731,21 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Network boundary:** Vite now listens on `127.0.0.1`, so the browser workbench no longer exposes its proxied local API to other devices on the network. A packaging test locks that host setting.
-- **Summary contract:** `/api/summaries` is now POST-only because generating a report persists reports, synchronizes the suggestion pool, and can prepare an eligible future commitment. The client and API regressions exercise the explicit write method and reject GET.
+- **Network boundary:** Vite now listens on `127.0.0.1`, so the browser workbench no longer exposes its proxied local API to other devices on the network.
+  - A packaging test locks that host setting.
+- **Summary contract:** `/api/summaries` is now POST-only because generating a report persists reports, synchronizes the suggestion pool, and can prepare an eligible future commitment.
+  - The client and API regressions exercise the explicit write method and reject GET.
 - **Model privacy:** chat and embedding runtimes receive their random API token through `LLAMA_API_KEY`, keep it out of the process list, disable `llama-server` logging, and discard standard output and error rather than retaining prompts or private source text in runtime logs.
   - The obsolete ignored runtime logs were removed after confirming no process still held them.
-- **Runtime structure:** both gateways now delegate process ownership to one `LlamaRuntime` supervisor. A concurrent first request waits for the same health-verified process instead of treating a merely spawned child as ready, while an executable launch failure returns the normal unavailable/rule-based path.
+- **Runtime structure:** both gateways now delegate process ownership to one `LlamaRuntime` supervisor.
+  - A concurrent first request waits for the same health-verified process instead of treating a merely spawned child as ready, while an executable launch failure returns the normal unavailable/rule-based path.
   - The unused frontend-only sample-plan module was removed; the isolated SQLite demo remains the single source of sample product data.
 - **Reliability and consistency:** focused tests cover both model launch contracts; demo tests use the database's ISO-date contract without deprecation warnings; the two theme variables already referenced by the interface are defined; current README and product-specification status now match the verified local voice implementation.
 
 ### Checked
 
-- **Evidence:** `npm test` rebuilt the production bundle and passed all 5 Sites/package tests and all 41 API/planner tests. The actual installed Qwen chat runtime reached health and returned a local-model response; the actual embedding runtime returned a non-zero 1,024-dimensional vector, and both stopped without recreating their old log files.
+- **Evidence:** `npm test` rebuilt the production bundle and passed all 5 Sites/package tests and all 41 API/planner tests.
+  - The actual installed Qwen chat runtime reached health and returned a local-model response; the actual embedding runtime returned a non-zero 1,024-dimensional vector, and both stopped without recreating their old log files.
   - Repository link and history checks also passed; the repository-wide README layout check reported only pre-existing OpenClaw departures outside this project.
 
 ### Delivered
@@ -3496,17 +3764,23 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Demo flow:** the isolated demo keeps its predefined goals, dated tasks, domain records, Library source, and past plans, but resets today's generated plan on startup. Plans therefore opens at the multi-agent generation step with real sample inputs already present.
+- **Demo flow:** the isolated demo keeps its predefined goals, dated tasks, domain records, Library source, and past plans, but resets today's generated plan on startup.
+  - Plans therefore opens at the multi-agent generation step with real sample inputs already present.
 - **Daily command center:** Today prioritizes the next action and places plan state, completion, scheduled time, protected work, area allocation, linked-goal progress, and the Summary Agent's day/week/month evidence in one actionable management surface.
-  - The former Agent Brief duplicate is removed; next-plan guidance and saved-advice controls now live only inside the command center. Advice names the supporting task or area record and recommends a concrete time, duration, or financial decision instead of repeating a generic category phrase.
+  - The former Agent Brief duplicate is removed; next-plan guidance and saved-advice controls now live only inside the command center.
+  - Advice names the supporting task or area record and recommends a concrete time, duration, or financial decision instead of repeating a generic category phrase.
   - Source records never appear as an active Today schedule before confirmation; after confirmation, Today switches to the chosen schedule with explicit start–end times and progress reporting.
-- **Bidirectional goal work:** every goal response includes its linked dated tasks. Learn, Life, and Money keep all dated work in one task board; goal-linked tasks carry a visible goal tag and the goal's progress, while independent tasks remain in the same list with a neutral label.
+- **Bidirectional goal work:** every goal response includes its linked dated tasks.
+  - Learn, Life, and Money keep all dated work in one task board; goal-linked tasks carry a visible goal tag and the goal's progress, while independent tasks remain in the same list with a neutral label.
   - Goals presents the same linked work and progress from the goal direction.
 - **Bilingual operation:** a persistent English/Chinese selector changes every management screen, form, summary, calendar label, multi-agent control, and predefined demo record. User-authored content and prior conversation text stay unchanged.
   - New conversation requests carry the selected language, and the local Orchestrator is instructed to answer in English or Simplified Chinese without changing its data permissions or confirmation rules.
-- **Management navigation:** the rail separates Today, Calendar, Plans, and Goals from the Learn, Life, and Money areas. Library is visually nested beneath Learn instead of appearing as a fourth life area, group headings are readable dividers, and transformed tabs no longer create a bottom scrollbar.
-  - The wider rail preserves full tab names and keeps its closing message inside the visible column. Calendar owns navigation and past read-only review without repeating today's task board or Summary Agent report.
-  - Summary advice is consolidated on Today, where the next-plan guidance includes active saved advice when the selected period has no new recommendation. The persistent Talk to DayWright control is the sole assistant entry card.
+- **Management navigation:** the rail separates Today, Calendar, Plans, and Goals from the Learn, Life, and Money areas.
+  - Library is visually nested beneath Learn instead of appearing as a fourth life area, group headings are readable dividers, and transformed tabs no longer create a bottom scrollbar.
+  - The wider rail preserves full tab names and keeps its closing message inside the visible column.
+  - Calendar owns navigation and past read-only review without repeating today's task board or Summary Agent report.
+  - Summary advice is consolidated on Today, where the next-plan guidance includes active saved advice when the selected period has no new recommendation.
+  - The persistent Talk to DayWright control is the sole assistant entry card.
 
 ### Delivered
 
@@ -3534,18 +3808,26 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 
 ### Changed
 
-- **Simpler management surface:** Today removes the duplicate schedule summary, shortens its hero, keeps the management state in three direct controls, and promotes one explicit local-AI action. Summary now presents recorded days, completion, suggestions, per-area outcomes, and at most two next steps; detailed preference memory is disclosed only on request.
+- **Simpler management surface:** Today removes the duplicate schedule summary, shortens its hero, keeps the management state in three direct controls, and promotes one explicit local-AI action.
+  - Summary now presents recorded days, completion, suggestions, per-area outcomes, and at most two next steps; detailed preference memory is disclosed only on request.
 - **Isolated demo:** `npm run api:demo` uses a separate SQLite file and idempotently creates three goals, three current-day records, a confirmed plan with three alternatives, four past confirmed plan snapshots, a Learning subject/session, a Life check-in/habit, a Money transaction/budget, and an indexed Library note.
   - A banner identifies the workspace so examples cannot be mistaken for personal data.
-- **Today versus Calendar:** Today is the execution surface for the current plan, records, progress, and local AI. Calendar owns history, read-only past-plan inspection, and period summaries. A dedicated recent-plan strip exposes past confirmed dates and their outcomes before the month grid.
+- **Today versus Calendar:** Today is the execution surface for the current plan, records, progress, and local AI.
+  - Calendar owns history, read-only past-plan inspection, and period summaries.
+  - A dedicated recent-plan strip exposes past confirmed dates and their outcomes before the month grid.
 - **Local conversation evidence:** A real demo request through `/api/chat` was synthesized by the Qwen3 4B GGUF model and answered from the saved learning item with `model_mode=local-model`.
 - **Runtime:** Installed pinned `faster-whisper` 1.2.1 and its CPU dependencies in DayWright's Python 3.12 environment, without requiring acceptance of the machine's outstanding Xcode license.
-- **Model:** Added the publisher's multilingual converted Whisper-small files under the shared `AI-Models/whisper/faster-whisper-small/` directory. The original Core ML package remains intact. The 483,546,902-byte weights file matched the publisher's pinned SHA-256 `3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671`.
-- **Privacy and UX:** Push-to-talk remains user-initiated; WAV recordings use a temporary directory and are removed after recognition. The drawer always states unavailable, ready, recording, transcribing, or editable-review status. Recognition runs outside the API event loop.
+- **Model:** Added the publisher's multilingual converted Whisper-small files under the shared `AI-Models/whisper/faster-whisper-small/` directory.
+  - The original Core ML package remains intact.
+  - The 483,546,902-byte weights file matched the publisher's pinned SHA-256 `3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671`.
+- **Privacy and UX:** Push-to-talk remains user-initiated; WAV recordings use a temporary directory and are removed after recognition.
+  - The drawer always states unavailable, ready, recording, transcribing, or editable-review status.
+  - Recognition runs outside the API event loop.
 
 ### Checked
 
-- **Evidence:** Focused readiness/API tests passed. A 2.24-second synthetic mono 16-bit 16 kHz WAV sent through the real `/api/voice/transcribe` route returned the exact editable sentence “Plan a shorter learning session tomorrow.” with HTTP 200. The refreshed UI visibly reported “Voice ready” against the updated service.
+- **Evidence:** Focused readiness/API tests passed.
+  - A 2.24-second synthetic mono 16-bit 16 kHz WAV sent through the real `/api/voice/transcribe` route returned the exact editable sentence “Plan a shorter learning session tomorrow.” with HTTP 200. The refreshed UI visibly reported “Voice ready” against the updated service.
   - The demo-seeding regression and production build also passed, and the populated Today/Summary view was visually checked. No user microphone recording was made.
 
 <a id="calendar-and-plan-desk"></a>
@@ -3557,33 +3839,54 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 ### Changed
 
 - **Management view:** Today focuses on summary, active-plan state, goals, owned items, area links, and Calendar/Plans actions. Plans combines alternatives, rationale, schedule, and decision.
-- **Calendar:** Month navigation includes past months; recorded days reveal the current plan, operational month totals, progress, domain allocation, and scheduled items. Browsing an unrecorded day is read-only and does not seed a fictional historical plan.
-- **Plan choice:** Balanced, Focused, and Gentle are explicitly labelled as alternatives for one date. A preview cannot change the current plan. Replacing a confirmed variant requires a named review and approval; direct unapproved replacements return a conflict.
+- **Calendar:** Month navigation includes past months; recorded days reveal the current plan, operational month totals, progress, domain allocation, and scheduled items.
+  - Browsing an unrecorded day is read-only and does not seed a fictional historical plan.
+- **Plan choice:** Balanced, Focused, and Gentle are explicitly labelled as alternatives for one date.
+  - A preview cannot change the current plan.
+  - Replacing a confirmed variant requires a named review and approval; direct unapproved replacements return a conflict.
   - Completion reports remain attached to their original alternative and may differ after a replacement.
-- **Shared state:** Reporting is accepted only on entries belonging to the confirmed variant; Calendar’s completion count and the Learn, Life/Rest, and Money ledgers use that same variant. Library sources and unscheduled Notes are intentionally separate from calendar events.
-- **Personal intake and memory:** Fresh accounts show no sample plan. Users set goals and timed today/future items before Orchestrator proposals. Recurrence, fixed/important commitments, exact-title shortening feedback, and period reports persist locally.
-  - Summary can directly add an agent-origin future item with evidence; it remains distinct from a confirmed plan and can be explained or edited. Past plans stay read-only. The Talk entry is visible on every screen.
-- **Beneficial recurring evidence:** Summary now retains per-task done-day counts for protected recurrence. Two completed days in a reviewed week can place the next user-editable future record with outcome provenance at its original duration.
+- **Shared state:** Reporting is accepted only on entries belonging to the confirmed variant; Calendar’s completion count and the Learn, Life/Rest, and Money ledgers use that same variant.
+  - Library sources and unscheduled Notes are intentionally separate from calendar events.
+- **Personal intake and memory:** Fresh accounts show no sample plan.
+  - Users set goals and timed today/future items before Orchestrator proposals.
+  - Recurrence, fixed/important commitments, exact-title shortening feedback, and period reports persist locally.
+  - Summary can directly add an agent-origin future item with evidence; it remains distinct from a confirmed plan and can be explained or edited.
+  - Past plans stay read-only.
+  - The Talk entry is visible on every screen.
+- **Beneficial recurring evidence:** Summary now retains per-task done-day counts for protected recurrence.
+  - Two completed days in a reviewed week can place the next user-editable future record with outcome provenance at its original duration.
   - If the user repeatedly asks to shorten the same task, the shorter block wins, while the task remains included.
-- **Architecture fidelity:** The revised specification maps the original agent, state, suggestion, knowledge, UI, local-model, and voice contracts to current source and remaining work. The day-proposal and conditional KnowledgeState graphs checkpoint outside the vector database; complete conversation graph coverage, full domain context, and native packaging remain pending.
+- **Architecture fidelity:** The revised specification maps the original agent, state, suggestion, knowledge, UI, local-model, and voice contracts to current source and remaining work.
+  - The day-proposal and conditional KnowledgeState graphs checkpoint outside the vector database; complete conversation graph coverage, full domain context, and native packaging remain pending.
   - Local push-to-talk transcription is now model-backed and checked through the real API.
 - **Design authority:** The full original product design text is retained inside `docs/` beside the revised specification and its explicit implementation-versus-remaining fidelity ledger.
-- **Local knowledge import:** User-selected Markdown, text-based PDF, and Word `.docx` are parsed with size/page/text limits and indexed as local documents without retaining the original bytes. Different content with the same filename retains distinct indexed sources rather than overwriting the earlier import.
+- **Local knowledge import:** User-selected Markdown, text-based PDF, and Word `.docx` are parsed with size/page/text limits and indexed as local documents without retaining the original bytes.
+  - Different content with the same filename retains distinct indexed sources rather than overwriting the earlier import.
   - Unsupported formats and scanned PDFs report an error; folder import and OCR remain future work.
-- **Suggestion management:** Summary advice now persists as soft/strong entries keyed by day, week, and month. Today offers an area-filtered review; discarding a content-matched idea affects all periods, and a later repeat creates a notice rather than an active idea.
-  - Active guidance reaches bounded domain agents and can prioritize a gentler record-based variation. An exact week/area reset hard-deletes its content behind a typed confirmation and retains only a noncontent clearing marker, preventing regenerated advice from silently reappearing.
-- **Public import choice:** KnowledgeState now runs local lookup, bounded encyclopedia fetch, a credibility/timeliness/format receipt, and three organization-scheme choices. It retains the fetched text locally as pending and performs chunking/embedding/indexing only when one choice is confirmed; a second choice conflicts.
+- **Suggestion management:** Summary advice now persists as soft/strong entries keyed by day, week, and month.
+  - Today offers an area-filtered review; discarding a content-matched idea affects all periods, and a later repeat creates a notice rather than an active idea.
+  - Active guidance reaches bounded domain agents and can prioritize a gentler record-based variation.
+  - An exact week/area reset hard-deletes its content behind a typed confirmation and retains only a noncontent clearing marker, preventing regenerated advice from silently reappearing.
+- **Public import choice:** KnowledgeState now runs local lookup, bounded encyclopedia fetch, a credibility/timeliness/format receipt, and three organization-scheme choices.
+  - It retains the fetched text locally as pending and performs chunking/embedding/indexing only when one choice is confirmed; a second choice conflicts.
   - Labels name the organizational intention, while verified per-passage classification and multi-source comparison remain pending.
-- **Talk replacement guard:** A conversation proposal names the confirmed and proposed day plans. Approval is accepted only if the reviewed current plan is still current; an unreviewed or stale chat action cannot switch the confirmed date.
-- **Domain management:** Learning subjects and sessions; Life daily state, habits, and categorized events; and manual Money balance, transactions, and category budgets now have separate local records and state sheets. Timed events write a linked Calendar item atomically; sessions and transactions remain unscheduled.
-  - Summary and bounded domain-agent assessments read these actual records. A recorded low-energy state can guide a gentler Life block, and over-budget advice names the saved category figures without claiming a bank connection.
-- **New checks:** Fresh-account, linked-state, future-provenance, local-first knowledge, and voice endpoint tests are added. The isolated browser check demonstrated three alternatives from two user-owned items, one confirmed plan, updated Today/Calendar, completion, and an editable future record.
-  - A real public French-language introduction was first staged with zero new vectors, then one chosen import indexed and retrieved two attributed chunks in a clean, isolated database; separate checkpoint persistence and both SQLite files' integrity were checked. The choice sheet was also checked at desktop and 390-pixel width.
+- **Talk replacement guard:** A conversation proposal names the confirmed and proposed day plans.
+  - Approval is accepted only if the reviewed current plan is still current; an unreviewed or stale chat action cannot switch the confirmed date.
+- **Domain management:** Learning subjects and sessions; Life daily state, habits, and categorized events; and manual Money balance, transactions, and category budgets now have separate local records and state sheets.
+  - Timed events write a linked Calendar item atomically; sessions and transactions remain unscheduled.
+  - Summary and bounded domain-agent assessments read these actual records.
+  - A recorded low-energy state can guide a gentler Life block, and over-budget advice names the saved category figures without claiming a bank connection.
+- **New checks:** Fresh-account, linked-state, future-provenance, local-first knowledge, and voice endpoint tests are added.
+  - The isolated browser check demonstrated three alternatives from two user-owned items, one confirmed plan, updated Today/Calendar, completion, and an editable future record.
+  - A real public French-language introduction was first staged with zero new vectors, then one chosen import indexed and retrieved two attributed chunks in a clean, isolated database; separate checkpoint persistence and both SQLite files' integrity were checked.
+  - The choice sheet was also checked at desktop and 390-pixel width.
 
 ### Checked
 
-- **Checks:** The documented `npm test` command passed 30 API checks, four static packaging tests, and the production build. Browser interaction and visual checks covered an empty account, Today, Calendar, Plans, synchronized areas, reviewed replacement, Library, and 390-/320-pixel responsive states.
-  - After the domain-management slice, three new domain API scenarios and two affected plan/ Summary regressions passed as focused checks; the production build passed again. The current isolated browser pass verified Learning-session saving, Life/Money area navigation, and the 390-pixel Life layout, but did not visually submit Life/Money forms.
+- **Checks:** The documented `npm test` command passed 30 API checks, four static packaging tests, and the production build.
+  - Browser interaction and visual checks covered an empty account, Today, Calendar, Plans, synchronized areas, reviewed replacement, Library, and 390-/320-pixel responsive states.
+  - After the domain-management slice, three new domain API scenarios and two affected plan/ Summary regressions passed as focused checks; the production build passed again.
+  - The current isolated browser pass verified Learning-session saving, Life/Money area navigation, and the 390-pixel Life layout, but did not visually submit Life/Money forms.
   - The compatible speech CLI was unavailable during that earlier pass. No commit, native installation, or hosted publication is claimed.
 
 <a id="initial-vertical-slice"></a>
@@ -3598,9 +3901,13 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - **Experience:** Implemented the approved editorial folio with indexed tabs, daily schedule, alternative-plan review, hard constraints, explicit commitment, suggestion handling, progress reporting, domain summaries, and a contextual conversation drawer.
 - **Planning:** Added deterministic Balanced, Focused, and Gentle plans and checks for domain coverage and schedule collisions.
 - **Persistence:** Added SQLite tables for plan sets, versioned variants, plan entries, one daily confirmation, conversation history, proposed actions, action decisions, preference provenance, suggestions, integer-minor-unit finance entries, knowledge sources/chunks, and retrieval evidence; `sqlite-vec` stores the associated 1,024-dimensional vectors in the same database.
-- **Local AI:** Connected the existing Qwen3 4B GGUF through the installed `llama-server` using a dynamic loopback port, per-launch token, bounded context, offline mode, and supervised shutdown. Connected the existing Qwen3 Embedding 0.6B GGUF through a separate embedding-only runtime. The existing Whisper package is recorded but not yet active.
-- **RAG:** Added local note capture, 180-word overlapping chunks, vector indexing, instruction-aware question embeddings, nearest-chunk retrieval, prompt grounding, persisted retrieval provenance, a relevance-distance gate, and visible private-source labels. Retrieved text is treated as untrusted reference material; source snapshots keep historical answers explainable after a note is revised.
-- **Multi-agent:** Added Orchestrator, Learning, Life, Finance, and Summary roles with bounded state access, deterministic domain assessments, persisted execution traces, visible conversation routing, and Orchestrator-only plan proposals. Qwen provides the Orchestrator’s language synthesis through one shared local runtime.
+- **Local AI:** Connected the existing Qwen3 4B GGUF through the installed `llama-server` using a dynamic loopback port, per-launch token, bounded context, offline mode, and supervised shutdown.
+  - Connected the existing Qwen3 Embedding 0.6B GGUF through a separate embedding-only runtime.
+  - The existing Whisper package is recorded but not yet active.
+- **RAG:** Added local note capture, 180-word overlapping chunks, vector indexing, instruction-aware question embeddings, nearest-chunk retrieval, prompt grounding, persisted retrieval provenance, a relevance-distance gate, and visible private-source labels.
+  - Retrieved text is treated as untrusted reference material; source snapshots keep historical answers explainable after a note is revised.
+- **Multi-agent:** Added Orchestrator, Learning, Life, Finance, and Summary roles with bounded state access, deterministic domain assessments, persisted execution traces, visible conversation routing, and Orchestrator-only plan proposals.
+  - Qwen provides the Orchestrator’s language synthesis through one shared local runtime.
 - **Boundaries:** Kept the first delivery browser-hosted and local. Native packaging, voice, file-format import, external research, and finance connectors remain future work and are not represented as delivered.
 
 ### Checked
