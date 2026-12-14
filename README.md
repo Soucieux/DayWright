@@ -1,27 +1,13 @@
-# DayWright
+# 📅 DayWright
+
+> DayWright is a private, single-user, local-first multi-agent daily-life management workbench for goals, owned commitments, learning, life, work, and projects.
 
 ![Platform](https://img.shields.io/badge/Platform-macOS%2015%2B-blue) ![React](https://img.shields.io/badge/React-19-orange) ![Release](https://img.shields.io/badge/Release-v7.9%20build%2079-brightgreen) ![Service](https://img.shields.io/badge/Service-Python%20%2B%20FastAPI-05998b) ![Storage](https://img.shields.io/badge/Storage-SQLite%20%2B%20sqlite--vec-3f6e9b) ![Desktop](https://img.shields.io/badge/Desktop-Tauri-24c8db)
 
-[Quick start](#quick-start) · [Architecture](#architecture) · [Change history](#change-history)
+[Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
 <!-- project-control:section=overview -->
-## Overview
-
-DayWright is a private, single-user, local-first multi-agent daily-life management workbench for goals, owned commitments, learning, life, work, and projects. Its central artifact is a user-approved plan grounded in actual daily records.
-
-- Bounded Learning, Life, Work, Project, and Summary agents contribute assessments; the Orchestrator may propose today's plan or a change for approval.
-  - Summary-informed future tasks that an agent prepares are pencilled in with their evidence and wait until the user adds or dismisses them; they are not confirmed day plans.
-- Everything stays on this Mac: its records, its Library, the search over it, and every model it runs.
-  - DayWright only looks a website up when you create a learning task from it, and again when that task starts, and keeps only its title, its own description and its headings.
-
-The interface follows the Open Bench design: four places — Today (with Plans), Calendar, Goal, and Library — and Ava, the assistant, which is reachable from each of them.
-
-Agents pencil and the user sets: anything an agent proposes is dashed and names its agent until the user confirms it.
-
-- A Guide, beside the language switch, says in a card what each part is for and the rule it keeps.
-
-<!-- project-control:section=overview -->
-## Capabilities
+## ✨ Capabilities
 
 - **Today:** See the day at a glance, set your energy, report each task, catch up on several at once, pause the day, and let the Orchestrator propose plans from your own records.
 - **Tasks and goals:** Set goals, record today's or future tasks, mark recurring commitments, and work in the Learn, Life, Work and Project areas, each with a page of cards and a list of its tasks.
@@ -31,13 +17,15 @@ Agents pencil and the user sets: anything an agent proposes is dashed and names 
 - **Library and learning:** Keep what you study, notes, files, folders and websites, on this Mac, search them by meaning, link them to Learn tasks, and turn one into Learning tasks with a checklist.
 - **Guide and languages:** Learn how each part works from the Guide's cards, and use the interface in English or Simplified Chinese.
 - **Settings:** Choose your models folder and their runner, see or edit what Ava remembers, set your day, work schedule and holidays, and open the demo; each model says whether it's ready, and anything without its model points here.
-- **Desktop app:** Open DayWright as a [Mac app](#desktop-app) that starts its own local service and stops it when you quit, with a menu bar line and its menu; the browser setup under [Quick start](#quick-start) remains for development.
+- **Desktop app:** Open DayWright as a [Mac app](#desktop-app) that starts its own local service and stops it when you quit, with a menu bar line and its menu; the browser setup under [Quick start](#-quick-start) remains for development.
 - **Private by design:** Plans, conversation, what Ava remembers, proposals and decisions stay in local SQLite storage, models run from your folder, read in place, and DayWright goes online only for a learning task's website or holidays you import.
 
 <!-- project-control:section=ignore -->
 ### In detail
 
 The rules each place keeps, as the [Guide](#guide-and-languages) states them in the app.
+
+Agents pencil and the user sets: anything an agent proposes is dashed and names its agent until the user confirms it.
 
 #### Today
 
@@ -124,6 +112,8 @@ The rules each place keeps, as the [Guide](#guide-and-languages) states them in 
   - Past reports stay read-only, and are made again when one of their tasks is edited.
 
 #### Plans
+
+DayWright's central artifact is a user-approved plan grounded in actual daily records.
 
 - **Proposing:** Explicitly ask the Orchestrator to propose clearly different same-date alternatives from today's items and eligible recurrence.
   - Each plan keeps fixed times, places tasks without a start time within Your day after the current moment, and keeps lunch and dinner free, shown in its schedule.
@@ -335,9 +325,9 @@ The rules each place keeps, as the [Guide](#guide-and-languages) states them in 
 - **One lookup for holidays:** Statutory holidays come from date.nager.at only when you click Import in Settings › Schedule or confirm Ava's card: this year's and next year's, for the country chosen, kept beside your settings.
   - Plans, Today and the Calendar read that list, never the network.
 
-## Quick start
+## 🚀 Quick start
 
-Requirements: Node.js 20 or newer, Python 3.12 or newer, and the model setup described under [Local models](#models) for model-backed conversation.
+Requirements: Node.js 20 or newer, Python 3.12 or newer, and the model setup described under [Local models](#-models) for model-backed conversation.
 
 1. In a terminal, move into the `DayWright` folder.
 2. Prepare the local service once:
@@ -359,7 +349,7 @@ Requirements: Node.js 20 or newer, Python 3.12 or newer, and the model setup des
    npm run dev
    ```
 
-5. Open the local address shown by the interface command, then choose your models folder and runner once in Settings (⌘, or the gear), as [Models](#models) describes.
+5. Open the local address shown by the interface command, then choose your models folder and runner once in Settings (⌘, or the gear), as [Models](#-models) describes.
    - The title bar's status pill then reads “Private on this Mac · Model on standby” until the first model-backed conversation starts the model, then “Model ready”.
 
 For a populated walkthrough, open Settings › Demo, or start `npm run api:demo`, which sets `DAYWRIGHT_DEMO=1`, then start the interface with `DAYWRIGHT_API_TARGET=http://127.0.0.1:8423 npm run dev`.
@@ -395,7 +385,7 @@ DayWright's own title bar holds the window buttons, and links to web pages open 
   - It never notifies.
 
 - **Your records:** kept in `~/Library/Application Support/DayWright/`, apart from the development database in `backend/data/`. The app starts with an empty account.
-- **Models:** none until you choose your models folder and the runner, llama-server, once in Settings (⌘, or the gear); the app holds neither and reads the models there, in place, as [Models](#models) describes.
+- **Models:** none until you choose your models folder and the runner, llama-server, once in Settings (⌘, or the gear); the app holds neither and reads the models there, in place, as [Models](#-models) describes.
   - macOS asks once for access to that folder's location, and may ask again after a rebuild, because the app is signed on this Mac rather than with an Apple developer ID.
 - **If it doesn't start:** the start screen says so, and the reason is in `~/Library/Logs/DayWright/service.log`. Each launch begins it afresh and keeps the launch before's as `service.previous.log`.
 
@@ -413,7 +403,7 @@ The first build downloads the service's Python packages into `build/desktop-venv
 Keep the copy you use at `DayWright.app` in this folder, which Git ignores, or wherever you keep your apps.
 
 <!-- project-control:section=workflows -->
-## Workflow
+## 🔄 Workflow
 
 ```text
 Open Today
@@ -504,11 +494,13 @@ The SQLite record, not conversational wording, is the source of truth.
 
 For a selected local file, DayWright accepts at most 2 MB, 20 PDF pages, and 50,000 extracted characters. Only readable text is indexed; a scanned or encrypted PDF needs preparation first.
 
+- Bounded Learning, Life, Work, Project, and Summary agents contribute assessments; the Orchestrator may propose today's plan or a change for approval.
+  - Summary-informed future tasks that an agent prepares are pencilled in with their evidence and wait until the user adds or dismisses them; they are not confirmed day plans.
 - Everything stays on this Mac; DayWright only looks a website up when you create a learning task from it, and again when that task starts.
 - The Library holds what you write, import, connect or save, the search over it runs on this Mac, and Ava reads its passages after the area and day context, as references for facts and details; the advice comes from the agents' reports and your tasks, goals and plans.
 
 <!-- project-control:section=architecture -->
-## Architecture
+## 🧱 Architecture
 
 ### AI & Intelligence
 
@@ -578,7 +570,7 @@ The service is loopback-only, in the documented development command and in the d
 
 Checkpoints are execution snapshots; the main database remains the authority for confirmed plans and the Library.
 
-## Project structure
+## 📁 Project structure
 
 | Path | Contents |
 |---|---|
@@ -598,7 +590,7 @@ Checkpoints are execution snapshots; the main database remains the authority for
 | `CHANGELOG.svg` | The history strip drawn from the changelog. |
 
 <!-- project-control:section=models -->
-## Models
+## 🧠 Models
 
 **Shared model storage:** DayWright uses the shared **AI-Models library in the Mac's Documents folder**, rather than maintaining separate project-owned model copies.
 
@@ -672,7 +664,7 @@ The existing Qwen3 4B model passed the current cross-domain workload, so no addi
 
 A larger replacement should be considered only after a repeatable quality benchmark shows that its improvement outweighs local memory and response-time costs.
 
-## Limits
+## 🚧 Limits
 
 - The desktop app is signed only on the Mac that builds it: it has no Apple developer ID or notarization, no installer, and no automatic updates.
 - Replies are not streamed and a running request cannot be cancelled.
@@ -706,7 +698,7 @@ A larger replacement should be considered only after a repeatable quality benchm
 - Patterns read only the times kept since v4.7 and the energy you report, describe what was recorded rather than advise, and are not yet read by Ava or the agents.
 - Local storage is not yet encrypted and the user-facing backup/export/delete controls required for production are not built.
 
-## Maintenance
+## 🔧 Maintenance
 
 ### Run the checks
 
@@ -723,11 +715,11 @@ This builds the interface, checks the static packaging contract, and exercises t
 - Model loading is checked separately because it uses the 2.5 GB shared model at runtime. `npm run desktop` builds the [desktop app](#desktop-app).
 
 <!-- project-control:section=release -->
-## Current release
+## 📦 Current release
 
 **v7.9 (build 79)** in source, built and installed, not yet opened; About DayWright, in the app menu, will show it as Version 7.9.0 (79). [Change and delivery evidence](CHANGELOG.md#v7-9-build-79).
 
-## References
+## 🔗 References
 
 ### Design source
 
@@ -736,12 +728,12 @@ The current interface follows the [Open Bench handoff](design/HANDOFF.md), with 
 This README and the handoff describe the app as built: what each place does and the rules it keeps under [In detail](#in-detail), and how each screen looks and behaves in the handoff.
 
 <!-- project-control:section=ignore -->
-## Contributing
+## 🤝 Contributing
 
 For source changes, follow the [DayWright contribution guide](CONTRIBUTING.md).
 
 <!-- project-control:section=history -->
-## Change history
+## ⏳ Change history
 
 ![Changelog history, Sep – Nov 2026: 70 releases, v1.0 → v7.9; 100 entries; busiest October 2026 (83).](CHANGELOG.svg)
 
