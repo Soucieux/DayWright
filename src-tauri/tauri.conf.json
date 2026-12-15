@@ -29,7 +29,7 @@
     },
     "macOS": {
       "minimumSystemVersion": "15.0",
-      "bundleVersion": "79",
+      "bundleVersion": "80",
       "signingIdentity": "-",
       "entitlements": "Entitlements.plist"
     }

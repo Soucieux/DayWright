@@ -1,6 +1,6 @@
 [package]
 name = "daywright"
-version = "7.9.0"
+version = "8.0.0"
 description = "DayWright's desktop shell: starts the bundled local service, shows its interface and keeps DayWright in the menu bar."
 edition = "2021"
 publish = false
@@ -13,7 +13,7 @@ tauri = { version = "=2.11.6", features = ["tray-icon"] }
 # The menu bar's menu, read from the service as JSON, and the right click held back before AppKit sees it; each at
 # the version Tauri already brings.
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.151"
+serde_json = "=1.0.157"
 objc2 = "=0.6.4"
 objc2-app-kit = { version = "=0.3.2", default-features = false, features = ["std", "block2", "NSEvent", "NSResponder", "NSWindow"] }
 block2 = "=0.6.2"

@@ -2,6 +2,62 @@
 
 Every change to DayWright, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v8-0-build-80"></a>
+
+## v8.0 / build 80 — 2026-12-15
+
+- **Safer Mac shell:** the window and menu bar around DayWright move to patched cookie, serde_json and url libraries, which close five advisories; nothing you see or do changes.
+
+### Changed
+
+- **What was reported:** GitHub reported one advisory against cookie 0.18.2 in the Mac shell's
+  lock file; `cargo audit` found four more, against serde_json 1.0.151 and url 2.5.8.
+  - cookie: private cookies can reuse a nonce in a process that forks (RUSTSEC-2026-0594,
+    GHSA-8wcq-xq25-7fhm).
+  - serde_json: parsing a `Value` from untrusted input can overflow the stack
+    (RUSTSEC-2026-0650), a `RawValue` read from a map skips validation (RUSTSEC-2026-0649), and
+    a `bool` map key can produce an error message that is not UTF-8 (RUSTSEC-2026-0659).
+  - url: `Url::origin()` can overflow the stack on nested `blob:` addresses (RUSTSEC-2026-0592,
+    GHSA-hrj5-67jp-wqp9).
+- **Exposure:** none was reachable through DayWright's own use.
+  - cookie's private cookies are not built in: nothing enables the feature they need.
+  - The shell's own code reads its menu bar menu from its own service into fixed shapes, never a
+    `Value` or a `RawValue`.
+  - No crate in the Mac build asks an address for its origin, except url's own code.
+- **Fix:**
+  - `src-tauri/Cargo.toml` pins `serde_json` at 1.0.157, still the version Tauri brings.
+  - The lock file moves cookie to 0.18.4, url to 2.5.9 and form_urlencoded, which url needs, to
+    1.2.3; nothing is added or removed.
+- **Release:** the Mac app will report Version 8.0.0 (80), and the service 8.0.0; the badge and
+  Current release read v8.0.
+
+### Checked
+
+- **Evidence:**
+  - Against the RustSec database of 2026-12-14, `cargo audit` reported five vulnerabilities before
+    the change and none after.
+  - Its nine warnings stay, and none counts as a vulnerability: seven unmaintained crates, and two
+    unsound ones, glib in Tauri's Linux backend and tokio 1.53.1.
+  - The interface builds on Vite 6.4.5, and the site checks (5) and the interface tests (459)
+    pass.
+  - The Mac shell's tests (11) pass on the patched libraries, among them reading the service's
+    menu and the failure page's address, and its release build passes.
+  - The service tests (1,249) pass in the desktop build's environment, made from the pinned
+    requirements.
+- **Mac app:**
+  - A check build with `npm run desktop` made 8.0.0 (80) with the same bundle identifier and
+    macOS 15 minimum; its signature verifies, and it holds no model or database.
+  - Started alone on a throwaway database, its frozen service, version 8.0.0, refused a request
+    without the window's cookie and a wrong launch secret, opened a session from the launch secret
+    and served its interface.
+  - It answered eight of its routes, the menu bar's menu among them, and exited when its input
+    closed. The app was not opened: it keeps its data in the same place as the installed app.
+
+### Delivered
+
+- **Status:** in source; a check build passed on 2026-12-15. Not yet installed or opened; the
+  installed app stays v7.9 (build 79).
+
 <a id="v7-9-build-79"></a>
 
 ## v7.9 / build 79 — 2026-11-12
