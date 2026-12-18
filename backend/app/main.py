@@ -680,7 +680,7 @@ def create_app(
         model.stop()
         embedder.stop()
 
-    app = FastAPI(title="DayWright local service", version="8.0.0", lifespan=lifespan)
+    app = FastAPI(title="DayWright local service", version="8.1.0", lifespan=lifespan)
     app.state.indexing = []
     app.state.rounds = None
 

@@ -2,6 +2,24 @@
 
 Every change to DayWright, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v8-1-build-81"></a>
+
+## v8.1 / build 81 — 2026-12-18
+
+- **Build tools and Mac shell** The interface build moves to Vite 6.4.6. The Mac shell moves to Tauri 2.13.1 and Tokio 1.53.3.
+
+### Changed
+
+- **Interface build.** Vite moves from 6.4.5 to 6.4.6 and the npm lockfile resolves semver 6.3.2.
+- **Mac shell.** Tauri and its npm CLI move to 2.13.1, with tauri-build 2.8.1. The Rust lock resolves Tokio 1.53.3 and GLib 0.22.11 through the updated GTK3 and WebKitGTK bindings.
+- **Source version.** The Mac app and local service identify version 8.1.0. The Mac bundle metadata specifies build 81.
+
+### Checked
+
+- **JavaScript dependencies.** The isolated install, dependency-tree check and Vite configuration load passed. The updated npm lock returned no OSV matches. With Tauri CLI 2.13.1, the frontend build transformed 215 modules.
+- **Rust dependencies.** The all-platform lock resolves GLib 0.22.11 and retains Tokio 1.53.3. The official index and its GitHub mirror produced identical lock bytes.
+- **macOS compilation.** A locked Release build compiled and linked an arm64 executable targeting macOS 15.0. The check used the compiled frontend and an empty service resource directory. App launch, the Python service and non-macOS builds remain unverified.
+
 <a id="v8-0-build-80"></a>
 
 ## v8.0 / build 80 — 2026-12-15
@@ -52,11 +70,16 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
     and served its interface.
   - It answered eight of its routes, the menu bar's menu among them, and exited when its input
     closed. The app was not opened: it keeps its data in the same place as the installed app.
+  - The installed copy came from a fresh `npm run desktop`, with every npm, Python and Rust
+    package downloaded again. It made the same 8.0.0 (80), and these checks pass on it again,
+    on the build and once installed. The app was not opened.
+  - Its service took newer av 19.1.0, onnxruntime 1.32.0, numpy 2.5.5, lxml 6.2.1, ctranslate2
+    4.9.3 and hf-xet 1.8.2 than the check build; the service tests (1,249) pass on that set too.
 
 ### Delivered
 
-- **Status:** in source; a check build passed on 2026-12-15. Not yet installed or opened; the
-  installed app stays v7.9 (build 79).
+- **Status:** committed on 2026-12-15 as `dc9dac29`, with the numbering and this record; built
+  and installed in place of 7.9.0, which went to the Trash; the owner opened it the same day.
 
 <a id="v7-9-build-79"></a>
 
