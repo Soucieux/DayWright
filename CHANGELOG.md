@@ -2,6 +2,30 @@
 
 Every change to DayWright, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v8-2-build-82"></a>
+
+## v8.2 / build 82 — 2026-12-24
+
+- **Safer PDFs:** reading the PDFs in your folders and imports moves to pypdf 7.2.0, which stops a crafted PDF from filling DayWright's memory. Text comes out the same, with some spaces better placed.
+
+### Changed
+
+- **What was reported:** GitHub reported one high advisory against pypdf 6.21.4. A PDF's character maps were checked for size only after being split up, so a crafted one could use a lot of memory (GHSA-vxwm-8m4v-3m2w).
+- **Exposure:** DayWright reads this part of every PDF you import or keep in a connected folder.
+- **Fix:** `backend/requirements.txt` pins `pypdf==7.2.0`, the first fixed version, and the desktop build's requirements include that file.
+- **What pypdf 7 changes here:** none of the functions it removed is one DayWright uses. It places some spaces differently in the text it reads, as in "© 2015" where it read "© 201 5".
+- **Release:** the Mac app will report Version 8.2.0 (82), and the service 8.2.0; the badge and Current release read v8.2.
+
+### Checked
+
+- **Evidence:**
+  - All 1,249 service tests pass, on the development environment with only pypdf changed.
+  - The interface builds 215 modules, and the site checks (5) and the interface tests (459) pass.
+  - The old and new versions read 60 PDFs that come with macOS and its apps, and 8 made for the check: locked, cut short, broken, too long, with bookmarks and with a crafted character map.
+  - Every file gave the same letters, bookmarks, page limits and errors. The text of 19 files differs in spacing only.
+- **Known limit, unchanged:** a PDF that pypdf refuses for being too large inside still ends in an unexpected error, on the old and new versions alike, instead of a message that it can't be read.
+- **Not checked:** the Mac app was not built, so its frozen service has not run with pypdf 7.2.0.
+
 <a id="v8-1-build-81"></a>
 
 ## v8.1 / build 81 — 2026-12-18
