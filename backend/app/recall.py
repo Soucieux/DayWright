@@ -27,7 +27,7 @@ from .database import Database
 from .memory import classify, entry_line, mentions, offer_key, parse_object, read_statement
 from .model_gateway import ModelGateway
 from .retrieval import EmbeddingUnavailable, RagService
-from .wording import count_words, cut_words
+from .wording import HAN_RANGE, count_words, cut_words
 
 # How many days of the conversation Ava keeps in full, today included.
 CHAT_DAYS = 7
@@ -82,6 +82,11 @@ REPLACE_REQUEST = 'Reply exactly in this form: {"replaces": [<line id>, ...]}'
 REPLACE_MAX_TOKENS = 60
 # How much of each of Ava's replies the model reads when it condenses a day.
 REPLY_WORDS = 30
+# A word, or one Chinese character; the words the model may frame a mentioned line with; and how many letters of a word
+# are compared, so "studying" still matches "study".
+_TERM = re.compile(rf"[{HAN_RANGE}]|(?:(?![{HAN_RANGE}])[^\W_])+")
+_FRAMING = {"user", "said", "mentioned"}
+_STEM_LETTERS = 4
 
 
 def local_day(stamp: str) -> str:
@@ -143,13 +148,25 @@ def _fitted(sections: dict[str, list[str]]) -> list[tuple[str, str]]:
     return lines
 
 
+def _user_said(line: str, said: str) -> bool:
+    """Whether at least half of a line's telling words are among those the user `said`, so that nothing the model made
+    up is kept, and later read back, as the user's own. Telling are its Chinese characters, its numbers and its words
+    of _STEM_LETTERS or more, or all its words when it has none of these."""
+    terms = set(_TERM.findall(line.casefold())) - _FRAMING
+    telling = {term for term in terms if len(term) >= _STEM_LETTERS or term.isdigit() or re.match(f"[{HAN_RANGE}]", term)}
+    stems = {term[:_STEM_LETTERS] for term in telling or terms}
+    known = {term[:_STEM_LETTERS] for term in _TERM.findall(said.casefold())}
+    return bool(stems) and 2 * len(stems & known) >= len(stems)
+
+
 def condense(gateway: ModelGateway, day: str, messages: list[dict]) -> dict | None:
     """Have the local model condense a day's conversation: the user's words in full, greetings left out, and the
     start of Ava's replies.
 
     Returns:
-        Its "asked", "mentioned" and "open" lines and the statements to "remember", each a list of strings; None when
-        the model isn't available or its answer can't be read.
+        Its "asked", "mentioned" and "open" lines and the statements to "remember", each a list of strings, with only
+        the "mentioned" lines the user's words bear out; None when the model isn't available or its answer can't be
+        read.
     """
     told = "\n".join(f"You: {message['content']}" if message["role"] == "user"
                      else f"Ava: {cut_words(message['content'].splitlines()[0] if message['content'] else '', REPLY_WORDS)}"
@@ -159,8 +176,11 @@ def condense(gateway: ModelGateway, day: str, messages: list[dict]) -> dict | No
     data = None if mode == "rules" else parse_object(answer)
     if data is None:
         return None
-    return {name: [str(text) for text in data.get(name) or [] if isinstance(text, str) and text.strip()]
+    read = {name: [str(text) for text in data.get(name) or [] if isinstance(text, str) and text.strip()]
             for name in ("asked", "mentioned", "open", "remember")}
+    said = " ".join(message["content"] for message in messages if message["role"] == "user")
+    read["mentioned"] = [line for line in read["mentioned"] if _user_said(line, said)]
+    return read
 
 
 def _offers(store: Database, gateway: ModelGateway, day: str, statements: list[str]) -> list[dict]:

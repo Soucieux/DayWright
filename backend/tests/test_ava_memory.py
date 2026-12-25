@@ -381,6 +381,18 @@ class SummaryTests(MemoryApp):
                          ["Confirmed: moving “Review” on 2026-10-02 from 09:00 to 10:00, as a fixed task"])
         self.assertEqual(set(held), {"asked", "mentioned", "open", "decided"})
 
+    def test_a_line_the_user_never_said_is_not_kept_as_mentioned(self):
+        day = TODAY - timedelta(days=1)
+        self.said(day, "user", "My piano lesson moved to Thursday, 钢琴课改到周四", 10)
+        self.said(day, "assistant", "Shall I cancel the insurance contract?", 11)
+        self.model.scripted[CONDENSE_ROLE] = {
+            "asked": [], "open": [], "remember": [],
+            "mentioned": ["User mentioned the piano lesson is on Thursday", "用户提到钢琴课改到周四",
+                          "User said to cancel the insurance contract", "用户要卖掉房子"]}
+        recall.keep(self.store, self.model, self.rag, self.today)
+        self.assertEqual([line["text"] for line in recall.summaries(self.store)[day.isoformat()]["mentioned"]],
+                         ["User mentioned the piano lesson is on Thursday", "用户提到钢琴课改到周四"])
+
     def test_a_summary_holds_at_most_80_words(self):
         day = TODAY - timedelta(days=1)
         self.said(day, "user", "A long day of talk")
