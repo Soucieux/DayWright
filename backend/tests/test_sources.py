@@ -1,16 +1,20 @@
 import hashlib
+import re
 import tempfile
 import unittest
+from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
 from docx import Document
 from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
 from backend.tests import isolation  # Imported first: keeps the tests off DayWright's own data.
 from backend.app import database, sources
 from backend.app.sources import (SourceError, briefing_of, checklist_of, file_outline, heading_profile, lesson_address,
-                                 markdown_outline, parse_page, scan_folder, section_text, study_minutes, study_profile)
+                                 markdown_outline, parse_page, read_file, scan_folder, section_text, study_minutes,
+                                 study_profile)
 
 LESSON = """---
 tags: [angular]
@@ -59,6 +63,35 @@ def hashes(root):
             for path in sorted(root.rglob("*")) if path.is_file()}
 
 
+def oversized_pdf(stage):
+    """A small one-page PDF that reaches one of pypdf's limits at `stage`: as it is opened ("open"), as its text is
+    read ("text") or as its bookmarks are ("bookmarks")."""
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=100, height=100)
+    if stage == "text":
+        # One letter that stands for more text than a character map may give it.
+        letters = DecodedStreamObject()
+        letters.set_data(b"1 beginbfchar\n<46> <" + b"0041" * 600 + b">\nendbfchar\n")
+        font = DictionaryObject({NameObject("/Type"): NameObject("/Font"), NameObject("/Subtype"): NameObject("/Type1"),
+                                 NameObject("/BaseFont"): NameObject("/Helvetica"),
+                                 NameObject("/ToUnicode"): writer._add_object(letters)})
+        words = DecodedStreamObject()
+        words.set_data(b"BT /F1 12 Tf 20 70 Td (French lesson) Tj ET")
+        page[NameObject("/Contents")] = writer._add_object(words)
+        page[NameObject("/Resources")] = DictionaryObject({
+            NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})})
+    if stage == "bookmarks":
+        bookmark = None
+        for level in range(150):
+            bookmark = writer.add_outline_item(title=f"Level {level}", page_number=0, parent=bookmark)
+    output = BytesIO()
+    writer.write(output)
+    if stage == "open":
+        # A table of far more objects than a file this size can hold.
+        return re.sub(rb"xref\n0 \d+", b"xref\n0 999999", output.getvalue())
+    return output.getvalue()
+
+
 class FolderTests(unittest.TestCase):
     def setUp(self):
         """A throwaway folder of notes beside hidden, history, built and dependency files and an image."""
@@ -96,6 +129,18 @@ class FolderTests(unittest.TestCase):
             listed = {item["path"]: (item["ticked"], item["reason"]) for item in scan_folder(self.root) if item["path"].endswith(".pdf")}
 
         self.assertEqual(listed, {"long.pdf": (False, "too large"), "short.pdf": (True, None)})
+
+    def test_a_pdf_too_large_inside_leaves_the_tree_whole_and_says_it_cannot_be_read(self):
+        for stage in ("open", "text", "bookmarks"):
+            (self.root / f"{stage}.pdf").write_bytes(oversized_pdf(stage))
+
+        with self.subTest("the tree"):
+            listed = {item["path"]: (item["ticked"], item["reason"]) for item in scan_folder(self.root) if item["path"].endswith(".pdf")}
+            self.assertEqual(listed, {"open.pdf": (True, None), "text.pdf": (True, None), "bookmarks.pdf": (True, None)})
+        for read, stage in ((read_file, "open"), (read_file, "text"), (file_outline, "open"), (file_outline, "bookmarks")):
+            with self.subTest(read=read.__name__, stage=stage):
+                with self.assertRaisesRegex(SourceError, r"^This PDF could not be read\.$"):
+                    read(self.root / f"{stage}.pdf")
 
     def test_nothing_in_the_folder_changes_whatever_is_read(self):
         before = hashes(self.root)

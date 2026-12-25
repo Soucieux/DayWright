@@ -2,6 +2,31 @@
 
 Every change to DayWright, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v8-3-build-83"></a>
+
+## v8.3 / build 83 — 2026-12-24
+
+- **PDFs too large inside:** a PDF that is too large inside now gives the usual message that it could not be read, in a connected folder and in an import. Before, it ended in an unexpected error, and one could stop its whole folder from being listed.
+
+### Fixed
+
+- **What happened:** pypdf refuses a PDF that passes one of its safety limits, such as a letter that stands for too much text. It does so with an error of its own kind, which DayWright did not expect.
+- **In a connected folder:** the PDF now stays in the tree, and reading it says "This PDF could not be read."
+  - This holds whether pypdf refuses it as it opens or as its text is read.
+  - If only its bookmarks are refused, the Library keeps the file without its briefing and headings, and its text can still be read.
+- **In an import:** the PDF is refused with "This file could not be read; check its format and encoding".
+- **Other refusals:** any other error pypdf raises while it reads text or bookmarks is now handled the same way.
+- **Release:** the Mac app will report Version 8.3.0 (83), and the service 8.3.0; the badge and Current release read v8.3.
+
+### Checked
+
+- **Evidence:**
+  - Two new tests make small PDFs that pypdf refuses at each step. All seven of their cases failed before the fix and pass after it.
+  - All 1,251 service tests pass.
+  - The interface builds 215 modules, and the site checks (5) and the interface tests (459) pass.
+- **Where PDFs are read:** only the connected folders' reader and the import's reader open PDFs; nothing else in DayWright does.
+- **Not checked:** the Mac app was not built, so the installed app does not have this fix.
+
 <a id="v8-2-build-82"></a>
 
 ## v8.2 / build 82 — 2026-12-24

@@ -28,6 +28,7 @@ from backend.app.plan_choice import CHOICE_REQUEST
 from backend.app.planner import PlanItem
 from backend.app.retrieval import EMBEDDING_DIMENSION, EmbeddingGateway
 from backend.app.speech import SpeechGateway
+from backend.tests.test_sources import oversized_pdf
 
 
 class FakeGateway:
@@ -360,6 +361,15 @@ class ApiTests(unittest.TestCase):
                                           headers={"Content-Type": "application/octet-stream",
                                                    "X-DayWright-Filename": filename, "X-DayWright-Area": "learning"}).status_code, 413)
         self.assertEqual(self.client.get("/api/knowledge").json()["rag"]["vectorStore"]["sourceCount"], 2)
+
+    def test_importing_a_pdf_too_large_inside_says_it_could_not_be_read(self):
+        for stage in ("open", "text"):
+            with self.subTest(stage=stage):
+                answer = self.client.post("/api/knowledge/import", content=oversized_pdf(stage),
+                                          headers={"Content-Type": "application/octet-stream",
+                                                   "X-DayWright-Filename": base64.b64encode(b"lesson.pdf").decode()})
+                self.assertEqual((answer.status_code, answer.json()["detail"]),
+                                 (422, "This file could not be read; check its format and encoding"))
 
     def test_bootstrap_returns_three_persisted_variants(self):
         self.assertEqual(len(self.day["variants"]), 3)

@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+from contextlib import contextmanager
 from html.parser import HTMLParser
 from math import ceil
 from pathlib import Path, PurePosixPath
@@ -22,7 +23,7 @@ from urllib.request import Request, urlopen
 
 from docx import Document
 from pypdf import PdfReader
-from pypdf.errors import PdfReadError
+from pypdf.errors import PyPdfError
 
 from .planner import SLOT_MINUTES
 from .wording import HAN_RANGE, count_words, cut_words
@@ -126,21 +127,28 @@ def _too_many_pages(path: Path) -> bool:
         return False
     try:
         return len(PdfReader(path).pages) > FOLDER_MAX_PAGES
-    except (PdfReadError, OSError):
+    except (PyPdfError, OSError):
         return False
 
 
-def _pdf(path: Path) -> PdfReader:
-    """Open a PDF to read, refusing a locked one or one with more than FOLDER_MAX_PAGES pages."""
+@contextmanager
+def _pdf(path: Path) -> Iterator[PdfReader]:
+    """Open a PDF to read, refusing a locked one or one with more than FOLDER_MAX_PAGES pages.
+
+    Its text and bookmarks are read inside the `with` block, as pypdf can refuse a PDF at any of these steps.
+
+    Raises:
+        SourceError: When the PDF is locked, too long, or can't be read.
+    """
     try:
         reader = PdfReader(path)
         if reader.is_encrypted:
             raise SourceError("Unlock the PDF to read it.")
         if len(reader.pages) > FOLDER_MAX_PAGES:
             raise SourceError(f"PDFs of up to {FOLDER_MAX_PAGES} pages can be read.")
-    except (PdfReadError, OSError) as error:
+        yield reader
+    except (PyPdfError, OSError) as error:
         raise SourceError("This PDF could not be read.") from error
-    return reader
 
 
 def read_file(path: Path) -> str:
@@ -156,7 +164,8 @@ def read_file(path: Path) -> str:
         if suffix in (".md", ".markdown"):
             return path.read_bytes().decode("utf-8-sig")
         if suffix == ".pdf":
-            return "\n".join(page.extract_text() or "" for page in _pdf(path).pages)
+            with _pdf(path) as reader:
+                return "\n".join(page.extract_text() or "" for page in reader.pages)
         return "\n".join(paragraph.text for paragraph in Document(str(path)).paragraphs)
     except SourceError:
         raise
@@ -258,7 +267,8 @@ def file_outline(path: Path) -> list[dict]:
     if suffix in (".md", ".markdown"):
         return markdown_outline(read_file(path), title=path.stem)
     if suffix == ".pdf":
-        return _grouped(_pdf_outline(_pdf(path)), path.stem)
+        with _pdf(path) as reader:
+            return _grouped(_pdf_outline(reader), path.stem)
     if path.stat().st_size > FOLDER_MAX_BYTES:
         raise SourceError("This file is too large to read.")
     try:

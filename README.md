@@ -2,7 +2,7 @@
 
 > DayWright is a private, single-user, local-first multi-agent daily-life management workbench for goals, owned commitments, learning, life, work, and projects.
 
-![Platform](https://img.shields.io/badge/Platform-macOS%2015%2B-blue) ![React](https://img.shields.io/badge/React-19-orange) ![Release](https://img.shields.io/badge/Release-v8.2%20build%2082-brightgreen) ![Service](https://img.shields.io/badge/Service-Python%20%2B%20FastAPI-05998b) ![Storage](https://img.shields.io/badge/Storage-SQLite%20%2B%20sqlite--vec-3f6e9b) ![Desktop](https://img.shields.io/badge/Desktop-Tauri-24c8db)
+![Platform](https://img.shields.io/badge/Platform-macOS%2015%2B-blue) ![React](https://img.shields.io/badge/React-19-orange) ![Release](https://img.shields.io/badge/Release-v8.3%20build%2083-brightgreen) ![Service](https://img.shields.io/badge/Service-Python%20%2B%20FastAPI-05998b) ![Storage](https://img.shields.io/badge/Storage-SQLite%20%2B%20sqlite--vec-3f6e9b) ![Desktop](https://img.shields.io/badge/Desktop-Tauri-24c8db)
 
 [Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
@@ -717,7 +717,7 @@ This builds the interface, checks the static packaging contract, and exercises t
 <!-- project-control:section=release -->
 ## 📦 Current release
 
-**v8.2 (build 82)** in source. [Change details](CHANGELOG.md#v8-2-build-82).
+**v8.3 (build 83)** in source. [Change details](CHANGELOG.md#v8-3-build-83).
 
 The installed app is v8.0 (build 80), built, installed and opened on 2026-12-15; About DayWright, in the app menu, shows it as Version 8.0.0 (80). [Build and installation record](CHANGELOG.md#v8-0-build-80).
 
@@ -737,7 +737,7 @@ For source changes, follow the [DayWright contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## ⏳ Change history
 
-![Changelog history, Sep – Dec 2026: 73 releases, v1.0 → v8.2; 103 entries; busiest October 2026 (83).](CHANGELOG.svg)
+![Changelog history, Sep – Dec 2026: 74 releases, v1.0 → v8.3; 104 entries; busiest October 2026 (83).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers, from
 v1.0 build 10; earlier records are dated. Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -748,6 +748,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v8.3 / build 83 | 2026-12-24 | <ul><li><strong>PDFs too large inside:</strong> a PDF that is too large inside now gives the usual message that it could not be read, in a connected folder and in an import. Before, it ended in an unexpected error, and one could stop its whole folder from being listed.</li></ul> | [Full record](CHANGELOG.md#v8-3-build-83) |
 | v8.2 / build 82 | 2026-12-24 | <ul><li><strong>Safer PDFs:</strong> reading the PDFs in your folders and imports moves to pypdf 7.2.0, which stops a crafted PDF from filling DayWright's memory. Text comes out the same, with some spaces better placed.</li></ul> | [Full record](CHANGELOG.md#v8-2-build-82) |
 | v8.1 / build 81 | 2026-12-18 | <ul><li><strong>Build tools and Mac shell</strong> The interface build moves to Vite 6.4.6. The Mac shell moves to Tauri 2.13.1 and Tokio 1.53.3.</li></ul> | [Full record](CHANGELOG.md#v8-1-build-81) |
 | v8.0 / build 80 | 2026-12-15 | <ul><li><strong>Safer Mac shell:</strong> the window and menu bar around DayWright move to patched cookie, serde_json and url libraries, which close five advisories; nothing you see or do changes.</li></ul> | [Full record](CHANGELOG.md#v8-0-build-80) |
@@ -757,7 +758,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | v7.6 / build 76 | 2026-10-30 | <ul><li><strong>Saved planning steps:</strong> the service runs on langgraph 1.2.14, which requires the fixed LangGraph SDK; DayWright never uses the SDK's remote graphs, so nothing it does changes.</li></ul> | [Full record](CHANGELOG.md#v7-6-build-76) |
 | v7.5 / build 75 | 2026-10-29 | <ul><li><strong>Chinese wording:</strong> Ava is 艾娃 throughout the Chinese interface, the agents 智能体 and an area's agent 领域智能体, and a goal due for review reads 该复习了 on Today as in Ava's notice.</li><li><strong>The runner:</strong> you choose llama-server in Settings › Models, as you choose the models folder; until you do, Ava and Library search wait.</li><li><strong>Small fixes:</strong> a past task's details no longer offer Edit, whose form could not save; meals on the day strip, the remove question and a missing microphone now read in Chinese too.</li></ul> | [Full record](CHANGELOG.md#v7-5-build-75) |
 | v7.4 / build 74 | 2026-10-26 | <ul><li><strong>The demo on a weekend:</strong> made on a Sunday, the demo's day is as full as on any other day; made on a Saturday or Sunday, Work's coming week shows a meeting and Project's a next step, so no card is left empty whatever day it is made on.</li><li><strong>Times to check:</strong> on a demo day without a set plan, a task without a time is reported before its limit, so the demo shows only the times to check it sets out to.</li></ul> | [Full record](CHANGELOG.md#v7-4-build-74) |
-| v7.3 / build 73 | 2026-10-25 | <ul><li><strong>Saved planning steps:</strong> the service keeps them with langgraph-checkpoint-sqlite 3.1.2, which keeps namespaces apart in LangGraph's SQLite store; DayWright uses only the checkpointer, so nothing it does changes.</li></ul> | [Full record](CHANGELOG.md#v7-3-build-73) |
 
 ---
 

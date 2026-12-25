@@ -11,7 +11,7 @@ from docx.opc.exceptions import PackageNotFoundError
 from docx.table import Table
 from lxml.etree import XMLSyntaxError
 from pypdf import PdfReader
-from pypdf.errors import PdfReadError
+from pypdf.errors import PyPdfError
 
 from .sources import READABLE
 
@@ -68,7 +68,7 @@ def extract_local_file(filename: str, data: bytes) -> tuple[str, str]:
                 else:
                     blocks.append(block.text)
             text = "\n".join(blocks)
-    except (BadZipFile, UnicodeError, OSError, PdfReadError,
+    except (BadZipFile, UnicodeError, OSError, PyPdfError,
             PackageNotFoundError, XMLSyntaxError) as error:
         raise ValueError("This file could not be read; check its format and encoding") from error
 
