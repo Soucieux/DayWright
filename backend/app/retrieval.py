@@ -12,13 +12,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Iterable, Iterator
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 import sqlite_vec
 
 from .app_settings import AUTOMATIC
 from .config import Settings
-from .llama_runtime import LlamaRuntime, found
+from .llama_runtime import LlamaRuntime, found, open_local
 from .models import ModelLibrary
 from .sources import briefing_of, markdown_outline
 from .wording import cut_words
@@ -186,7 +186,7 @@ class EmbeddingGateway:
                 },
                 method="POST",
             )
-            with urlopen(request, timeout=90) as response:
+            with open_local(request, timeout=90) as response:
                 return json.loads(response.read().decode("utf-8"))
 
         try:

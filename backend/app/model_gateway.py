@@ -6,11 +6,11 @@ from __future__ import annotations
 import json
 from typing import Callable
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 from .app_settings import AUTOMATIC
 from .config import Settings
-from .llama_runtime import LlamaRuntime, found
+from .llama_runtime import LlamaRuntime, found, open_local
 from .models import ModelLibrary
 
 SYSTEM_PROMPT = """You are Ava, the private planning assistant inside DayWright.
@@ -137,7 +137,7 @@ class ModelGateway:
                 },
                 method="POST",
             )
-            with urlopen(request, timeout=90) as response:
+            with open_local(request, timeout=90) as response:
                 return json.loads(response.read().decode("utf-8"))
 
         try:

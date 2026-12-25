@@ -162,7 +162,7 @@ class LocalModelRuntimeTests(unittest.TestCase):
             with (
                 patch("backend.app.llama_runtime.secrets.token_urlsafe", return_value="private-token"),
                 patch("backend.app.llama_runtime.subprocess.Popen") as popen,
-                patch("backend.app.llama_runtime.urlopen") as health,
+                patch("backend.app.llama_runtime.open_local") as health,
             ):
                 popen.return_value.poll.return_value = None
                 health.return_value.__enter__.return_value = object()
@@ -215,7 +215,7 @@ class LocalModelRuntimeTests(unittest.TestCase):
 
             with (
                 patch("backend.app.llama_runtime.subprocess.Popen") as popen,
-                patch("backend.app.llama_runtime.urlopen", side_effect=health),
+                patch("backend.app.llama_runtime.open_local", side_effect=health),
             ):
                 popen.return_value.poll.return_value = None
                 first = threading.Thread(target=start)

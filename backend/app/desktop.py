@@ -33,9 +33,10 @@ from .main import create_app
 
 # Tried first so the interface keeps one address, and with it the saved language, across launches.
 PREFERRED_PORT = 8425
-# The port the service listens on, kept for its start again after a switch of workspace, which listens on the same
-# one so the desktop app's window and menu bar go on reaching it.
-PORT_VARIABLE = "DAYWRIGHT_SERVICE_PORT"
+# The service's listening socket, by its number, handed open to its start again after a switch of workspace. The desktop
+# app's window and menu bar go on reaching the same port, and no other program can take it, and with it the session's
+# secret, in between.
+SOCKET_VARIABLE = "DAYWRIGHT_SERVICE_SOCKET"
 # The shell reads the port from the line that starts with this, printed once requests are accepted.
 PORT_ANNOUNCEMENT = "DAYWRIGHT_PORT="
 SESSION_PATH = "/desktop/session"
@@ -112,6 +113,17 @@ def listen(preferred_port: int) -> socket.socket:
     raise OSError("No loopback port is free for DayWright's service.")
 
 
+def _open_listener() -> socket.socket:
+    """The socket the service listens on: the one the start before a switch of workspace left open, else a new one. A
+    copy is left open in turn for the next start, as the server closes its own when it stops."""
+    kept = os.environ.get(SOCKET_VARIABLE)
+    listener = socket.socket(fileno=int(kept)) if kept else listen(PREFERRED_PORT)
+    copy = os.dup(listener.fileno())
+    os.set_inheritable(copy, True)
+    os.environ[SOCKET_VARIABLE] = str(copy)
+    return listener
+
+
 def _announce_when_started(server: uvicorn.Server, port: int) -> None:
     """Tell the shell the port once the service accepts requests."""
     while not server.started:
@@ -148,10 +160,9 @@ def main() -> None:
     # Built from these settings, once leftovers are stopped.
     app = create_app()
     prepare(app, token, Path(client))
-    listener = listen(int(os.environ.get(PORT_VARIABLE, PREFERRED_PORT)))
+    listener = _open_listener()
     server = uvicorn.Server(uvicorn.Config(app, log_level="warning", access_log=False))
     port = listener.getsockname()[1]
-    os.environ[PORT_VARIABLE] = str(port)
     # A switch of workspace stops this server; the program then starts again in place (see workspace).
     workspace.set_stop(lambda: setattr(server, "should_exit", True))
     threading.Thread(target=_announce_when_started, args=(server, port), daemon=True).start()

@@ -2,6 +2,35 @@
 
 Every change to DayWright, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v8-4-build-84"></a>
+
+## v8.4 / build 84 — 2026-12-25
+
+- **Private data:** Only DayWright's own window can use its local service. Other websites and programs that listen in its place are refused.
+- **Documents:** A damaged or oversized Word file is reported as unreadable instead of filling the Mac's memory, and Word's temporary `~$` files are skipped.
+- **Steadier answers:** A slow look-up ends after 30 seconds, and Ava no longer keeps a memory you didn't say.
+
+### Changed
+
+- The desktop service installs its Python packages from `backend/requirements-lock.txt`, and each one must match its checksum.
+
+### Fixed
+
+- **Local requests:** the service checks where a request comes from when it runs on DayWright's own data.
+- **Desktop start:** the app opens its own connection and hands it to the service, so no other program can take its place.
+- **Local model:** requests to the model on this Mac ignore the web proxy settings.
+
+### Checked
+
+- 1,237 tests in 66 modules passed with the locked packages. The demo tests passed in their own run.
+- The new tests fail on v8.3's code.
+- One locked package, `orjson` 3.12.0, has four published flaws without a repair yet. DayWright does not call it itself.
+- **Not checked:** the Mac app was not built, and no real browser, proxy or model was used.
+
+### Delivered
+
+- Source only. The interface was not rebuilt, because its source did not change.
+
 <a id="v8-3-build-83"></a>
 
 ## v8.3 / build 83 — 2026-12-24

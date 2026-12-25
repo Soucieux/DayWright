@@ -1,7 +1,7 @@
 """Switching between the user's own workspace and the demo (see demo).
 
 The service stops as it does on quit, its background work finished first, then starts again in place: the same
-program in the same process, with the same session, port and pipes to the desktop app, and with the demo switch
+program in the same process, with the same session, open port and pipes to the desktop app, and with the demo switch
 (config.DEMO_VARIABLE) set or cleared. Nothing anywhere records the choice, so a new launch opens the user's own
 workspace, as does quitting in the demo.
 """

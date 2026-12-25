@@ -91,8 +91,7 @@ class OfflineTests(LibraryDay):
                                 or (module.name == "holidays.py" and url.startswith("https://date.nager.at/")),
                                 f"{module.name}: {url}")
             if "urlopen" in source:
-                self.assertIn(module.name, {"llama_runtime.py", "model_gateway.py", "retrieval.py", "sources.py",
-                                            "holidays.py"})
+                self.assertIn(module.name, {"sources.py", "holidays.py"})
 
 
 class LibraryMoveTests(unittest.TestCase):

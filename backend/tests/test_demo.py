@@ -25,6 +25,7 @@ from backend.app.domain_records import CARRY_OVER_DAYS, DomainRecords, next_to_s
 from backend.app.main import create_app
 from backend.tests.test_api import FakeEmbeddingGateway, FakeGateway, FakeSpeechGateway
 from backend.tests.test_ava_memory import stamp
+from backend.tests.test_local_requests import OWN_ADDRESS
 
 # Every file opened, and every database connected to, while _WATCHING holds True.
 _OPENED: list[str] = []
@@ -116,7 +117,8 @@ class DemoWorkspaceTests(unittest.TestCase):
         os.environ.pop(DEMO_VARIABLE, None)
         cls.today = date.today()
         # The user's own workspace, with a goal, a task and a language chosen, closed before the demo opens.
-        own = TestClient(create_app(gateway=FakeGateway(), embedding_gateway=FakeEmbeddingGateway(), day_jobs=False))
+        own = TestClient(create_app(gateway=FakeGateway(), embedding_gateway=FakeEmbeddingGateway(), day_jobs=False),
+                         base_url=OWN_ADDRESS)
         goal = own.post("/api/goals", json={"title": "Read more", "domain": "learning"}).json()
         own.post("/api/daily-items", json={"date": cls.today.isoformat(), "title": "Library visit", "domain": "learning",
                                            "durationMinutes": 60, "goalId": goal["id"]})
@@ -138,7 +140,7 @@ class DemoWorkspaceTests(unittest.TestCase):
                                  speech_gateway=FakeSpeechGateway(),
                                  switch=lambda opens_demo, reset: cls.switches.append((opens_demo, reset)))
                 cls.made_by = datetime.now()
-                with TestClient(app) as cls.client:
+                with TestClient(app, base_url=OWN_ADDRESS) as cls.client:
                     cls.use_the_demo()
         finally:
             _WATCHING[0] = False
@@ -379,7 +381,8 @@ class DemoWorkspaceTests(unittest.TestCase):
 
     def test_what_the_user_does_in_the_demo_is_kept_when_it_opens_again(self):
         with patch.dict(os.environ, {DEMO_VARIABLE: "1"}):
-            again = TestClient(create_app(gateway=FakeGateway(), embedding_gateway=FakeEmbeddingGateway(), day_jobs=False))
+            again = TestClient(create_app(gateway=FakeGateway(), embedding_gateway=FakeEmbeddingGateway(), day_jobs=False),
+                               base_url=OWN_ADDRESS)
         titles = {source["title"] for source in again.get("/api/knowledge").json()["sources"]}
         self.assertIn("Demo note", titles)
 
@@ -468,7 +471,8 @@ class AnyDayTests(unittest.TestCase):
               patch.dict(os.environ, {DATABASE_VARIABLE: f"{folder}/daywright.sqlite3", DEMO_VARIABLE: "1"})):
             build_demo(Path(folder) / DEMO_FOLDER / "daywright.sqlite3", today, at=late)
             with (patch("backend.app.database.local_time", return_value="23:30"),
-                  TestClient(create_app(gateway=FakeGateway(), embedding_gateway=FakeEmbeddingGateway(), day_jobs=False)) as client):
+                  TestClient(create_app(gateway=FakeGateway(), embedding_gateway=FakeEmbeddingGateway(), day_jobs=False),
+                             base_url=OWN_ADDRESS) as client):
                 items = client.get("/api/bootstrap", params={"date": today.isoformat()}).json()["dayItems"]
                 self.assertGreaterEqual(len(items), 5, "the demo's own day")
                 self.assertEqual([item["title"] for item in items if item["completion_status"] == "planned"], [])

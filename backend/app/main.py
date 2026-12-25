@@ -39,6 +39,7 @@ from .holiday_places import COUNTRIES, REGION_NAMES
 from .holidays import HOLIDAYS_FILE, SOURCE_HOST, Holidays, ImportFailed
 from .learning_tasks import LearningTasks
 from .local_import import FILE_LIMIT_TEXT, MAX_FILE_BYTES, extract_local_file, require_readable
+from .local_requests import LocalRequests
 from .menubar import menu_model
 from .model_gateway import ModelGateway
 from .models import ModelLibrary
@@ -680,7 +681,9 @@ def create_app(
         model.stop()
         embedder.stop()
 
-    app = FastAPI(title="DayWright local service", version="8.3.0", lifespan=lifespan)
+    app = FastAPI(title="DayWright local service", version="8.4.0", lifespan=lifespan)
+    if database is None and database_path is None:  # A test's own database is reached under the test client's name.
+        app.add_middleware(LocalRequests)
     app.state.indexing = []
     app.state.rounds = None
 

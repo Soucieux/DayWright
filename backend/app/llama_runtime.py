@@ -16,10 +16,12 @@ import time
 from pathlib import Path
 from typing import Callable, TypeVar
 from urllib.error import HTTPError, URLError
-from urllib.request import urlopen
+from urllib.request import ProxyHandler, build_opener
 
 from .app_settings import AUTOMATIC, PROCESSOR_ONLY
 
+# Opens a model server's address without the Mac's web proxy, which would read the conversation and could change it.
+open_local = build_opener(ProxyHandler({})).open
 # How long the runner may take to list the Mac's devices before it is taken to list none.
 LIST_DEVICES_SECONDS = 10
 # More layers than any model DayWright runs has, so on the graphics every layer is offloaded to it.
@@ -231,7 +233,7 @@ class LlamaRuntime:
             if process.poll() is not None:
                 break
             try:
-                with urlopen(f"http://127.0.0.1:{self._port}/health", timeout=1):
+                with open_local(f"http://127.0.0.1:{self._port}/health", timeout=1):
                     self._ready = True
                     self._device = device
                     return True

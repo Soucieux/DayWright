@@ -230,7 +230,7 @@ class GatewayTests(ModelFolder):
     def runtime(self, gateway):
         """Start `gateway` with its server faked, returning the command it ran, or None when it ran none."""
         with (patch("backend.app.llama_runtime.subprocess.Popen") as popen,
-              patch("backend.app.llama_runtime.urlopen") as health):
+              patch("backend.app.llama_runtime.open_local") as health):
             popen.return_value.poll.return_value = None
             health.return_value.__enter__.return_value = object()
             status = gateway.start(timeout=0.1)

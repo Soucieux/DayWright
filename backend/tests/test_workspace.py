@@ -3,6 +3,7 @@ service, which starts the same program again in place on the same port, the demo
 recording the choice, so a new launch opens the user's own workspace."""
 
 import os
+import socket
 import sys
 import tempfile
 import unittest
@@ -16,9 +17,10 @@ from backend.tests import isolation  # Imported first: keeps the tests off DayWr
 from backend.app import desktop, workspace
 from backend.app.config import DATABASE_VARIABLE, DEMO_FOLDER, DEMO_VARIABLE, load_settings
 from backend.app.database import Database
-from backend.app.desktop import CLIENT_VARIABLE, PORT_VARIABLE, TOKEN_VARIABLE
+from backend.app.desktop import CLIENT_VARIABLE, SOCKET_VARIABLE, TOKEN_VARIABLE
 from backend.app.main import create_app
 from backend.app.time_taken import demo_title
+from backend.tests.test_local_requests import OWN_ADDRESS
 
 TODAY = date.today().isoformat()
 
@@ -43,7 +45,8 @@ class Workspaces(unittest.TestCase):
         if demo:
             Database(self.data / DEMO_FOLDER / self.own.name)
         with patch.dict(os.environ, {DEMO_VARIABLE: "1"} if demo else {}):
-            return TestClient(create_app(switch=lambda opens_demo, reset: self.switches.append((opens_demo, reset))))
+            return TestClient(create_app(switch=lambda opens_demo, reset: self.switches.append((opens_demo, reset))),
+                              base_url=OWN_ADDRESS)
 
     def snapshot(self) -> dict:
         """Every file in the data folder with its bytes."""
@@ -100,7 +103,8 @@ class SwitchRouteTests(Workspaces):
         self.client().post("/api/daily-items", json={"date": TODAY, "title": "Library visit", "domain": "learning",
                                                      "durationMinutes": 60})
         with patch("backend.app.main.build_demo", side_effect=OSError("disk full")), patch.dict(os.environ, {DEMO_VARIABLE: "1"}):
-            client = TestClient(create_app(switch=lambda opens_demo, reset: self.switches.append((opens_demo, reset))))
+            client = TestClient(create_app(switch=lambda opens_demo, reset: self.switches.append((opens_demo, reset))),
+                                base_url=OWN_ADDRESS)
             self.assertNotIn(DEMO_VARIABLE, os.environ, "a later start, and a switch, begin from the user's own workspace")
         health = client.get("/api/health").json()
         self.assertEqual((health["demoMode"], health["demoFailed"]), (False, True))
@@ -163,21 +167,34 @@ class RestartTests(Workspaces):
         self.assertFalse(folder.exists())
         self.assertTrue(self.data.is_dir())
 
-    def test_the_desktop_service_starts_again_on_the_port_it_had_and_stops_its_own_server_to_switch(self):
+    def test_the_desktop_service_keeps_its_port_open_across_a_switch_and_stops_its_own_server_to_switch(self):
         with tempfile.TemporaryDirectory() as folder:
             client = Path(folder)
             (client / "index.html").write_text("")
-            environment = {TOKEN_VARIABLE: "secret", CLIENT_VARIABLE: str(client), PORT_VARIABLE: "8433"}
+            environment = {TOKEN_VARIABLE: "secret", CLIENT_VARIABLE: str(client)}
             with (patch.dict("os.environ", environment), patch("backend.app.desktop.prepare"),
-                  patch("backend.app.desktop.listen") as listening, patch("backend.app.desktop.uvicorn.Server") as server,
+                  patch("backend.app.desktop.PREFERRED_PORT", 0), patch("backend.app.desktop.uvicorn.Server") as server,
                   patch("backend.app.desktop._announce_when_started"), patch("backend.app.desktop._exit_when_shell_closes"),
                   patch.object(workspace, "_stop", workspace._stop)):
-                listening.return_value.getsockname.return_value = ("127.0.0.1", 8433)
+                run = server.return_value.run
                 desktop.main()
-                self.assertEqual(listening.call_args.args, (8433,))
-                self.assertEqual(os.environ[PORT_VARIABLE], "8433")
                 workspace._stop()
                 self.assertIs(server.return_value.should_exit, True)
+                first = run.call_args.kwargs["sockets"][0]
+                address = first.getsockname()
+                # The server listens on its socket and closes it as it stops; the program then starts again in place.
+                first.listen()
+                first.close()
+                self.assertTrue(os.get_inheritable(int(os.environ[SOCKET_VARIABLE])))
+                with self.assertRaises(OSError):
+                    socket.create_server(address)
+                desktop.main()
+                second = run.call_args.kwargs["sockets"][0]
+                self.assertEqual(second.getsockname(), address)
+                with socket.create_connection(address, timeout=5):
+                    second.accept()[0].close()
+                second.close()
+                os.close(int(os.environ[SOCKET_VARIABLE]))
 
 
 if __name__ == "__main__":

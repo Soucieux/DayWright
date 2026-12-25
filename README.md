@@ -2,7 +2,7 @@
 
 > DayWright is a private, single-user, local-first multi-agent daily-life management workbench for goals, owned commitments, learning, life, work, and projects.
 
-![Platform](https://img.shields.io/badge/Platform-macOS%2015%2B-blue) ![React](https://img.shields.io/badge/React-19-orange) ![Release](https://img.shields.io/badge/Release-v8.3%20build%2083-brightgreen) ![Service](https://img.shields.io/badge/Service-Python%20%2B%20FastAPI-05998b) ![Storage](https://img.shields.io/badge/Storage-SQLite%20%2B%20sqlite--vec-3f6e9b) ![Desktop](https://img.shields.io/badge/Desktop-Tauri-24c8db)
+![Platform](https://img.shields.io/badge/Platform-macOS%2015%2B-blue) ![React](https://img.shields.io/badge/React-19-orange) ![Release](https://img.shields.io/badge/Release-v8.4%20build%2084-brightgreen) ![Service](https://img.shields.io/badge/Service-Python%20%2B%20FastAPI-05998b) ![Storage](https://img.shields.io/badge/Storage-SQLite%20%2B%20sqlite--vec-3f6e9b) ![Desktop](https://img.shields.io/badge/Desktop-Tauri-24c8db)
 
 [Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
@@ -242,6 +242,7 @@ DayWright's central artifact is a user-approved plan grounded in actual daily re
   - A goal holds what its tasks link, which its sheet lists.
 - **Folders:** Connect a folder anywhere on this Mac, picked in the Mac's own window or typed; DayWright only reads it.
   - Its Markdown, PDF and Word files are a tree to tick: hidden files and the history, node_modules and dist folders start unticked, and a file over 20 MB or 300 pages stays unticked with its reason.
+  - A Word file that is far larger unpacked is kept by name only, like any file that can't be read.
   - Each ticked file joins the Library, named by its first heading.
   - Each kept file is then checked in the background: whether it can be read, and on the local model, from its title, headings and opening, whether it looks like study material.
   - A Refresh checks only new or changed files.
@@ -334,7 +335,7 @@ Requirements: Node.js 20 or newer, Python 3.12 or newer, and the model setup des
 
    ```sh
    python3.12 -m venv .venv12
-   .venv12/bin/pip install -r backend/requirements.txt
+   .venv12/bin/pip install --require-hashes -r backend/requirements-lock.txt
    ```
 
 3. Start the local service:
@@ -562,11 +563,13 @@ For a selected local file, DayWright accepts at most 2 MB, 20 PDF pages, and 50,
 | Technology or concept | Use in this project |
 |---|---|
 | Tauri CLI and Rust | `npm run desktop` builds the interface, freezes the service and bundles `DayWright.app` with Tauri 2, whose tray feature gives the menu bar item. |
-| PyInstaller | `scripts/build-desktop-service.sh` freezes the service into `build/service/daywright-service` from `backend/requirements-desktop.txt`, with `sqlite-vec`, the voice-activity model, python-docx's default styles, the Guide and the wording file collected. |
+| PyInstaller | `scripts/build-desktop-service.sh` freezes the service into `build/service/daywright-service` from the locked packages in `backend/requirements-lock.txt`, with `sqlite-vec`, the voice-activity model, python-docx's default styles, the Guide and the wording file collected. |
 | Tests | `npm test` builds the interface, checks the packaging contract, runs the interface helper suites under `tests/` with `node --test`, and runs the backend `unittest` suites on a temporary database. |
 | Static packaging contract | `worker/`, `.openai/hosting.json` and `scripts/prepare-sites-build.mjs` keep the earlier prototype's packaging contract; no hosted deployment is claimed. |
 
-The service is loopback-only, in the documented development command and in the desktop app. Generated private data and `daywright.checkpoints.sqlite3` live in `backend/data/`, which Git ignores, or in the desktop app's Application Support folder.
+The service is loopback-only, in the documented development command and in the desktop app, and answers only its own page: a website open in the browser is refused.
+
+Generated private data and `daywright.checkpoints.sqlite3` live in `backend/data/`, which Git ignores, or in the desktop app's Application Support folder.
 
 Checkpoints are execution snapshots; the main database remains the authority for confirmed plans and the Library.
 
@@ -581,6 +584,7 @@ Checkpoints are execution snapshots; the main database remains the authority for
 | `src-tauri/` | Desktop shell: the window, the menu bar item, service supervision, app icons, and bundle settings |
 | `splash.html`, `src/desktop/` | The desktop app's start screen |
 | `scripts/build-desktop-service.sh`, `backend/desktop_service.py`, `backend/requirements-desktop.txt` | Freezing the local service for the desktop app |
+| `backend/requirements-lock.txt` | Every Python package with its exact version and checksums, which the setup and the desktop build install |
 | `worker/`, `.openai/`, `scripts/prepare-sites-build.mjs` | Preserved local prototype packaging contract; no hosted deployment is claimed |
 | `tests/` | The interface helper suites, one `node --test` file per area of behaviour, run by `npm test`. |
 | `public/`, `index.html`, `vite.config.mjs` | The favicon, the page Vite serves and builds, and the Vite configuration. |
@@ -620,7 +624,7 @@ Checkpoints are execution snapshots; the main database remains the authority for
 | Semantic retrieval | `gguf/Qwen3-Embedding-0.6B-Q8_0.gguf` | `Qwen/Qwen3-Embedding-0.6B-GGUF` at `370f27d7`, loaded by a separate embedding-only `llama-server`, on the graphics (Metal) or the processor |
 | Voice transcription | `whisper/faster-whisper-small/` | `Systran/faster-whisper-small` at `536b0662`, four files, run by `faster-whisper` on the processor |
 
-To add the voice model to a models folder, download it once from the [publisher's model repository](https://huggingface.co/Systran/faster-whisper-small), after installing `backend/requirements.txt`; Settings then checks its four files against the pinned release:
+To add the voice model to a models folder, download it once from the [publisher's model repository](https://huggingface.co/Systran/faster-whisper-small), after the [Quick start](#-quick-start) setup; Settings then checks its four files against the pinned release:
 
 ```sh
 .venv12/bin/python -c 'from faster_whisper.utils import download_model; download_model("small", output_dir="/absolute/path/to/AI-Models/whisper/faster-whisper-small")'
@@ -717,7 +721,7 @@ This builds the interface, checks the static packaging contract, and exercises t
 <!-- project-control:section=release -->
 ## 📦 Current release
 
-**v8.3 (build 83)** in source. [Change details](CHANGELOG.md#v8-3-build-83).
+**v8.4 (build 84)** in source. [Change details](CHANGELOG.md#v8-4-build-84).
 
 The installed app is v8.0 (build 80), built, installed and opened on 2026-12-15; About DayWright, in the app menu, shows it as Version 8.0.0 (80). [Build and installation record](CHANGELOG.md#v8-0-build-80).
 
@@ -737,7 +741,7 @@ For source changes, follow the [DayWright contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## ⏳ Change history
 
-![Changelog history, Sep – Dec 2026: 74 releases, v1.0 → v8.3; 104 entries; busiest October 2026 (83).](CHANGELOG.svg)
+![Changelog history, Sep – Dec 2026: 75 releases, v1.0 → v8.4; 105 entries; busiest October 2026 (83).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers, from
 v1.0 build 10; earlier records are dated. Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -748,6 +752,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v8.4 / build 84 | 2026-12-25 | <ul><li><strong>Private data:</strong> Only DayWright's own window can use its local service. Other websites and programs that listen in its place are refused.</li><li><strong>Documents:</strong> A damaged or oversized Word file is reported as unreadable instead of filling the Mac's memory, and Word's temporary <code>~$</code> files are skipped.</li><li><strong>Steadier answers:</strong> A slow look-up ends after 30 seconds, and Ava no longer keeps a memory you didn't say.</li></ul> | [Full record](CHANGELOG.md#v8-4-build-84) |
 | v8.3 / build 83 | 2026-12-24 | <ul><li><strong>PDFs too large inside:</strong> a PDF that is too large inside now gives the usual message that it could not be read, in a connected folder and in an import. Before, it ended in an unexpected error, and one could stop its whole folder from being listed.</li></ul> | [Full record](CHANGELOG.md#v8-3-build-83) |
 | v8.2 / build 82 | 2026-12-24 | <ul><li><strong>Safer PDFs:</strong> reading the PDFs in your folders and imports moves to pypdf 7.2.0, which stops a crafted PDF from filling DayWright's memory. Text comes out the same, with some spaces better placed.</li></ul> | [Full record](CHANGELOG.md#v8-2-build-82) |
 | v8.1 / build 81 | 2026-12-18 | <ul><li><strong>Build tools and Mac shell</strong> The interface build moves to Vite 6.4.6. The Mac shell moves to Tauri 2.13.1 and Tokio 1.53.3.</li></ul> | [Full record](CHANGELOG.md#v8-1-build-81) |
@@ -757,7 +762,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | v7.7 / build 77 | 2026-10-30 | <ul><li><strong>Interface build:</strong> the interface is built with Vite 6.4.5, which fixes a flaw in Vite's development server; the Mac app holds no Vite, and DayWright's development server listens only on this Mac, so nothing DayWright does changes.</li></ul> | [Full record](CHANGELOG.md#v7-7-build-77) |
 | v7.6 / build 76 | 2026-10-30 | <ul><li><strong>Saved planning steps:</strong> the service runs on langgraph 1.2.14, which requires the fixed LangGraph SDK; DayWright never uses the SDK's remote graphs, so nothing it does changes.</li></ul> | [Full record](CHANGELOG.md#v7-6-build-76) |
 | v7.5 / build 75 | 2026-10-29 | <ul><li><strong>Chinese wording:</strong> Ava is 艾娃 throughout the Chinese interface, the agents 智能体 and an area's agent 领域智能体, and a goal due for review reads 该复习了 on Today as in Ava's notice.</li><li><strong>The runner:</strong> you choose llama-server in Settings › Models, as you choose the models folder; until you do, Ava and Library search wait.</li><li><strong>Small fixes:</strong> a past task's details no longer offer Edit, whose form could not save; meals on the day strip, the remove question and a missing microphone now read in Chinese too.</li></ul> | [Full record](CHANGELOG.md#v7-5-build-75) |
-| v7.4 / build 74 | 2026-10-26 | <ul><li><strong>The demo on a weekend:</strong> made on a Sunday, the demo's day is as full as on any other day; made on a Saturday or Sunday, Work's coming week shows a meeting and Project's a next step, so no card is left empty whatever day it is made on.</li><li><strong>Times to check:</strong> on a demo day without a set plan, a task without a time is reported before its limit, so the demo shows only the times to check it sets out to.</li></ul> | [Full record](CHANGELOG.md#v7-4-build-74) |
 
 ---
 

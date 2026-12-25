@@ -1,8 +1,10 @@
 import json
 import subprocess
 import tempfile
+import threading
 import unittest
 from contextlib import contextmanager, nullcontext
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from itertools import count
 from pathlib import Path
 from unittest.mock import MagicMock, patch
@@ -14,7 +16,7 @@ from backend.tests import isolation  # Imported first: keeps the tests off DayWr
 from backend.app.app_settings import SETTINGS_FILE, AppSettings
 from backend.app.config import load_settings
 from backend.app.llama_runtime import (GRAPHICS_START_SECONDS, LlamaRuntime, device_arguments, graphics_device,
-                                       list_devices, metal_device)
+                                       list_devices, metal_device, open_local)
 from backend.app.main import create_app
 from backend.app.model_gateway import ModelGateway
 from backend.app.retrieval import EMBEDDING_DIMENSION, EmbeddingGateway
@@ -124,7 +126,7 @@ class RuntimeCase(unittest.TestCase):
     def faked(self):
         """Within it, servers start through `popen` and answer their health checks through `health`."""
         with (patch("backend.app.llama_runtime.subprocess.Popen", side_effect=self.popen),
-              patch("backend.app.llama_runtime.urlopen", side_effect=self.health)):
+              patch("backend.app.llama_runtime.open_local", side_effect=self.health)):
             yield
 
     def runtime(self, run_on="automatic", device="MTL0"):
@@ -407,7 +409,7 @@ class GatewayTests(RuntimeCase):
         answer = {"choices": [{"message": {"content": "Moved to 45 min."}}]}
         replies = [URLError("connection refused"), nullcontext(MagicMock(read=lambda: json.dumps(answer).encode()))]
         with (self.faked(), patch("backend.app.llama_runtime.graphics_device", return_value="MTL0"),
-              patch("backend.app.model_gateway.urlopen", side_effect=replies)):
+              patch("backend.app.model_gateway.open_local", side_effect=replies)):
             self.assertEqual(gateway.reply("Change Answer email to 45 min", "context"), ("Moved to 45 min.", "local-model"))
         self.assertEqual(gateway.status()["device"], {"state": "processor", "reason": "stopped"})
 
@@ -416,9 +418,35 @@ class GatewayTests(RuntimeCase):
         vectors = {"data": [{"index": 0, "embedding": [0.0] * EMBEDDING_DIMENSION}]}
         replies = [TimeoutError("timed out"), nullcontext(MagicMock(read=lambda: json.dumps(vectors).encode()))]
         with (self.faked(), patch("backend.app.llama_runtime.graphics_device", return_value="MTL0"),
-              patch("backend.app.retrieval.urlopen", side_effect=replies)):
+              patch("backend.app.retrieval.open_local", side_effect=replies)):
             self.assertEqual(len(gateway.embed_query("past tense")), EMBEDDING_DIMENSION)
         self.assertEqual(gateway.status()["device"], {"state": "processor", "reason": "stopped"})
+
+    def test_the_macs_web_proxy_never_sees_a_request_to_a_model(self):
+        seen = []
+
+        class Answering(BaseHTTPRequestHandler):
+            """Stands in for a model's server and for the proxy, and keeps each address it is asked for."""
+
+            def do_GET(self):
+                """Keep the address, a whole one when asked as a proxy, and answer."""
+                seen.append(self.path)
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"{}")
+
+            def log_message(self, *_):
+                """Say nothing."""
+
+        server = HTTPServer(("127.0.0.1", 0), Answering)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        address = f"http://127.0.0.1:{server.server_port}"
+        proxies = {"http": address, "http_proxy": address}
+        with patch.dict("os.environ", proxies), patch("urllib.request.getproxies", return_value=proxies):
+            open_local(f"{address}/health", timeout=5).close()
+        self.assertEqual(seen, ["/health"])
 
     def test_each_gateway_says_where_its_model_runs(self):
         for kind in (ModelGateway, EmbeddingGateway):
