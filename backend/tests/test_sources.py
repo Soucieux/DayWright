@@ -1,10 +1,14 @@
 import hashlib
 import re
+import socket
 import tempfile
+import threading
+import time
 import unittest
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from docx import Document
 from pypdf import PdfWriter
@@ -142,6 +146,39 @@ class FolderTests(unittest.TestCase):
                 with self.assertRaisesRegex(SourceError, r"^This PDF could not be read\.$"):
                     read(self.root / f"{stage}.pdf")
 
+    def test_a_word_file_too_large_inside_is_refused_before_it_is_unpacked(self):
+        path = self.root / "small.docx"
+        Document().save(path)
+        with ZipFile(path, "a", ZIP_DEFLATED) as archive:
+            archive.writestr("word/media/picture.bin", bytes(5_000_000))
+        self.assertLess(path.stat().st_size, 100_000)
+        for limit in ("WORD_MAX_BYTES", "WORD_MAX_TEXT_BYTES"):
+            for read in (read_file, file_outline):
+                with (self.subTest(limit=limit, read=read.__name__), patch.object(sources, limit, 10_000),
+                      patch.object(sources, "Document", side_effect=AssertionError("unpacked"))):
+                    with self.assertRaisesRegex(SourceError, r"^This file is too large to read\.$"):
+                        read(path)
+        self.assertEqual(file_outline(path), [])
+
+    def test_a_file_that_only_looks_like_word_cannot_be_read(self):
+        whole = BytesIO()
+        Document().save(whole)
+        broken = BytesIO()
+        with ZipFile(whole) as old, ZipFile(broken, "w") as new:
+            for name in old.namelist():
+                new.writestr(name, b"<w:document" if name == "word/document.xml" else old.read(name))
+        for number, data in enumerate((b"not a Word file", b"", broken.getvalue())):
+            path = self.root / f"{number}.docx"
+            path.write_bytes(data)
+            for read in (read_file, file_outline):
+                with self.subTest(number, read=read.__name__), self.assertRaisesRegex(SourceError, "could not be read"):
+                    read(path)
+
+    def test_the_file_word_keeps_beside_an_open_document_is_not_listed(self):
+        (self.root / "~$lesson.docx").write_bytes(bytes(162))
+
+        self.assertNotIn("~$lesson.docx", [item["path"] for item in scan_folder(self.root)])
+
     def test_nothing_in_the_folder_changes_whatever_is_read(self):
         before = hashes(self.root)
         scan_folder(self.root)
@@ -258,6 +295,41 @@ class WebsiteTests(unittest.TestCase):
         for address in ("file:///etc/passwd", "ftp://example.com/", "javascript:alert(1)", "observatory.example"):
             with self.subTest(address), self.assertRaises(SourceError):
                 sources.fetch_page(address)
+
+    def answering(self, *pieces, every=0.0):
+        """The address of a website that answers each request with `pieces`, waiting `every` seconds before each."""
+        listener = socket.create_server(("127.0.0.1", 0))
+        self.addCleanup(listener.close)
+
+        def answer():
+            """Answer one request, until the pieces end or the other side leaves."""
+            connection, _ = listener.accept()
+            with connection:
+                connection.recv(65536)
+                try:
+                    for piece in pieces:
+                        time.sleep(every)
+                        connection.sendall(piece)
+                except OSError:
+                    pass
+
+        threading.Thread(target=answer, daemon=True).start()
+        return f"http://127.0.0.1:{listener.getsockname()[1]}/"
+
+    def test_a_page_sent_a_letter_at_a_time_is_given_up_at_the_limit(self):
+        head = b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n"
+        for name, pieces in (("the page", [head, *[b" "] * 40]), ("its headers", [bytes([letter]) for letter in head])):
+            with self.subTest(name), patch.object(sources, "LOOK_UP_SECONDS", 0.5):
+                address = self.answering(*pieces, every=0.1)
+                start = time.monotonic()
+                with self.assertRaisesRegex(SourceError, "could not be reached"):
+                    sources.fetch_page(address)
+                self.assertLess(time.monotonic() - start, 2)
+
+    def test_an_encoding_python_does_not_know_is_a_website_that_cannot_be_reached(self):
+        address = self.answering(b"HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=made-up\r\n\r\n<title>A</title>")
+        with self.assertRaisesRegex(SourceError, "could not be reached"):
+            sources.fetch_page(address)
 
 
 class AddressTests(unittest.TestCase):

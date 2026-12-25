@@ -13,17 +13,20 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import threading
 from contextlib import contextmanager
 from html.parser import HTMLParser
 from math import ceil
 from pathlib import Path, PurePosixPath
+from queue import Empty, SimpleQueue
 from typing import Iterator
 from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
+from zipfile import ZipFile
 
 from docx import Document
+from docx.document import Document as WordDocument
 from pypdf import PdfReader
-from pypdf.errors import PyPdfError
 
 from .planner import SLOT_MINUTES
 from .wording import HAN_RANGE, count_words, cut_words
@@ -35,8 +38,16 @@ SKIPPED_FOLDERS = ("history", "node_modules", "dist")
 # The largest file, and the most PDF pages, a folder's file may have to be read.
 FOLDER_MAX_BYTES = 20_000_000
 FOLDER_MAX_PAGES = 300
-# A website is given this many seconds to answer, and this much of its page is read.
+# A Word file is compressed: the most it may hold unpacked, pictures included, and the most of that its text and styles
+# may be, which take many times their size in memory to read.
+WORD_MAX_BYTES = 100_000_000
+WORD_MAX_TEXT_BYTES = 10_000_000
+# What the small file Word keeps beside a document it has open starts with; it holds no text.
+WORD_LOCK_PREFIX = "~$"
+# A website is given this many seconds to answer each time it is waited for, this many for the whole look-up, and this
+# much of its page is read.
 FETCH_TIMEOUT = 10
+LOOK_UP_SECONDS = 30
 FETCH_MAX_BYTES = 2_000_000
 # The Observatory site, whose lessons each have a page of their own when a folder's website is this address.
 OBSERVATORY_HOSTS = ("observatory.learning-atlas.workers.dev",)
@@ -92,7 +103,8 @@ def scan_folder(root: Path) -> list[dict]:
     """List a folder's readable files for its tree of tick boxes, without changing anything in it.
 
     Hidden files and folders, and the folders in SKIPPED_FOLDERS, start unticked, as does a file too
-    large to read; a link is never followed, so nothing outside the folder is listed.
+    large to read; a link is never followed, so nothing outside the folder is listed, and neither is
+    the file Word keeps beside an open document.
 
     Returns:
         Each Markdown, PDF or Word file, by its path in the folder, with its size, whether it starts
@@ -104,7 +116,7 @@ def scan_folder(root: Path) -> list[dict]:
         folders[:] = sorted(name for name in folders if not os.path.islink(os.path.join(folder, name)))
         for name in sorted(files):
             path = Path(folder) / name
-            if path.suffix.lower() not in READABLE or path.is_symlink():
+            if path.suffix.lower() not in READABLE or path.is_symlink() or name.startswith(WORD_LOCK_PREFIX):
                 continue
             parts = path.relative_to(base).parts
             size = path.stat().st_size
@@ -127,7 +139,7 @@ def _too_many_pages(path: Path) -> bool:
         return False
     try:
         return len(PdfReader(path).pages) > FOLDER_MAX_PAGES
-    except (PyPdfError, OSError):
+    except Exception:  # A damaged PDF fails in pypdf in many ways.
         return False
 
 
@@ -147,8 +159,34 @@ def _pdf(path: Path) -> Iterator[PdfReader]:
         if len(reader.pages) > FOLDER_MAX_PAGES:
             raise SourceError(f"PDFs of up to {FOLDER_MAX_PAGES} pages can be read.")
         yield reader
-    except (PyPdfError, OSError) as error:
+    except SourceError:
+        raise
+    except Exception as error:  # A damaged PDF fails in pypdf in many ways.
         raise SourceError("This PDF could not be read.") from error
+
+
+@contextmanager
+def _word(path: Path) -> Iterator[WordDocument]:
+    """Open a Word file to read, refusing one that holds more than WORD_MAX_BYTES or WORD_MAX_TEXT_BYTES unpacked.
+
+    Its text and styles are read inside the `with` block, as python-docx can fail at any of these steps.
+
+    Raises:
+        SourceError: When the file is too large, on disk or unpacked, or can't be read.
+    """
+    if path.stat().st_size > FOLDER_MAX_BYTES:
+        raise SourceError("This file is too large to read.")
+    try:
+        with ZipFile(path) as archive:
+            parts = archive.infolist()
+        texts = [part.file_size for part in parts if part.filename.lower().endswith((".xml", ".rels"))]
+        if sum(part.file_size for part in parts) > WORD_MAX_BYTES or sum(texts) > WORD_MAX_TEXT_BYTES:
+            raise SourceError("This file is too large to read.")
+        yield Document(str(path))
+    except SourceError:
+        raise
+    except Exception as error:  # A damaged file, or one that only looks like Word, fails in many ways.
+        raise SourceError("This file could not be read.") from error
 
 
 def read_file(path: Path) -> str:
@@ -166,7 +204,8 @@ def read_file(path: Path) -> str:
         if suffix == ".pdf":
             with _pdf(path) as reader:
                 return "\n".join(page.extract_text() or "" for page in reader.pages)
-        return "\n".join(paragraph.text for paragraph in Document(str(path)).paragraphs)
+        with _word(path) as document:
+            return "\n".join(paragraph.text for paragraph in document.paragraphs)
     except SourceError:
         raise
     except (UnicodeError, OSError, ValueError) as error:
@@ -269,15 +308,12 @@ def file_outline(path: Path) -> list[dict]:
     if suffix == ".pdf":
         with _pdf(path) as reader:
             return _grouped(_pdf_outline(reader), path.stem)
-    if path.stat().st_size > FOLDER_MAX_BYTES:
-        raise SourceError("This file is too large to read.")
-    try:
-        paragraphs = Document(str(path)).paragraphs
-    except (OSError, ValueError) as error:
-        raise SourceError("This file could not be read.") from error
     levels = {"Heading 1": 1, "Heading 2": 2}
-    return _grouped([(levels[paragraph.style.name], plain(paragraph.text)) for paragraph in paragraphs
-                     if paragraph.style is not None and paragraph.style.name in levels and paragraph.text.strip()], path.stem)
+    with _word(path) as document:
+        # Each heading style is looked up once, as python-docx searches every style for a paragraph's own.
+        headings = {style.style_id: levels[style.name] for style in document.styles if style.name in levels}
+        return _grouped([(headings[paragraph._p.style], plain(paragraph.text)) for paragraph in document.paragraphs
+                         if paragraph._p.style in headings and paragraph.text.strip()], path.stem)
 
 
 def briefing_of(text: str) -> str | None:
@@ -368,9 +404,24 @@ def parse_page(html: str) -> dict:
             "outline": _grouped(page.headings, title or "")}
 
 
+def _look_up(request: Request, found: SimpleQueue) -> None:
+    """Read a website's page and put what parse_page keeps of it into `found`, or the error that stopped it."""
+    try:
+        with urlopen(request, timeout=FETCH_TIMEOUT) as answer:
+            data = answer.read(FETCH_MAX_BYTES)
+            kind = answer.headers.get("Content-Type", "") or ""
+        charset = re.search(r"charset=([\w-]+)", kind)
+        found.put(parse_page(data.decode(charset.group(1) if charset else "utf-8", errors="replace")))
+    except Exception as error:  # Raised again by fetch_page, which waits for it.
+        found.put(error)
+
+
 def fetch_page(address: str) -> dict:
-    """Look a website up: read its page once, over http or https, within FETCH_TIMEOUT seconds and
+    """Look a website up: read its page once, over http or https, within LOOK_UP_SECONDS seconds and
     FETCH_MAX_BYTES, and keep what parse_page keeps.
+
+    The page is read in a thread of its own, as a site that sends it a letter at a time never meets
+    FETCH_TIMEOUT; one still reading at the limit is left behind, and ends with DayWright at the latest.
 
     Raises:
         SourceError: For an address that isn't a web address, or a site that can't be reached.
@@ -379,14 +430,15 @@ def fetch_page(address: str) -> dict:
     if parts.scheme not in ("http", "https") or not parts.netloc:
         raise SourceError("Give a web address that starts with http:// or https://.")
     request = Request(address, headers={"User-Agent": "DayWright", "Accept": "text/html"})
+    found: SimpleQueue = SimpleQueue()
+    threading.Thread(target=_look_up, args=(request, found), daemon=True).start()
     try:
-        with urlopen(request, timeout=FETCH_TIMEOUT) as answer:
-            data = answer.read(FETCH_MAX_BYTES)
-            kind = answer.headers.get("Content-Type", "") or ""
-    except (OSError, ValueError) as error:
+        page = found.get(timeout=LOOK_UP_SECONDS)
+        if isinstance(page, Exception):
+            raise page
+    except (Empty, OSError, ValueError, LookupError) as error:  # A LookupError: an encoding Python doesn't know.
         raise SourceError("The website could not be reached.") from error
-    charset = re.search(r"charset=([\w-]+)", kind)
-    return parse_page(data.decode(charset.group(1) if charset else "utf-8", errors="replace"))
+    return page
 
 
 def slugify(value: str) -> str:
