@@ -8,7 +8,8 @@ environment=build/desktop-venv
 if [ ! -x "$environment/bin/python" ]; then
   python3.12 -m venv "$environment"
 fi
-"$environment/bin/pip" install --quiet --disable-pip-version-check -r backend/requirements-desktop.txt
+"$environment/bin/pip" install --quiet --disable-pip-version-check \
+  --require-hashes -r backend/requirements-lock.txt
 
 # sqlite-vec ships its loadable extension as package data, faster-whisper its voice-activity model, and python-docx
 # the default styles it reads for a Word file without its own, from docx/parts/../templates, so the bundle holds both

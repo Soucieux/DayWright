@@ -1,4 +1,5 @@
 import os
+import re
 import signal
 import socket
 import tempfile
@@ -103,6 +104,20 @@ class PackagingTests(unittest.TestCase):
                           '--add-data "$docx/parts:docx/parts"'):
             self.assertIn(collected, script)
 
+    def test_the_locked_list_holds_every_package_named_with_its_version_and_checksums(self):
+        backend = PROJECT_ROOT / "backend"
+        locked = re.findall(r"^([\w.-]+)==(\S+)(?: ;[^\\]*)? \\\n((?:    --hash=sha256:[0-9a-f]{64}(?: \\)?\n)+)",
+                            (backend / "requirements-lock.txt").read_text(), re.MULTILINE)
+        versions = {name: version for name, version, _ in locked}
+        self.assertEqual(len(versions), len(re.findall(r"^\w[^=\n]*==", (backend / "requirements-lock.txt").read_text(), re.MULTILINE)))
+        named = re.findall(r"^([\w.-]+)==(\S+)$", "\n".join((backend / name).read_text() for name in (
+            "requirements.txt", "requirements-desktop.txt")), re.MULTILINE)
+        self.assertGreater(len(named), 1)
+        for name, version in named:
+            self.assertEqual(versions.get(name), version, name)
+        script = (PROJECT_ROOT / "scripts" / "build-desktop-service.sh").read_text()
+        self.assertIn("--require-hashes -r backend/requirements-lock.txt", script)
+
 
 class ModelFolderTests(unittest.TestCase):
     def test_the_desktop_service_never_reads_a_development_models_folder_or_runner(self):
@@ -112,7 +127,7 @@ class ModelFolderTests(unittest.TestCase):
             environment = {TOKEN_VARIABLE: "secret", CLIENT_VARIABLE: str(client),
                            MODEL_LIBRARY_VARIABLE: str(client / "AI-Models"), RUNNER_VARIABLE: str(client / "llama-server")}
             with (patch.dict("os.environ", environment), patch("backend.app.desktop.prepare"),
-                  patch("backend.app.desktop.listen") as listening, patch("backend.app.desktop.uvicorn.Server"),
+                  patch("backend.app.desktop._open_listener") as listening, patch("backend.app.desktop.uvicorn.Server"),
                   patch("backend.app.desktop._announce_when_started"), patch("backend.app.desktop._exit_when_shell_closes")):
                 listening.return_value.getsockname.return_value = ("127.0.0.1", 8431)
                 desktop.main()
@@ -132,7 +147,7 @@ class ModelServerRecordTests(unittest.TestCase):
             gateway = ModelGateway(replace(load_settings(), runtime_directory=runtime), Located(binary, chat=model))
             with (
                 patch("backend.app.llama_runtime.subprocess.Popen") as popen,
-                patch("backend.app.llama_runtime.urlopen") as health,
+                patch("backend.app.llama_runtime.open_local") as health,
             ):
                 popen.return_value.poll.return_value = None
                 popen.return_value.pid = 4242
