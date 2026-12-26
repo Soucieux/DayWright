@@ -25,11 +25,13 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
 - 1,237 tests in 66 modules passed with the locked packages. The demo tests passed in their own run.
 - The new tests fail on v8.3's code.
 - One locked package, `orjson` 3.12.0, has four published flaws without a repair yet. DayWright does not call it itself.
-- **Not checked:** the Mac app was not built, and no real browser, proxy or model was used.
+- **Mac app:** the build made 8.4.0 (84), and its signature verifies.
+  - It was opened on an empty home folder before and after it was installed. It started its service each time and left nothing running.
+- **Not checked:** no real browser, proxy or model was used.
 
 ### Delivered
 
-- Source only. The interface was not rebuilt, because its source did not change.
+- **Status:** built and installed on 2026-12-26 in place of 8.3.0, which went to the Trash.
 
 <a id="v8-3-build-83"></a>
 
@@ -54,7 +56,15 @@ Every change to DayWright, newest first, in one shape: the summary from the hist
   - All 1,251 service tests pass.
   - The interface builds 215 modules, and the site checks (5) and the interface tests (459) pass.
 - **Where PDFs are read:** only the connected folders' reader and the import's reader open PDFs; nothing else in DayWright does.
-- **Not checked:** the Mac app was not built, so the installed app does not have this fix.
+- **Mac app:**
+  - A fresh `npm run desktop` build made 8.3.0 (83). Its signature verifies.
+  - On a throwaway database, its frozen service refused a request without the window's cookie and served its interface.
+  - It listed a folder holding three PDFs that pypdf refuses, and refused two of them as imports with the usual message.
+  - Once installed, the app was opened five times on an empty home folder. It started its service each time and left nothing running.
+
+### Delivered
+
+- **Status:** committed on 2026-12-24 as `c1b008d5`, with the numbering; built and installed the same day in place of 8.1.0, which went to the Trash.
 
 <a id="v8-2-build-82"></a>
 

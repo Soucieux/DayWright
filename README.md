@@ -721,9 +721,9 @@ This builds the interface, checks the static packaging contract, and exercises t
 <!-- project-control:section=release -->
 ## 📦 Current release
 
-**v8.4 (build 84)** in source. [Change details](CHANGELOG.md#v8-4-build-84).
+**v8.4 (build 84)**. [Change details](CHANGELOG.md#v8-4-build-84).
 
-The installed app is v8.0 (build 80), built, installed and opened on 2026-12-15; About DayWright, in the app menu, shows it as Version 8.0.0 (80). [Build and installation record](CHANGELOG.md#v8-0-build-80).
+The installed app is v8.4 (build 84), built and installed on 2026-12-26; About DayWright, in the app menu, shows it as Version 8.4.0 (84). [Build and installation record](CHANGELOG.md#v8-4-build-84).
 
 ## 🔗 References
 
