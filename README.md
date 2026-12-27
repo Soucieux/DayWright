@@ -2,7 +2,7 @@
 
 > DayWright is a private, single-user, local-first multi-agent daily-life management workbench for goals, owned commitments, learning, life, work, and projects.
 
-![Platform](https://img.shields.io/badge/Platform-macOS%2015%2B-blue) ![React](https://img.shields.io/badge/React-19-orange) ![Release](https://img.shields.io/badge/Release-v8.4%20build%2084-brightgreen) ![Service](https://img.shields.io/badge/Service-Python%20%2B%20FastAPI-05998b) ![Storage](https://img.shields.io/badge/Storage-SQLite%20%2B%20sqlite--vec-3f6e9b) ![Desktop](https://img.shields.io/badge/Desktop-Tauri-24c8db)
+![Platform](https://img.shields.io/badge/Platform-macOS%2015%2B-blue) ![React](https://img.shields.io/badge/React-19-orange) ![Release](https://img.shields.io/badge/Release-v8.5%20build%2085-brightgreen) ![Service](https://img.shields.io/badge/Service-Python%20%2B%20FastAPI-05998b) ![Storage](https://img.shields.io/badge/Storage-SQLite%20%2B%20sqlite--vec-3f6e9b) ![Desktop](https://img.shields.io/badge/Desktop-Tauri-24c8db)
 
 [Quick start](#-quick-start) · [Architecture](#-architecture) · [Change history](#-change-history)
 
@@ -684,7 +684,7 @@ A larger replacement should be considered only after a repeatable quality benchm
   - Its current-period reports run on demand and saved past reports freeze after the period ends; full summary-to-plan provenance and semantic suggestion-similarity detection remain.
   - Matching repeats are presently based on exact normalized domain/content, not a semantic model.
 - Day proposals use a LangGraph state with a separate SQLite checkpoint file, to avoid concurrent checkpoint writes in the `sqlite-vec` database, while conversation routing has not joined a complete main graph; the original architecture is not claimed fully implemented.
-  - Checkpoint retention controls are not yet present.
+  - Once the plan and route are saved, DayWright removes that proposal’s checkpoints and pending writes. It retries interrupted cleanup at startup. Unfinished proposals and older checkpoints without completion records stay in place.
 - DayWright goes online only to look a website up when a learning task is made from it, and once more as that task starts: web search, other public lookups, following links, MCP providers, finance providers, and remote AI are intentionally absent.
 - A note, or a file uploaded from the browser or imported before v4.6, keeps only its text, so it has nothing to open in an app.
   - A folder's website opens each file's own page only for the Learning Atlas Observatory site, and its main address otherwise.
@@ -721,7 +721,7 @@ This builds the interface, checks the static packaging contract, and exercises t
 <!-- project-control:section=release -->
 ## 📦 Current release
 
-**v8.4 (build 84)**. [Change details](CHANGELOG.md#v8-4-build-84).
+**v8.5 (build 85) in source.** [Change details](CHANGELOG.md#v8-5-build-85).
 
 The installed app is v8.4 (build 84), built and installed on 2026-12-26; About DayWright, in the app menu, shows it as Version 8.4.0 (84). [Build and installation record](CHANGELOG.md#v8-4-build-84).
 
@@ -741,7 +741,7 @@ For source changes, follow the [DayWright contribution guide](CONTRIBUTING.md).
 <!-- project-control:section=history -->
 ## ⏳ Change history
 
-![Changelog history, Sep – Dec 2026: 75 releases, v1.0 → v8.4; 105 entries; busiest October 2026 (83).](CHANGELOG.svg)
+![Changelog history, Sep – Dec 2026: 76 releases, v1.0 → v8.5; 106 entries; busiest October 2026 (83).](CHANGELOG.svg)
 
 **Change-history numbering:** This project uses marketing versions and integer build numbers, from
 v1.0 build 10; earlier records are dated. Follow the [version and build policy](CONTRIBUTING.md#version-and-build-policy).
@@ -752,6 +752,7 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 
 | Record | Date | Highlights | Details |
 |---|---|---|---|
+| v8.5 / build 85 | 2026-12-27 | <ul><li><strong>Privacy:</strong> Completed day proposals release their temporary checkpoints once the plan and agent route are saved.</li></ul> | [Full record](CHANGELOG.md#v8-5-build-85) |
 | v8.4 / build 84 | 2026-12-25 | <ul><li><strong>Private data:</strong> Only DayWright's own window can use its local service. Other websites and programs that listen in its place are refused.</li><li><strong>Documents:</strong> A damaged or oversized Word file is reported as unreadable instead of filling the Mac's memory, and Word's temporary <code>~$</code> files are skipped.</li><li><strong>Steadier answers:</strong> A slow look-up ends after 30 seconds, and Ava no longer keeps a memory you didn't say.</li></ul> | [Full record](CHANGELOG.md#v8-4-build-84) |
 | v8.3 / build 83 | 2026-12-24 | <ul><li><strong>PDFs too large inside:</strong> a PDF that is too large inside now gives the usual message that it could not be read, in a connected folder and in an import. Before, it ended in an unexpected error, and one could stop its whole folder from being listed.</li></ul> | [Full record](CHANGELOG.md#v8-3-build-83) |
 | v8.2 / build 82 | 2026-12-24 | <ul><li><strong>Safer PDFs:</strong> reading the PDFs in your folders and imports moves to pypdf 7.2.0, which stops a crafted PDF from filling DayWright's memory. Text comes out the same, with some spaces better placed.</li></ul> | [Full record](CHANGELOG.md#v8-2-build-82) |
@@ -761,7 +762,6 @@ One record per change; complete details and evidence are in [CHANGELOG.md](CHANG
 | v7.8 / build 78 | 2026-10-31 | <ul><li><strong>Tidier source:</strong> one import in the service lists its names in the order every other import keeps; nothing DayWright does changes.</li></ul> | [Full record](CHANGELOG.md#v7-8-build-78) |
 | v7.7 / build 77 | 2026-10-30 | <ul><li><strong>Interface build:</strong> the interface is built with Vite 6.4.5, which fixes a flaw in Vite's development server; the Mac app holds no Vite, and DayWright's development server listens only on this Mac, so nothing DayWright does changes.</li></ul> | [Full record](CHANGELOG.md#v7-7-build-77) |
 | v7.6 / build 76 | 2026-10-30 | <ul><li><strong>Saved planning steps:</strong> the service runs on langgraph 1.2.14, which requires the fixed LangGraph SDK; DayWright never uses the SDK's remote graphs, so nothing it does changes.</li></ul> | [Full record](CHANGELOG.md#v7-6-build-76) |
-| v7.5 / build 75 | 2026-10-29 | <ul><li><strong>Chinese wording:</strong> Ava is 艾娃 throughout the Chinese interface, the agents 智能体 and an area's agent 领域智能体, and a goal due for review reads 该复习了 on Today as in Ava's notice.</li><li><strong>The runner:</strong> you choose llama-server in Settings › Models, as you choose the models folder; until you do, Ava and Library search wait.</li><li><strong>Small fixes:</strong> a past task's details no longer offer Edit, whose form could not save; meals on the day strip, the remove question and a missing microphone now read in Chinese too.</li></ul> | [Full record](CHANGELOG.md#v7-5-build-75) |
 
 ---
 

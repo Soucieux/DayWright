@@ -67,19 +67,57 @@ class OfflineTests(LibraryDay):
             self.assertEqual(getattr(self.client, method)(path).status_code, 404, path)
         self.assertFalse((APP / "knowledge_graph.py").exists())
 
-    def test_day_proposals_keep_their_checkpoints_in_their_own_file(self):
+    def test_only_completed_proposals_expire_after_recording_the_route(self):
+        """Reopening retries interrupted cleanup and preserves a proposal without a durable route."""
         self.client.post("/api/daily-items", json={
             "date": self.today, "title": "Review", "detail": "", "domain": "learning", "startTime": None,
             "durationMinutes": 45, "constraintKind": "flexible", "repeatKind": "none", "goalId": None})
-        with patch("backend.app.database.local_time", return_value="07:00"):
+        with (
+            patch("backend.app.database.local_time", return_value="07:00"),
+            patch.object(Database, "_expire_completed_proposals"),
+        ):
             self.assertEqual(self.client.post("/api/plan/generate", json={"date": self.today}).status_code, 200)
+        routes = self.store.plan_routes()
+        self.assertTrue(routes)
 
         with sqlite3.connect(self.path) as connection:
             self.assertEqual(connection.execute("PRAGMA quick_check").fetchone()[0], "ok")
             self.assertEqual(connection.execute("SELECT COUNT(*) FROM sqlite_master WHERE name = 'checkpoints'").fetchone()[0], 0)
         with sqlite3.connect(self.store.checkpoint_path) as connection:
             self.assertEqual(connection.execute("PRAGMA quick_check").fetchone()[0], "ok")
-            self.assertGreater(connection.execute("SELECT COUNT(*) FROM checkpoints").fetchone()[0], 0)
+            for table in ("checkpoints", "writes"):
+                self.assertGreater(connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0], 0)
+                connection.execute(f"UPDATE {table} SET thread_id = 'unfinished' WHERE rowid = "
+                                   f"(SELECT MIN(rowid) FROM {table})")
+
+        for _ in range(2):
+            self.assertEqual(Database(self.path).plan_routes(), routes)
+            with sqlite3.connect(self.store.checkpoint_path) as connection:
+                for table in ("checkpoints", "writes"):
+                    self.assertEqual(connection.execute(f"SELECT thread_id FROM {table}").fetchall(), [("unfinished",)])
+
+    def test_a_proposal_interrupted_before_the_route_survives_later_cleanup(self):
+        """A new proposal on the same date never removes a different thread without a receipt."""
+        self.client.post("/api/daily-items", json={
+            "date": self.today, "title": "Review", "detail": "", "domain": "learning", "startTime": None,
+            "durationMinutes": 45, "constraintKind": "flexible", "repeatKind": "none", "goalId": None})
+        with (
+            patch("backend.app.database.local_time", return_value="07:00"),
+            patch.object(Database, "record_plan_route", side_effect=RuntimeError("interrupted")),
+            self.assertRaisesRegex(RuntimeError, "interrupted"),
+        ):
+            self.client.post("/api/plan/generate", json={"date": self.today})
+
+        self.assertEqual(Database(self.path).plan_routes(), [])
+        with sqlite3.connect(self.store.checkpoint_path) as connection:
+            pending = connection.execute("SELECT DISTINCT thread_id FROM checkpoints").fetchall()
+            self.assertEqual(len(pending), 1)
+        with patch("backend.app.database.local_time", return_value="07:00"):
+            self.assertEqual(self.client.post("/api/plan/repropose", json={"date": self.today}).status_code, 200)
+        self.assertTrue(self.store.plan_routes())
+        with sqlite3.connect(self.store.checkpoint_path) as connection:
+            for table in ("writes", "checkpoints"):
+                self.assertEqual(connection.execute(f"SELECT DISTINCT thread_id FROM {table}").fetchall(), pending)
 
     def test_only_the_website_lookup_and_the_holiday_import_reach_beyond_this_mac(self):
         for module in APP.glob("*.py"):

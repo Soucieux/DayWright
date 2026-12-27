@@ -499,6 +499,7 @@ class Database:
         self.your_day: Callable[[], dict] = lambda: {"start": DAY_START, "end": DAY_END}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._migrate()
+        self._expire_completed_proposals()
 
     @contextmanager
     def connect(self) -> Iterator[sqlite3.Connection]:
@@ -659,6 +660,10 @@ class Database:
                     values_json TEXT NOT NULL,
                     dismissed_at TEXT NOT NULL,
                     PRIMARY KEY (issue_key, values_json)
+                );
+
+                CREATE TABLE IF NOT EXISTS completed_proposal_checkpoints (
+                    thread_id TEXT PRIMARY KEY
                 );
 
                 CREATE TABLE IF NOT EXISTS plan_generation_routes (
@@ -3470,10 +3475,32 @@ class Database:
         return [next(item for item in self.daily_items(future_date) if item["id"] == item_id)
                 for future_date, item_id in added]
 
-    def record_plan_route(self, plan_set_id: str, runs: Iterable[dict]) -> list[dict]:
+    def _expire_completed_proposals(self) -> None:
+        """Retry only cleanup queued in the same transaction as a saved plan route.
+
+        A crash between the two database commits leaves an idempotent cleanup request. Failures here must never
+        turn a recorded plan into a failed proposal or prevent the user from opening their records.
+        """
+        try:
+            with self.connect() as records:
+                pending = records.execute("SELECT thread_id FROM completed_proposal_checkpoints").fetchall()
+                if not pending:
+                    return
+                if self.checkpoint_path.exists():
+                    with closing(sqlite3.connect(self.checkpoint_path, timeout=1)) as checkpoints:
+                        checkpoints.executemany("DELETE FROM writes WHERE thread_id = ?", pending)
+                        checkpoints.executemany("DELETE FROM checkpoints WHERE thread_id = ?", pending)
+                        checkpoints.commit()
+                records.executemany("DELETE FROM completed_proposal_checkpoints WHERE thread_id = ?", pending)
+        except sqlite3.Error:
+            # The next startup or successful proposal retries the same receipts.
+            return
+
+    def record_plan_route(self, plan_set_id: str, runs: Iterable[dict], thread_id: str) -> list[dict]:
         """Retain the bounded agent route that proposed a plan, separate from approval.
 
-        A plan's route is replaced when its agents review the day again.
+        Replace the route for plan_set_id with runs, queue its unique proposal thread_id for cleanup and return
+        the saved route. A proposal that fails before this transaction commits keeps its checkpoints.
         """
         route = list(runs)
         with self.connect() as connection:
@@ -3483,6 +3510,8 @@ class Database:
                                                           created_at = excluded.created_at""",
                 (plan_set_id, json.dumps(route), _now()),
             )
+            connection.execute("INSERT INTO completed_proposal_checkpoints (thread_id) VALUES (?)", (thread_id,))
+        self._expire_completed_proposals()
         return route
 
     def plan_routes(self) -> list[tuple[str, str, list[dict]]]:

@@ -681,7 +681,7 @@ def create_app(
         model.stop()
         embedder.stop()
 
-    app = FastAPI(title="DayWright local service", version="8.4.0", lifespan=lifespan)
+    app = FastAPI(title="DayWright local service", version="8.5.0", lifespan=lifespan)
     if database is None and database_path is None:  # A test's own database is reached under the test client's name.
         app.add_middleware(LocalRequests)
     app.state.indexing = []

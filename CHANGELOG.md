@@ -2,6 +2,22 @@
 
 Every change to DayWright, newest first, in one shape: the summary from the history table, then what changed, what was checked and how it was delivered. The README's Change history table lists the newest 10 and links here.
 
+<a id="v8-5-build-85"></a>
+
+## v8.5 / build 85 — 2026-12-27
+
+- **Privacy:** Completed day proposals release their temporary checkpoints once the plan and agent route are saved.
+
+### Changed
+
+- The route transaction records the exact thread to clean. Startup and the next successful proposal retry interrupted cleanup. Incomplete and older unmarked proposals stay intact.
+- The v8.4 service and source lock use orjson 3.12.0 through LangGraph SDK and LangSmith. Recheck [serialization](https://github.com/advisories/GHSA-gxwc-9pfr-x84p) and [decoding](https://github.com/advisories/GHSA-xx49-6mph-j9xm) before packaging or changing the dependency graph.
+
+### Checked
+
+- Two isolated checks covered interruption before the route was saved and before cleanup. The pending thread survived a new proposal, and reopening twice preserved the saved route.
+- A plan replacement check passed with no observed orjson loads or dumps in that source workflow. The bundled extension reported its version separately. Other runtime paths remain untested.
+
 <a id="v8-4-build-84"></a>
 
 ## v8.4 / build 84 — 2026-12-25

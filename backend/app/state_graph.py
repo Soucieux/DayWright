@@ -193,7 +193,7 @@ def run_day_proposal(orchestrator: AgentOrchestrator, store: Database, plan_date
         state = graph.invoke(initial, {"configurable": {"thread_id": thread_id}})
     finally:
         connection.close()
-    store.record_plan_route(state["plan_set_id"], state["agent_runs"])
+    store.record_plan_route(state["plan_set_id"], state["agent_runs"], thread_id)
     return state["plan_set_id"]
 
 
